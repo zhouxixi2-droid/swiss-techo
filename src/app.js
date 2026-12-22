@@ -1,0 +1,1952 @@
+/* ==========================================================================
+   Swiss Techo v2.0 — Core Interactive Full Encyclopedia Book Engine
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg, ms = 2200) {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => {
+      el.hidden = true;
+    }, ms);
+  }
+
+  /* ---------- App State ---------- */
+  let CFG = null;
+  let BOOK = null;
+  let GLOSSARY = [];
+  let PHOTOS = {};
+  let TERM_MAP = new Map();
+  let TERM_REGEX = null;
+  let ALIAS_TO_TERM = new Map();
+
+  const NODES = new Map();
+  const FLAT_PAGES = [];
+  let ALL_PLANNABLE = [];
+  let ALL_ROUTES = [];
+
+  let map = null;
+  let planner = null;
+
+  let currentRoute = "root";
+  let filterState = { tags: [], month: 0, region: "" };
+  let glossaryCat = "全部";
+  let pendingShared = null;
+  let srActiveIdx = -1;
+
+  const SPECIAL_IDS = new Set([
+    "trains-special",
+    "longhikes-special",
+    "food-special",
+    "wildlife-special",
+    "geology-special",
+  ]);
+
+  /* ---------- Load Data (Embedded or Fetch) ---------- */
+  async function loadData() {
+    if (global.__EMBEDDED_DATA__) {
+      return global.__EMBEDDED_DATA__;
+    }
+    const [cfgRes, glosRes, bookRes, photoRes] = await Promise.all([
+      fetch("data/config.json"),
+      fetch("data/glossary.json"),
+      fetch("data/swiss.json"),
+      fetch("data/photos.json").catch(() => null),
+    ]);
+    if (!cfgRes.ok || !glosRes.ok || !bookRes.ok) {
+      throw new Error("无法加载数据文件，请通过本地服务器打开或使用单文件构建版 dist/index.html。");
+    }
+    const photos = photoRes && photoRes.ok ? await photoRes.json() : {};
+    return {
+      cfg: await cfgRes.json(),
+      glossary: await glosRes.json(),
+      book: await bookRes.json(),
+      photos,
+    };
+  }
+
+  /* ---------- Index Tree & Glossary ---------- */
+  function indexBook(root) {
+    NODES.clear();
+    FLAT_PAGES.length = 0;
+
+    function walk(node, parent, region) {
+      const reg = node.kind === "region" ? node : region;
+      node._parent = parent ? parent.id : null;
+      node._regionId = reg ? reg.id : null;
+      node._regionName = reg ? reg.name : null;
+      node._regionColor = reg && reg.color ? reg.color : "#2f607d";
+      node._path = parent ? [...parent._path, node.id] : [node.id];
+
+      NODES.set(node.id, node);
+      FLAT_PAGES.push(node.id);
+
+      if (Array.isArray(node.children)) {
+        for (const ch of node.children) walk(ch, node, reg);
+      }
+    }
+    walk(root, null, null);
+
+    ALL_PLANNABLE = Array.from(NODES.values()).filter(
+      (n) => (n.kind === "spot" || n.kind === "train") && n.lat != null
+    );
+    ALL_ROUTES = Array.from(NODES.values()).filter(
+      (n) => Array.isArray(n.route) && n.route.length >= 2
+    );
+  }
+
+  function indexGlossary(list) {
+    TERM_MAP.clear();
+    ALIAS_TO_TERM.clear();
+    const aliases = [];
+    for (const item of list) {
+      TERM_MAP.set(item.id, item);
+      const set = new Set([item.term, ...(item.aliases || [])]);
+      for (const a of set) {
+        if (!a || a.length < 2) continue;
+        ALIAS_TO_TERM.set(a, item.id);
+        aliases.push(a);
+      }
+    }
+    aliases.sort((a, b) => b.length - a.length);
+    const pattern = aliases.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    TERM_REGEX = pattern ? new RegExp(`(${pattern})`, "g") : null;
+  }
+
+  function linkTerms(text) {
+    const safe = esc(text);
+    if (!TERM_REGEX) return safe;
+    return safe.replace(TERM_REGEX, (match) => {
+      const tid = ALIAS_TO_TERM.get(match);
+      if (!tid) return match;
+      return `<button type="button" class="term-link" data-term="${tid}">${match}</button>`;
+    });
+  }
+
+  function collectLeafSpots(node) {
+    const out = [];
+    function rec(n) {
+      if ((n.kind === "spot" || n.kind === "train") && n.lat != null) out.push(n);
+      if (Array.isArray(n.children)) n.children.forEach(rec);
+    }
+    rec(node);
+    return out;
+  }
+
+  function collectAllLeaves(node) {
+    const out = [];
+    function rec(n) {
+      if (!n.children || !n.children.length) out.push(n);
+      else n.children.forEach(rec);
+    }
+    rec(node);
+    return out;
+  }
+
+  /* ---------- Bespoke Alpine SVG Banner + Verified Wikimedia Photo Hero ---------- */
+  function buildHeroSVG(node) {
+    const accent = node._regionColor || "#2f607d";
+    const isTrain = node.kind === "train";
+    const isLake = (node.tags || []).includes("lake") || (node.tags || []).includes("boat");
+    const isPeak = (node.tags || []).includes("peak") || (node.tags || []).includes("glacier");
+    const seed = Array.from(node.id).reduce((a, c) => a + c.charCodeAt(0), 0);
+    const p1 = 110 + (seed % 90);
+    const p2 = 270 + ((seed * 7) % 120);
+    const p3 = 480 + ((seed * 13) % 110);
+    const coordStr =
+      node.lat != null ? `${node.lat.toFixed(4)}°N · ${node.lng.toFixed(4)}°E` : "SWISS ALPS";
+    const elevStr = node.info && node.info.elevation ? `ELEV ${node.info.elevation}` : node.badge || "";
+
+    return `
+      <svg class="hero-art" viewBox="0 0 720 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hg-${node.id}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="${accent}" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <rect width="720" height="132" fill="url(#hg-${node.id})"/>
+        <g fill="none" stroke="${accent}" stroke-opacity="0.16" stroke-width="1">
+          <ellipse cx="${p2}" cy="118" rx="220" ry="64"/>
+          <ellipse cx="${p2}" cy="118" rx="160" ry="44"/>
+          <ellipse cx="${p2}" cy="118" rx="95" ry="26"/>
+          <path d="M0 28 H720 M0 64 H720 M0 100 H720" stroke-dasharray="3 6" stroke-opacity="0.12"/>
+        </g>
+        <path d="M0 132 L0 94 L${p1} ${isPeak ? 36 : 56} L${p1 + 78} 84 L${p2} ${isPeak ? 22 : 44} L${p2 + 95} 78 L${p3} ${isPeak ? 38 : 58} L${p3 + 110} 82 L720 52 L720 132 Z"
+              fill="${accent}" fill-opacity="0.18"/>
+        <path d="M0 132 L0 108 L${p1 + 40} 72 L${p2 + 20} 54 L${p3 - 20} 74 L650 66 L720 96 L720 132 Z"
+              fill="${accent}" fill-opacity="0.28"/>
+        ${isLake ? `<path d="M0 112 Q180 103 360 112 T720 110 L720 132 L0 132 Z" fill="#4f88a8" fill-opacity="0.28"/>` : ""}
+        ${isTrain ? `<path d="M24 98 C180 62, 310 108, 490 66 S640 72, 700 50" fill="none" stroke="#b64336" stroke-width="2.4" stroke-dasharray="6 4" stroke-opacity="0.72"/>` : ""}
+        <text x="20" y="24" font-family="ui-monospace, monospace" font-size="10.5" fill="${accent}" opacity="0.85" letter-spacing="1.2">${esc(coordStr)}</text>
+        <text x="700" y="24" text-anchor="end" font-family="ui-monospace, monospace" font-size="10.5" fill="${accent}" opacity="0.85" letter-spacing="0.8">${esc(elevStr)}</text>
+      </svg>
+    `;
+  }
+
+  function buildHeroMedia(node) {
+    const photo = PHOTOS[node.id];
+    const svg = buildHeroSVG(node);
+    if (!photo || !photo.src) {
+      return `<div class="hero-media">${svg}</div>`;
+    }
+    const creditText = `📷 ${photo.by || "Wikimedia Commons"} · ${photo.lic || "CC"}`;
+    const creditEl = photo.page
+      ? `<a class="hero-credit" href="${esc(photo.page)}" target="_blank" rel="noopener noreferrer" title="查看 Wikimedia Commons 原图与许可">${esc(creditText)}</a>`
+      : `<span class="hero-credit">${esc(creditText)}</span>`;
+    return `
+      <div class="hero-media">
+        <div class="hero-photo-wrap" data-photo-fallback="1">
+          <img class="hero-photo" src="${esc(photo.src)}" alt="${esc(node.name)}" loading="eager" referrerpolicy="no-referrer"
+               onerror="this.parentElement.outerHTML=this.parentElement.nextElementSibling.innerHTML">
+          ${creditEl}
+        </div>
+        <template>${svg}</template>
+      </div>
+    `;
+  }
+
+  /* ---------- Per-Spot Practical Travel Links (Webcam / SBB / Booking / Maps / Food) ---------- */
+  function renderTravelLinks(node) {
+    if (node.lat == null || node.kind === "root" || node.kind === "region" || node.kind === "dest") {
+      return "";
+    }
+    const isSpotOrTrain = node.kind === "spot" || node.kind === "train";
+    if (!isSpotOrTrain) return "";
+
+    const qName = (node.sub || node.name).split("·")[0].split("–")[0].trim();
+    const sbbStop = node.sbb || node.hub || qName;
+    const isMountain = (node.tags || []).some((t) =>
+      ["peak", "glacier", "ski", "cable", "hike", "longhike"].includes(t)
+    );
+
+    const links = [];
+
+    // 1. Live Webcam / Weather
+    if (node.webcam) {
+      links.push({ icon: "📷", label: "实时摄像头", url: node.webcam });
+    } else if (isMountain) {
+      links.push({
+        icon: "📷",
+        label: "雪山实时画面",
+        url: `https://www.google.com/search?q=${encodeURIComponent(qName + " webcam live roundshot")}`,
+      });
+    } else {
+      links.push({
+        icon: "☁",
+        label: "MeteoSwiss 天气",
+        url: `https://www.meteoswiss.admin.ch/local-forecasts/${encodeURIComponent(qName.toLowerCase())}.html`,
+      });
+    }
+
+    // 2. SBB Timetable
+    links.push({
+      icon: "🚆",
+      label: `SBB 时刻 (${sbbStop.slice(0, 10)})`,
+      url: `https://www.sbb.ch/en?stops=%5B%7B%22value%22%3A%22%22%2C%22type%22%3A%22ID%22%2C%22label%22%3A%22%22%7D%2C%7B%22value%22%3A%22${encodeURIComponent(sbbStop)}%22%2C%22type%22%3A%22NAME%22%2C%22label%22%3A%22${encodeURIComponent(sbbStop)}%22%7D%5D`,
+    });
+
+    // 3. Google Maps & Apple Maps
+    links.push({
+      icon: "📍",
+      label: "Google 地图",
+      url: `https://www.google.com/maps/search/?api=1&query=${node.lat},${node.lng}`,
+    });
+
+    // 4. Booking.com nearby lodging
+    links.push({
+      icon: "🏨",
+      label: "Booking 周边住宿",
+      url: `https://www.booking.com/searchresults.zh-cn.html?ss=${encodeURIComponent(qName + ", Switzerland")}&latitude=${node.lat}&longitude=${node.lng}`,
+    });
+
+    // 5. Nearby restaurants
+    links.push({
+      icon: "🍽",
+      label: "周边餐厅",
+      url: `https://www.google.com/maps/search/${encodeURIComponent("restaurant near " + qName)}/@${node.lat},${node.lng},14z`,
+    });
+
+    // 6. Wikipedia background
+    if (node.wiki) {
+      links.push({
+        icon: "📖",
+        label: "Wikipedia",
+        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(node.wiki.replace(/ /g, "_"))}`,
+      });
+    }
+
+    return `
+      <div class="travel-links">
+        ${links
+          .map(
+            (l) =>
+              `<a class="tlink" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${l.icon}</span><span>${esc(l.label)}</span></a>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  /* ---------- Render Helpers ---------- */
+  function renderBreadcrumbs(node) {
+    if (!node || !node._path || node._path.length <= 1) return "";
+    const parts = node._path.map((pid, idx) => {
+      const n = NODES.get(pid);
+      const isLast = idx === node._path.length - 1;
+      if (isLast) return `<span>${esc(n.name)}</span>`;
+      return `<button type="button" class="crumb-btn" data-nav="${pid}">${esc(n.name)}</button><span class="crumb-sep">/</span>`;
+    });
+    return `<nav class="crumbs" aria-label="面包屑导航">${parts.join("")}</nav>`;
+  }
+
+  function renderTags(tagIds, clickable = true) {
+    if (!tagIds || !tagIds.length) return "";
+    const pills = tagIds
+      .map((tid) => {
+        const t = CFG.tags[tid];
+        if (!t) return "";
+        const extra = tid === "stp-free" ? " pass-free" : "";
+        if (clickable) {
+          return `<button type="button" class="tag-pill${extra}" data-filter-tag="${tid}">${t.icon} ${esc(t.label)}</button>`;
+        }
+        return `<span class="tag-pill${extra}">${t.icon} ${esc(t.label)}</span>`;
+      })
+      .join("");
+    return `<div class="tag-list">${pills}</div>`;
+  }
+
+  function renderRatings(r) {
+    if (!r) return "";
+    const dots = (val, cls) =>
+      Array.from({ length: 5 }, (_, i) => `<span class="rdot${i < val ? " " + cls : ""}"></span>`).join("");
+    return `
+      <div class="rating-strip">
+        <div class="rating-item"><small>风景指数</small><div class="rating-dots">${dots(r.scenic || 4, "on")}</div></div>
+        <div class="rating-item"><small>体力需求</small><div class="rating-dots">${dots(r.effort || 1, "on-green")}</div></div>
+        <div class="rating-item"><small>旺季人流</small><div class="rating-dots">${dots(r.crowd || 3, "on-blue")}</div></div>
+      </div>
+    `;
+  }
+
+  function renderSeasonStrip(months) {
+    if (!months || !months.length) return "";
+    const set = new Set(months);
+    const boxes = Array.from({ length: 12 }, (_, i) => {
+      const m = i + 1;
+      return `<span class="m-box${set.has(m) ? " best" : ""}">${m}</span>`;
+    }).join("");
+    return `<div class="season-strip" title="绿色为推荐造访月份">${boxes}</div>`;
+  }
+
+  function renderInfoGrid(node) {
+    if (!node.info) return "";
+    const order = ["elevation", "distance", "duration", "hours", "ticket", "pass", "transit", "tips"];
+    const cells = [];
+    for (const k of order) {
+      if (!node.info[k]) continue;
+      const wide = k === "transit" || k === "tips" || k === "pass" || k === "distance" ? " wide" : "";
+      cells.push(`
+        <div class="info-cell${wide}">
+          <span class="info-k">${esc(CFG.infoLabels[k] || k)}</span>
+          <span class="info-v">${linkTerms(node.info[k])}</span>
+        </div>
+      `);
+    }
+    if (node.season && node.season.length) {
+      cells.push(`
+        <div class="info-cell wide">
+          <span class="info-k">推荐月份（1–12月）</span>
+          ${renderSeasonStrip(node.season)}
+        </div>
+      `);
+    }
+    return `<div class="info-grid">${cells.join("")}</div>`;
+  }
+
+  function renderTable(tbl) {
+    if (!tbl) return "";
+    const ths = tbl.headers.map((h) => `<th>${esc(h)}</th>`).join("");
+    const trs = tbl.rows
+      .map((row) => `<tr>${row.map((c) => `<td>${linkTerms(c)}</td>`).join("")}</tr>`)
+      .join("");
+    return `
+      <div class="table-wrap" data-noswipe="1">
+        <table class="techo-table">
+          ${tbl.caption ? `<caption>${esc(tbl.caption)}</caption>` : ""}
+          <thead><tr>${ths}</tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+        ${tbl.note ? `<div class="table-note">${linkTerms(tbl.note)}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function renderNodeCard(n) {
+    const canSave = n.kind === "spot" || n.kind === "train";
+    const saved = canSave && planner.isSaved(n.id);
+    const photo = PHOTOS[n.id];
+    const kindLabel =
+      n.kind === "region"
+        ? n.badge || "大区"
+        : n.kind === "dest"
+        ? `分卷 · ${(n.children || []).length} 条目`
+        : n.kind === "train"
+        ? (n.tags || []).includes("longhike")
+          ? "长线徒步"
+          : "观光列车"
+        : n.kind === "article"
+        ? "百科 / 攻略"
+        : (n.info && n.info.elevation) || "精选景点";
+    const footLeft =
+      n.kind === "region"
+        ? `${collectAllLeaves(n).length} 条收录`
+        : n.kind === "dest"
+        ? `基地：${n.hub || "区域内"}`
+        : n.duration
+        ? `建议 ${global.SwissUtils.formatMin(n.duration)}`
+        : "点击翻阅";
+
+    const thumbHtml =
+      photo && photo.src
+        ? `<div class="card-thumb-wrap"><img class="card-thumb" src="${esc(photo.src)}" alt="${esc(n.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>`
+        : "";
+
+    return `
+      <article class="node-card" data-nav="${n.id}" data-hover-pin="${n.id}" style="--accent:${n._regionColor || "#2f607d"}">
+        <div>
+          ${thumbHtml}
+          <div class="card-top">
+            <div>
+              <div class="card-kicker">${esc(kindLabel)}</div>
+              <h3 class="card-title">${esc(n.name)}</h3>
+            </div>
+            ${
+              canSave
+                ? `<button type="button" class="card-save-btn${saved ? " saved" : ""}" data-toggle-save="${n.id}" title="${
+                    saved ? "移出我的手帖清单" : "加入我的手帖清单"
+                  }">${saved ? "✓" : "+"}</button>`
+                : ""
+            }
+          </div>
+          ${n.sub ? `<div class="card-sub">${esc(n.sub)}</div>` : ""}
+          ${n.lead ? `<p class="card-lead">${esc(n.lead)}</p>` : ""}
+        </div>
+        <div class="card-foot">
+          <span>${esc(footLeft)}</span>
+          <span>翻阅 →</span>
+        </div>
+      </article>
+    `;
+  }
+
+  /* ---------- Page Views ---------- */
+  function renderBookNode(node) {
+    const canSave = node.kind === "spot" || node.kind === "train";
+    const saved = canSave && planner.isSaved(node.id);
+
+    let html = renderBreadcrumbs(node);
+
+    html += `
+      <div class="hero-card">
+        ${buildHeroMedia(node)}
+        <div class="hero-body">
+          <div class="eyebrow">${esc(node.badge || node._regionName || CFG.eyebrow)}</div>
+          <h1 class="page-title">${esc(node.name)}</h1>
+          ${node.sub ? `<div class="page-sub">${esc(node.sub)}</div>` : ""}
+          ${node.lead ? `<p class="page-lead">${linkTerms(node.lead)}</p>` : ""}
+          ${renderTags(node.tags, true)}
+          ${
+            canSave
+              ? `<div class="action-row">
+                  <button type="button" class="btn ${saved ? "btn-saved" : "btn-primary"}" data-toggle-save="${node.id}">
+                    ${saved ? "✓ 已加入手帖清单" : "+ 加入我的手帖清单"}
+                  </button>
+                  <button type="button" class="btn" id="focusMapBtn">⌖ 地图居中定位</button>
+                </div>`
+              : ""
+          }
+          ${renderTravelLinks(node)}
+        </div>
+      </div>
+    `;
+
+    // Root quick launchers & separated Regions vs 5 Special Encyclopedias
+    if (node.kind === "root") {
+      const geoRegions = node.children.filter((c) => !SPECIAL_IDS.has(c.id));
+      const specials = node.children.filter((c) => SPECIAL_IDS.has(c.id));
+      const totalSpots = Array.from(NODES.values()).filter((n) => n.kind === "spot").length;
+
+      html += `
+        <div class="quick-strip">
+          <button type="button" class="quick-tile" data-nav="filter">
+            <strong>◈ 四季时令 & 标签筛选</strong>
+            <small>按月份、体力、通票筛选 ${totalSpots}+ 地点</small>
+          </button>
+          <button type="button" class="quick-tile" data-nav="trains-special">
+            <strong>⊶ 八大观光列车与通票</strong>
+            <small>全境 8 条列车轨迹 + 交通卡避坑表</small>
+          </button>
+          <button type="button" class="quick-tile" data-nav="longhikes-special">
+            <strong>⟿ Via Alpina 长线徒步</strong>
+            <small>穿越瑞士 1 号线、沃克尔高线与步道表</small>
+          </button>
+          <button type="button" class="quick-tile" data-nav="plan">
+            <strong>✦ 我的手帖 & 自动行程</strong>
+            <small>6 套精选路线模板 + 二维码 & 长图</small>
+          </button>
+        </div>
+      `;
+
+      if (node.body && node.body.length) {
+        html += `<div class="prose">${node.body.map((p) => `<p>${linkTerms(p)}</p>`).join("")}</div>`;
+      }
+      if (node.highlights && node.highlights.length) {
+        html += `
+          <div class="highlights-box">
+            <h3>✦ 完整百科版使用指南</h3>
+            <ul>${node.highlights.map((h) => `<li>${linkTerms(h)}</li>`).join("")}</ul>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="section-head">
+          <h2>八大地理风物卷（含勃朗峰与列支敦士登）</h2>
+          <small>共 ${geoRegions.length} 卷 · ${totalSpots} 处精选景点</small>
+        </div>
+        <div class="cards-grid">${geoRegions.map(renderNodeCard).join("")}</div>
+
+        <div class="section-head">
+          <h2>五大深度专题与风物小辞典</h2>
+          <small>观光火车 · 长线徒步 · 美食 · 动植物 · 地质</small>
+        </div>
+        <div class="cards-grid">${specials.map(renderNodeCard).join("")}</div>
+      `;
+      return html;
+    }
+
+    html += renderRatings(node.rating);
+    html += renderInfoGrid(node);
+
+    if (node.body && node.body.length) {
+      html += `<div class="prose">${node.body.map((p) => `<p>${linkTerms(p)}</p>`).join("")}</div>`;
+    }
+
+    if (node.table) {
+      html += renderTable(node.table);
+    }
+
+    if (node.highlights && node.highlights.length) {
+      html += `
+        <div class="highlights-box">
+          <h3>✦ 手帖备忘与亮点</h3>
+          <ul>${node.highlights.map((h) => `<li>${linkTerms(h)}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    if (Array.isArray(node.children) && node.children.length) {
+      const secTitle =
+        node.kind === "region"
+          ? SPECIAL_IDS.has(node.id)
+            ? "专题分卷"
+            : "下辖目的地与区域"
+          : "收录条目与图鉴";
+      html += `
+        <div class="section-head">
+          <h2>${secTitle}</h2>
+          <small>共 ${node.children.length} 项 · 悬停卡片联动左图</small>
+        </div>
+        <div class="cards-grid">
+          ${node.children.map(renderNodeCard).join("")}
+        </div>
+      `;
+    }
+
+    return html;
+  }
+
+  function renderFilterPage() {
+    const searchable = Array.from(NODES.values()).filter(
+      (n) => (n.kind === "spot" || n.kind === "train" || n.kind === "article") && n.lat != null
+    );
+    const matches = searchable.filter((n) => {
+      if (filterState.region && n._regionId !== filterState.region) return false;
+      if (filterState.month && !(n.season || []).includes(filterState.month)) return false;
+      for (const tid of filterState.tags) {
+        if (!(n.tags || []).includes(tid)) return false;
+      }
+      return true;
+    });
+
+    const monthHdrs = Array.from({ length: 12 }, (_, i) => {
+      const m = i + 1;
+      const active = filterState.month === m ? " active" : "";
+      return `<button type="button" class="sm-hdr m-btn${active}" data-sel-month="${m}">${m}月</button>`;
+    }).join("");
+
+    const rowsHtml = CFG.seasonCalendar
+      .map((row) => {
+        const rowActive = filterState.tags.includes(row.tag) ? " active" : "";
+        const cells = row.months
+          .map((lvl) => `<span class="sm-cell l${lvl}" style="${lvl > 0 ? `background:${row.color}` : ""}"></span>`)
+          .join("");
+        return `<button type="button" class="sm-row-label${rowActive}" data-toggle-tag="${row.tag}" title="${esc(row.desc)}">${esc(row.label)}</button>${cells}`;
+      })
+      .join("");
+
+    const groupsHtml = CFG.tagGroups
+      .map((g) => {
+        const pills = g.tags
+          .map((tid) => {
+            const t = CFG.tags[tid];
+            if (!t) return "";
+            const on = filterState.tags.includes(tid) ? " active" : "";
+            return `<button type="button" class="tag-pill${on}" data-toggle-tag="${tid}">${t.icon} ${esc(t.label)}</button>`;
+          })
+          .join("");
+        return `<div class="filter-group"><div class="filter-group-title">${esc(g.label)}</div><div class="tag-list">${pills}</div></div>`;
+      })
+      .join("");
+
+    const regPills =
+      `<button type="button" class="tag-pill${!filterState.region ? " active" : ""}" data-sel-region="">全境</button>` +
+      BOOK.children
+        .map(
+          (r) =>
+            `<button type="button" class="tag-pill${filterState.region === r.id ? " active" : ""}" data-sel-region="${r.id}">${esc(
+              r.name.replace(/^专题[一二三四五] · /, "")
+            )}</button>`
+        )
+        .join("");
+
+    return `
+      <div class="eyebrow">FILTER & SEASONAL CALENDAR · 筛选与四季时令</div>
+      <h1 class="page-title">按季节、兴趣与通票筛选瑞士</h1>
+      <p class="page-sub">点击下方月份或任意标签组合，左侧地图与右侧列表同步过滤。</p>
+
+      <div class="season-matrix" data-noswipe="1">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;">
+          <span>阿尔卑斯四季时令表（点击月份列按月筛选）</span>
+          ${filterState.month ? `<button type="button" class="link-btn" data-sel-month="0">取消月份筛选</button>` : ""}
+        </div>
+        <div class="sm-grid">
+          <div class="sm-hdr" style="text-align:left">时令主题</div>
+          ${monthHdrs}
+          ${rowsHtml}
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">按大区 / 专题范围</div>
+        <div class="tag-list">${regPills}</div>
+      </div>
+      ${groupsHtml}
+
+      <div class="filter-bar-summary">
+        <span>匹配 <strong>${matches.length}</strong> 条目${filterState.month ? ` · ${filterState.month}月适宜` : ""}${
+      filterState.tags.length ? ` · 已选 ${filterState.tags.length} 个标签` : ""
+    }</span>
+        <div>
+          <button type="button" class="btn btn-sm" id="resetFilterBtn">重置筛选</button>
+        </div>
+      </div>
+
+      ${
+        matches.length
+          ? `<div class="cards-grid">${matches.map(renderNodeCard).join("")}</div>`
+          : `<div class="highlights-box"><p style="margin:0">没有同时满足所有条件的条目，试着减少一两个标签看看。</p></div>`
+      }
+    `;
+  }
+
+  function renderGlossaryPage(focusTermId) {
+    const cats = ["全部", ...Array.from(new Set(GLOSSARY.map((g) => g.cat)))];
+    const items =
+      glossaryCat === "全部" ? GLOSSARY : GLOSSARY.filter((g) => g.cat === glossaryCat);
+
+    return `
+      <div class="eyebrow">GLOSSARY · 瑞士随行小辞典</div>
+      <h1 class="page-title">交通、地貌、风物与实操词典</h1>
+      <p class="page-sub">正文中所有带蓝色虚线下划线的专有名词均收录于此，共 ${GLOSSARY.length} 条原创释义。</p>
+
+      <div class="glossary-cat-tabs">
+        ${cats
+          .map(
+            (c) =>
+              `<button type="button" class="tag-pill${glossaryCat === c ? " active" : ""}" data-gloss-cat="${esc(c)}">${esc(c)}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="glossary-list">
+        ${items
+          .map(
+            (g) => `
+          <article class="glossary-card${focusTermId === g.id ? " highlight" : ""}" id="gloss-${g.id}">
+            <div class="glossary-card-head">
+              <h3>${esc(g.term)}</h3>
+              <span class="sr-kind">${esc(g.cat)}</span>
+            </div>
+            <small>${esc(g.foreign)}</small>
+            <p style="color:var(--ink);font-weight:500">${esc(g.summary)}</p>
+            <p>${esc(g.detail)}</p>
+          </article>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderPlanPage() {
+    const p = planner.getActive();
+    const plans = planner.getPlans();
+    const modeLbl = p.mode === "drive" ? "自驾" : "SBB 公共交通";
+
+    let sharedBanner = "";
+    if (pendingShared) {
+      sharedBanner = `
+        <div class="highlights-box" style="margin-top:0">
+          <h3>✦ 收到一份分享的瑞士行程：「${esc(pendingShared.name)}」</h3>
+          <p style="margin:4px 0 10px;font-size:13.5px">共 ${pendingShared.days} 天、包含 ${pendingShared.saved.length} 个精选景点。</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" id="importSharedBtn">导入到我的方案</button>
+            <button type="button" class="btn btn-sm" id="dismissSharedBtn">暂不导入</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const planTabsHtml = `
+      <div class="plan-tabs">
+        ${plans
+          .map(
+            (pl) =>
+              `<button type="button" class="plan-tab${pl.id === p.id ? " active" : ""}" data-switch-plan="${pl.id}">${esc(
+                pl.name
+              )} (${pl.saved.length})</button>`
+          )
+          .join("")}
+        <button type="button" class="btn btn-sm" id="newPlanBtn">+ 新建方案</button>
+        <button type="button" class="btn btn-sm" id="renamePlanBtn">改名</button>
+        <button type="button" class="btn btn-sm" id="deletePlanBtn">清空/删除</button>
+      </div>
+    `;
+
+    const presetsHtml = `
+      <div class="section-head" style="margin-top:16px">
+        <h2>快速体验 · 6 套官方精选灵感路线</h2>
+        <small>一键载入后可自由增删与重排</small>
+      </div>
+      <div class="preset-strip">
+        ${CFG.presets
+          .map(
+            (pr) => `
+          <button type="button" class="preset-card" data-load-preset="${pr.id}">
+            <strong>${esc(pr.name)}</strong>
+            <p>${esc(pr.desc)}</p>
+          </button>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    const savedChips = p.saved.length
+      ? `<div class="wishlist-chips">${p.saved
+          .map((id) => {
+            const n = NODES.get(id);
+            if (!n) return "";
+            return `<span class="wish-chip"><a href="#${id}" style="text-decoration:none;color:inherit">${esc(
+              n.name
+            )}</a><button type="button" data-toggle-save="${id}" title="移出清单">×</button></span>`;
+          })
+          .join("")}</div>`
+      : `<p style="color:var(--muted);font-size:13.5px;margin:6px 0">还没有收藏景点——浏览左侧地图或下方 6 套精选预设路线，随时点击「+」加入清单。</p>`;
+
+    let scheduleHtml = "";
+    if (p.schedule.length) {
+      scheduleHtml = p.schedule
+        .map((d, dIdx) => {
+          const stats = planner.computeDayStats(d, p.mode);
+          const isSel = p.selectedDay === d.day;
+          const stopsHtml = stats.nodes
+            .map((n, sIdx) => {
+              const leg =
+                sIdx > 0 && stats.legs[sIdx - 1]
+                  ? `<div class="transit-leg">↓ ${modeLbl}约 ${stats.legs[sIdx - 1].min} 分钟（直线 ${stats.legs[sIdx - 1].km} km）</div>`
+                  : "";
+              return `
+                ${leg}
+                <div class="stop-row" data-hover-pin="${n.id}">
+                  <div class="stop-main">
+                    <span class="stop-idx">${sIdx + 1}</span>
+                    <div class="stop-info">
+                      <button type="button" class="stop-name-btn" data-nav="${n.id}">${esc(n.name)}</button>
+                      <div class="stop-sub">${esc(n._regionName || "")} · 建议 ${global.SwissUtils.formatMin(
+                n.duration || 120
+              )}${n.info && n.info.elevation ? ` · 海拔 ${esc(n.info.elevation)}` : ""}</div>
+                    </div>
+                  </div>
+                  <div class="stop-ops">
+                    <button type="button" class="mini-icon-btn" data-move-stop="${dIdx}:${sIdx}:-1" title="上移">↑</button>
+                    <button type="button" class="mini-icon-btn" data-move-stop="${dIdx}:${sIdx}:1" title="下移">↓</button>
+                    <button type="button" class="mini-icon-btn" data-shift-day="${dIdx}:${sIdx}:-1" title="移到前一天">‹D</button>
+                    <button type="button" class="mini-icon-btn" data-shift-day="${dIdx}:${sIdx}:1" title="移到后一天">D›</button>
+                    <button type="button" class="mini-icon-btn danger" data-toggle-save="${n.id}" title="移除">×</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <div class="day-card${isSel ? " active-day" : ""}">
+              <div class="day-head" data-select-day="${d.day}" title="点击在左侧地图仅高亮这一天的路线">
+                <div class="day-head-left">
+                  <span class="day-num">DAY ${d.day}</span>
+                  <strong>建议落脚：${esc(d.hub)}</strong>
+                </div>
+                <div class="day-meta">
+                  游玩 ${global.SwissUtils.formatMin(stats.visitMin)} · 交通约 ${global.SwissUtils.formatMin(
+            stats.transitMin
+          )} · ${isSel ? "地图单日聚焦中" : "点此地图聚焦"}
+                </div>
+              </div>
+              <div class="day-stops">${stopsHtml}</div>
+            </div>
+          `;
+        })
+        .join("");
+    } else if (p.saved.length) {
+      scheduleHtml = `
+        <div class="highlights-box">
+          <p style="margin:0">你已收藏 <strong>${p.saved.length}</strong> 个地点，点击上方「<strong>✨ 智能生成多日行程</strong>」，系统会自动按瑞士大区地理聚类与最短路径排定逐日顺序与住宿建议。</p>
+        </div>
+      `;
+    }
+
+    return `
+      ${sharedBanner}
+      <div class="eyebrow">ITINERARY PLANNER · 我的手帖与行程规划</div>
+      <h1 class="page-title">${esc(p.name)}</h1>
+      <p class="page-sub">支持多版本方案管理、按地理聚类与交通耗时智能排程、短链二维码同步与手账风长图导出。</p>
+
+      ${planTabsHtml}
+
+      <div class="plan-controls">
+        <div class="field">
+          <label for="planDays">计划天数</label>
+          <select id="planDays">
+            ${Array.from({ length: 14 }, (_, i) => i + 1)
+              .map((d) => `<option value="${d}"${p.days === d ? " selected" : ""}>${d} 天</option>`)
+              .join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label for="planPace">行程节奏</label>
+          <select id="planPace">
+            <option value="relaxed"${p.pace === "relaxed" ? " selected" : ""}>轻松漫游（每天 1–2 点）</option>
+            <option value="balanced"${p.pace === "balanced" ? " selected" : ""}>经典均衡（每天 2–3 点）</option>
+            <option value="active"${p.pace === "active" ? " selected" : ""}>充实深度（每天 3–4 点）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="planMode">主要交通</label>
+          <select id="planMode">
+            <option value="transit"${p.mode === "transit" ? " selected" : ""}>瑞士公共交通 (SBB)</option>
+            <option value="drive"${p.mode === "drive" ? " selected" : ""}>自驾公路</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="planGateway">出发门户</label>
+          <select id="planGateway">
+            ${CFG.gateways
+              .map((g) => `<option value="${g.id}"${p.gateway === g.id ? " selected" : ""}>${esc(g.name)}</option>`)
+              .join("")}
+          </select>
+        </div>
+      </div>
+
+      <div class="action-row" style="margin-bottom:18px">
+        <button type="button" class="btn btn-primary" id="autoScheduleBtn">✨ 智能生成多日行程</button>
+        <button type="button" class="btn btn-alpine" id="sharePlanBtn"${!p.saved.length ? " disabled" : ""}>↗ 分享链接与二维码</button>
+        <button type="button" class="btn" id="posterBtn"${!p.saved.length ? " disabled" : ""}>▤ 生成手账行程长图</button>
+      </div>
+
+      <div class="section-head">
+        <h2>已收藏清单 (${p.saved.length})</h2>
+        <small><button type="button" class="link-btn" data-nav="filter">+ 去筛选更多景点</button></small>
+      </div>
+      ${savedChips}
+
+      ${
+        scheduleHtml
+          ? `<div class="section-head"><h2>逐日行程时间轴</h2><small>点击「DAY X」标题栏可在左图聚焦单日轨迹</small></div>${scheduleHtml}`
+          : ""
+      }
+
+      ${presetsHtml}
+    `;
+  }
+
+  /* ---------- Sync Left-Leaf Map With Current Route ---------- */
+  const ROUTE_COLORS = {
+    "glacier-express": "#b64336",
+    "bernina-express": "#c85b2c",
+    "goldenpass": "#b88a28",
+    "gotthard-panorama": "#2f607d",
+    "voralpen-express": "#3e7a5e",
+    "mont-blanc-express": "#7c5a85",
+    "centovalli-express": "#9c4d66",
+    "palm-express": "#c26d4a",
+    "via-alpina-overview": "#3d6b56",
+    "via-alpina-berner": "#2e7d5b",
+    "walkers-haute-route": "#8e4a3b",
+  };
+
+  function syncMap() {
+    if (!map) return;
+    const p = planner.getActive();
+    const savedSet = new Set(p.saved);
+    const mobileLabel = $("#mapMobileLabel");
+
+    const baseRoutes = ALL_ROUTES.map((r) => ({
+      id: r.id,
+      name: r.name,
+      coords: r.route,
+      color: ROUTE_COLORS[r.id] || r._regionColor || "#b64336",
+      active: false,
+      dashed: true,
+    }));
+
+    if (currentRoute === "plan") {
+      if (mobileLabel) mobileLabel.textContent = `行程路线图 · ${p.name}`;
+      const schedule = p.schedule.length
+        ? p.schedule
+        : p.saved.length
+        ? [{ day: 1, stops: p.saved }]
+        : [];
+      const dayPalette = ["#b64336", "#2f607d", "#3d6b56", "#b87433", "#7c5a85", "#2e6a6e", "#9e3b33"];
+      const activeDays = p.selectedDay ? schedule.filter((d) => d.day === p.selectedDay) : schedule;
+      const markers = [];
+      const routes = [];
+      const fitPts = [];
+
+      activeDays.forEach((d) => {
+        const col = dayPalette[(d.day - 1) % dayPalette.length];
+        const coords = [];
+        d.stops.forEach((id, idx) => {
+          const n = NODES.get(id);
+          if (!n || n.lat == null) return;
+          coords.push([n.lat, n.lng]);
+          fitPts.push([n.lat, n.lng]);
+          markers.push({
+            id: n.id,
+            name: n.name,
+            shortName: `D${d.day}·${n.name.slice(0, 7)}`,
+            sub: n.sub,
+            lat: n.lat,
+            lng: n.lng,
+            color: col,
+            num: idx + 1,
+            active: !!p.selectedDay,
+            saved: true,
+            elevation: n.info && n.info.elevation,
+          });
+        });
+        if (coords.length > 1) {
+          routes.push({ id: `day-${d.day}`, coords, color: col, active: true, dashed: false });
+        }
+      });
+
+      map.setData({ markers, routes });
+      if (fitPts.length) map.fitPoints(fitPts, 64, 11.4, true);
+      else map.flyTo(CFG.defaultCenter[0], CFG.defaultCenter[1], CFG.defaultZoom, true);
+      return;
+    }
+
+    if (currentRoute === "filter") {
+      if (mobileLabel) mobileLabel.textContent = "筛选结果分布图";
+      const allMapItems = Array.from(NODES.values()).filter(
+        (n) => (n.kind === "spot" || n.kind === "train" || n.kind === "article") && n.lat != null
+      );
+      const matchSet = new Set(
+        allMapItems
+          .filter((n) => {
+            if (filterState.region && n._regionId !== filterState.region) return false;
+            if (filterState.month && !(n.season || []).includes(filterState.month)) return false;
+            for (const tid of filterState.tags) if (!(n.tags || []).includes(tid)) return false;
+            return true;
+          })
+          .map((n) => n.id)
+      );
+
+      const markers = allMapItems
+        .filter((n) => matchSet.has(n.id) || n.kind === "spot")
+        .map((n) => ({
+          id: n.id,
+          name: n.name,
+          shortName: n.name.length > 8 ? n.name.slice(0, 7) + "…" : n.name,
+          sub: n.sub,
+          lat: n.lat,
+          lng: n.lng,
+          color: n._regionColor,
+          saved: savedSet.has(n.id),
+          dimmed: !matchSet.has(n.id),
+          showLabel: matchSet.has(n.id),
+          elevation: n.info && n.info.elevation,
+        }));
+      map.setData({ markers, routes: baseRoutes.filter((r) => !(NODES.get(r.id).tags || []).includes("longhike")) });
+      const pts = allMapItems.filter((n) => matchSet.has(n.id)).map((n) => [n.lat, n.lng]);
+      if (pts.length) map.fitPoints(pts, 56, 11.2, true);
+      return;
+    }
+
+    if (currentRoute === "glossary") {
+      if (mobileLabel) mobileLabel.textContent = "瑞士全境地图";
+      const regionPins = BOOK.children
+        .filter((r) => !SPECIAL_IDS.has(r.id) && r.lat != null)
+        .map((r) => ({
+          id: r.id,
+          name: r.name,
+          shortName: r.name,
+          sub: r.sub,
+          lat: r.lat,
+          lng: r.lng,
+          color: r.color,
+          kind: "region",
+          showLabel: true,
+        }));
+      map.setData({ markers: regionPins, routes: baseRoutes.slice(0, 8) });
+      return;
+    }
+
+    const node = NODES.get(currentRoute) || BOOK;
+    if (mobileLabel) mobileLabel.textContent = `地图 · ${node.name}`;
+
+    if (node.kind === "root") {
+      const regionPins = BOOK.children
+        .filter((r) => !SPECIAL_IDS.has(r.id) && r.lat != null)
+        .map((r) => ({
+          id: r.id,
+          name: r.name,
+          shortName: r.name,
+          sub: r.sub,
+          lat: r.lat,
+          lng: r.lng,
+          color: r.color,
+          kind: "region",
+          showLabel: true,
+        }));
+      const spotPins = ALL_PLANNABLE.filter((n) => n.kind === "spot").map((n) => ({
+        id: n.id,
+        name: n.name,
+        shortName: n.name.slice(0, 6),
+        sub: n.sub,
+        lat: n.lat,
+        lng: n.lng,
+        color: n._regionColor,
+        saved: savedSet.has(n.id),
+        dimmed: !savedSet.has(n.id),
+        showLabel: savedSet.has(n.id),
+        elevation: n.info && n.info.elevation,
+      }));
+      map.setData({
+        markers: [...spotPins, ...regionPins],
+        routes: baseRoutes.filter((r) => !(NODES.get(r.id).tags || []).includes("longhike")),
+      });
+      map.flyTo(CFG.defaultCenter[0], CFG.defaultCenter[1], CFG.defaultZoom, true);
+      return;
+    }
+
+    // Scoped region / dest / spot / train / encyclopedia article
+    const scopedLeaves = collectAllLeaves(node).filter((n) => n.lat != null);
+    const scopedIds = new Set(scopedLeaves.map((n) => n.id));
+    if (node.lat != null && (node.kind === "spot" || node.kind === "train" || node.kind === "article")) {
+      scopedIds.add(node.id);
+    }
+
+    // Build marker set: show scoped items prominently + background spots dimmed
+    const pool = new Map();
+    ALL_PLANNABLE.forEach((n) => {
+      if (n.kind === "spot") pool.set(n.id, n);
+    });
+    scopedLeaves.forEach((n) => pool.set(n.id, n));
+    if (node.lat != null && node.kind !== "region" && node.kind !== "dest") pool.set(node.id, node);
+
+    const markers = Array.from(pool.values()).map((n) => ({
+      id: n.id,
+      name: n.name,
+      shortName: n.name.length > 9 ? n.name.slice(0, 8) + "…" : n.name,
+      sub: n.sub,
+      lat: n.lat,
+      lng: n.lng,
+      color: n._regionColor,
+      active: n.id === node.id,
+      saved: savedSet.has(n.id),
+      dimmed: scopedIds.size > 0 && !scopedIds.has(n.id),
+      showLabel: n.id === node.id || scopedIds.has(n.id),
+      elevation: n.info && n.info.elevation,
+    }));
+
+    const isTrainSection = node.id === "trains-special" || node.id === "scenic-trains-group";
+    const isHikeSection = node.id === "longhikes-special" || node.id === "via-alpina-group";
+
+    const routes = baseRoutes
+      .filter((rt) => {
+        const isHike = (NODES.get(rt.id).tags || []).includes("longhike");
+        if (isHikeSection || (node.tags || []).includes("longhike")) return isHike || rt.id === node.id;
+        return !isHike || rt.id === node.id;
+      })
+      .map((rt) => {
+        const active =
+          rt.id === node.id ||
+          (isTrainSection && !(NODES.get(rt.id).tags || []).includes("longhike")) ||
+          (isHikeSection && (NODES.get(rt.id).tags || []).includes("longhike"));
+        return { ...rt, active, dashed: !active };
+      });
+
+    map.setData({ markers, routes });
+
+    if (Array.isArray(node.route) && node.route.length >= 2) {
+      map.fitPoints(node.route, 54, 10.6, true);
+    } else if (node.kind === "region" || node.kind === "dest") {
+      const pts = scopedLeaves.map((n) => [n.lat, n.lng]);
+      if (pts.length >= 2) map.fitPoints(pts, 58, 11.8, true);
+      else if (node.lat != null) map.flyTo(node.lat, node.lng, node.zoom || 10.5, true);
+    } else if (node.lat != null) {
+      map.flyTo(node.lat, node.lng, node.zoom || 12.6, true);
+    }
+  }
+
+  /* ---------- Main Router & Renderer ---------- */
+  function navigate(route, opts = {}) {
+    closeTermPopover();
+    let target = route || "root";
+    let focusTerm = null;
+
+    if (target.startsWith("glossary/")) {
+      focusTerm = target.slice("glossary/".length);
+      target = "glossary";
+      glossaryCat = "全部";
+    }
+
+    if (target !== "filter" && target !== "glossary" && target !== "plan" && !NODES.has(target)) {
+      target = "root";
+    }
+
+    currentRoute = target;
+    if (!opts.skipHash) {
+      const hashTarget = focusTerm ? `#glossary/${focusTerm}` : `#${target}`;
+      if (location.hash !== hashTarget) history.pushState(null, "", hashTarget);
+    }
+
+    const container = $("#pageContent");
+    if (target === "filter") container.innerHTML = renderFilterPage();
+    else if (target === "glossary") container.innerHTML = renderGlossaryPage(focusTerm);
+    else if (target === "plan") container.innerHTML = renderPlanPage();
+    else container.innerHTML = renderBookNode(NODES.get(target));
+
+    const scroller = $("#pageScroll");
+    if (focusTerm) {
+      setTimeout(() => {
+        const el = $(`#gloss-${focusTerm}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 40);
+    } else {
+      if (scroller) scroller.scrollTop = 0;
+      window.scrollTo({ top: 0 });
+    }
+
+    syncChrome();
+    syncMap();
+  }
+
+  function syncChrome() {
+    $("#filterBtn").classList.toggle("active", currentRoute === "filter");
+    $("#glossaryBtn").classList.toggle("active", currentRoute === "glossary");
+    $("#planBtn").classList.toggle("active", currentRoute === "plan");
+    $("#mbFilter").classList.toggle("active", currentRoute === "filter");
+    $("#mbPlan").classList.toggle("active", currentRoute === "plan");
+
+    const cnt = planner.getActive().saved.length;
+    const b1 = $("#planCount");
+    const b2 = $("#mbPlanCnt");
+    b1.textContent = String(cnt);
+    b1.hidden = cnt === 0;
+    b2.textContent = String(cnt);
+    b2.hidden = cnt === 0;
+
+    const navFooter = $("#pageNav");
+    const idx = FLAT_PAGES.indexOf(currentRoute);
+    const prevBtn = $("#prevPageBtn");
+    const nextBtn = $("#nextPageBtn");
+    const mbPrev = $("#mbPrev");
+    const mbNext = $("#mbNext");
+
+    if (idx < 0) {
+      navFooter.hidden = true;
+      mbPrev.disabled = false;
+      mbNext.disabled = true;
+    } else {
+      navFooter.hidden = false;
+      const prevId = idx > 0 ? FLAT_PAGES[idx - 1] : null;
+      const nextId = idx < FLAT_PAGES.length - 1 ? FLAT_PAGES[idx + 1] : null;
+      prevBtn.disabled = !prevId;
+      nextBtn.disabled = !nextId;
+      mbPrev.disabled = !prevId;
+      mbNext.disabled = !nextId;
+      prevBtn.dataset.nav = prevId || "";
+      nextBtn.dataset.nav = nextId || "";
+      $("#prevPageName").textContent = prevId ? NODES.get(prevId).name : "已是卷首";
+      $("#nextPageName").textContent = nextId ? NODES.get(nextId).name : "已是卷末";
+      $("#pageFolio").textContent = `${idx + 1} / ${FLAT_PAGES.length}`;
+    }
+
+    $$(".toc-link").forEach((el) => {
+      el.classList.toggle("active", el.dataset.nav === currentRoute);
+    });
+  }
+
+  /* ---------- TOC Drawer ---------- */
+  function buildTOC() {
+    const body = $("#tocBody");
+    const savedSet = new Set(planner.getActive().saved);
+
+    let html = `
+      <div style="margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button type="button" class="btn btn-sm" data-nav="root">⌂ 卷首总览</button>
+        <button type="button" class="btn btn-sm" data-nav="filter">◈ 筛选·时令</button>
+        <button type="button" class="btn btn-sm" data-nav="glossary">文 随行辞典</button>
+        <button type="button" class="btn btn-sm btn-primary" data-nav="plan">✦ 我的行程 (${savedSet.size})</button>
+      </div>
+    `;
+
+    const activeRegion = (NODES.get(currentRoute) || {})._regionId || "berner";
+
+    for (const reg of BOOK.children) {
+      const openAttr = reg.id === activeRegion ? " open" : "";
+      let inner = `<button type="button" class="toc-link${currentRoute === reg.id ? " active" : ""}" data-nav="${reg.id}"><span>卷首导览</span><small>${SPECIAL_IDS.has(reg.id) ? "专题概览" : "大区概览"}</small></button>`;
+      for (const dest of reg.children || []) {
+        inner += `<div class="toc-dest-label">${esc(dest.name)}</div>`;
+        for (const sp of dest.children || []) {
+          const mark = savedSet.has(sp.id) ? "✦" : "";
+          inner += `<button type="button" class="toc-link${currentRoute === sp.id ? " active" : ""}" data-nav="${sp.id}"><span>${esc(
+            sp.name
+          )}</span><span style="color:var(--seal);font-size:12px">${mark}</span></button>`;
+        }
+      }
+      html += `
+        <details class="toc-region"${openAttr}>
+          <summary>
+            <span style="display:inline-flex;align-items:center;gap:8px">
+              <span class="toc-dot" style="background:${reg.color || "#2f607d"}"></span>
+              <span>${esc(reg.name)}</span>
+            </span>
+            <span style="font-size:11px;color:var(--muted)">${collectAllLeaves(reg).length}</span>
+          </summary>
+          <div class="toc-children">${inner}</div>
+        </details>
+      `;
+    }
+    body.innerHTML = html;
+  }
+
+  function openTOC() {
+    buildTOC();
+    $("#drawerBackdrop").hidden = false;
+    $("#tocDrawer").hidden = false;
+  }
+  function closeTOC() {
+    $("#drawerBackdrop").hidden = true;
+    $("#tocDrawer").hidden = true;
+  }
+
+  /* ---------- Inline Term Popover ---------- */
+  function openTermPopover(termId, anchorEl) {
+    const item = TERM_MAP.get(termId);
+    if (!item) return;
+    const pop = $("#termPopover");
+    $("#termPopCat").textContent = item.cat;
+    $("#termPopTitle").textContent = item.term;
+    $("#termPopForeign").textContent = item.foreign || "";
+    $("#termPopSum").textContent = item.summary;
+    $("#termPopDetail").textContent = item.detail;
+    $("#termPopAll").dataset.nav = `glossary/${item.id}`;
+
+    pop.hidden = false;
+    const rect = anchorEl.getBoundingClientRect();
+    const popW = Math.min(340, window.innerWidth - 24);
+    const popH = pop.offsetHeight || 220;
+    let left = Math.max(12, Math.min(window.innerWidth - popW - 12, rect.left + rect.width / 2 - popW / 2));
+    let top = rect.bottom + 8;
+    if (top + popH > window.innerHeight - 16) {
+      top = Math.max(12, rect.top - popH - 8);
+    }
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+
+  function closeTermPopover() {
+    $("#termPopover").hidden = true;
+  }
+
+  /* ---------- Instant Global Search ---------- */
+  function runSearch(q) {
+    const box = $("#searchResults");
+    const clearBtn = $("#searchClear");
+    const query = q.trim().toLowerCase();
+    clearBtn.hidden = !query;
+    srActiveIdx = -1;
+
+    if (!query) {
+      box.hidden = true;
+      return;
+    }
+
+    const results = [];
+    for (const n of NODES.values()) {
+      if (n.kind === "root") continue;
+      const hay = `${n.name} ${n.sub || ""} ${n.lead || ""} ${n.hub || ""} ${(n.tags || []).map((t) => (CFG.tags[t] ? CFG.tags[t].label : "")).join(" ")}`.toLowerCase();
+      if (hay.includes(query)) {
+        const boost = n.name.toLowerCase().includes(query) ? 2 : 1;
+        const kindTxt =
+          n.kind === "train"
+            ? (n.tags || []).includes("longhike")
+              ? "长线徒步"
+              : "观光列车"
+            : n.kind === "region"
+            ? "大区/专题"
+            : n.kind === "dest"
+            ? "目的地"
+            : n.kind === "article"
+            ? "百科"
+            : "景点";
+        results.push({
+          score: boost,
+          nav: n.id,
+          title: n.name,
+          sub: n.sub || n._regionName || "",
+          kind: kindTxt,
+        });
+      }
+    }
+    for (const g of GLOSSARY) {
+      const hay = `${g.term} ${g.foreign || ""} ${(g.aliases || []).join(" ")} ${g.summary}`.toLowerCase();
+      if (hay.includes(query)) {
+        results.push({
+          score: g.term.toLowerCase().includes(query) ? 2 : 1,
+          nav: `glossary/${g.id}`,
+          title: g.term,
+          sub: g.summary,
+          kind: "词典",
+        });
+      }
+    }
+
+    results.sort((a, b) => b.score - a.score);
+    const top = results.slice(0, 14);
+
+    if (!top.length) {
+      box.innerHTML = `<div class="sr-empty">未找到与「${esc(q)}」匹配的条目或词典</div>`;
+    } else {
+      box.innerHTML = top
+        .map(
+          (r) => `
+        <button type="button" class="sr-item" data-search-nav="${r.nav}">
+          <span class="sr-main">
+            <span class="sr-title">${esc(r.title)}</span>
+            <span class="sr-sub">${esc(r.sub)}</span>
+          </span>
+          <span class="sr-kind">${esc(r.kind)}</span>
+        </button>
+      `
+        )
+        .join("");
+    }
+    box.hidden = false;
+  }
+
+  /* ---------- Share & Poster Modal ---------- */
+  function openShareModal() {
+    const hash = planner.encodeShareHash();
+    const base = location.href.split("#")[0];
+    const shareUrl = `${base}${hash}`;
+    const qrSvg = global.SwissQR.toSVG(shareUrl) || global.SwissQR.toSVG(hash);
+
+    $("#modalTitle").textContent = "分享链接与离线二维码";
+    $("#modalBody").innerHTML = `
+      <div class="share-box">
+        <p style="margin:0;font-size:13.5px;color:var(--ink-2)">这份行程已编码为紧凑短链（无需后端数据库）。发送链接或扫码即可完整预览并一键导入。</p>
+        <div class="share-url-row">
+          <input type="text" id="shareUrlInput" value="${esc(shareUrl)}" readonly>
+          <button type="button" class="btn btn-primary" id="copyShareUrlBtn">复制链接</button>
+        </div>
+        <div class="qr-wrap">
+          <div class="qr-svg-box">${qrSvg}</div>
+          <div>
+            <strong style="display:block;margin-bottom:4px">手机扫码同步手帖</strong>
+            <p style="margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.55">内置纯 JS 生成的 ISO/IEC 18004 二维码，断网离线亦可编码。部署到 GitHub Pages 后即可跨设备扫码直达。</p>
+          </div>
+        </div>
+      </div>
+    `;
+    $("#modalBackdrop").hidden = false;
+  }
+
+  function openPosterModal() {
+    const p = planner.getActive();
+    const hash = planner.encodeShareHash();
+    const shareUrl = `${location.href.split("#")[0]}${hash}`;
+    const dataUrl = planner.renderPosterDataURL(shareUrl);
+
+    $("#modalTitle").textContent = "手账风瑞士行程长图";
+    $("#modalBody").innerHTML = `
+      <div class="share-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span style="font-size:13px;color:var(--ink-2)">已按 2x 高清分辨率排版绘制，含路线缩略地图、逐日卡片与二维码。</span>
+          <a class="btn btn-primary btn-sm" href="${dataUrl}" download="${esc(p.name)}.png" style="text-decoration:none">↓ 下载高清 PNG</a>
+        </div>
+        <img class="poster-preview" src="${dataUrl}" alt="瑞士行程长图预览">
+      </div>
+    `;
+    $("#modalBackdrop").hidden = false;
+  }
+
+  function closeModal() {
+    $("#modalBackdrop").hidden = true;
+  }
+
+  /* ---------- Theme Toggle ---------- */
+  function applyThemeIcon() {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const isDark =
+      cur === "dark" ||
+      (!cur && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    $("#themeIco").textContent = isDark ? "☾" : "☀";
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const isDark =
+      cur === "dark" ||
+      (!cur && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("swiss-techo-theme", next);
+    } catch (e) {}
+    applyThemeIcon();
+    if (map) map.render();
+    showToast(next === "dark" ? "已切换至夜间护眼模式" : "已切换至日间纸张模式");
+  }
+
+  /* ---------- Event Wiring ---------- */
+  function bindGlobalEvents() {
+    $("#homeBtn").addEventListener("click", () => navigate("root"));
+    $("#tocBtn").addEventListener("click", openTOC);
+    $("#tocClose").addEventListener("click", closeTOC);
+    $("#drawerBackdrop").addEventListener("click", closeTOC);
+    $("#filterBtn").addEventListener("click", () => navigate("filter"));
+    $("#glossaryBtn").addEventListener("click", () => navigate("glossary"));
+    $("#planBtn").addEventListener("click", () => navigate("plan"));
+    $("#themeBtn").addEventListener("click", toggleTheme);
+
+    $("#mbToc").addEventListener("click", openTOC);
+    $("#mbFilter").addEventListener("click", () => navigate("filter"));
+    $("#mbPlan").addEventListener("click", () => navigate("plan"));
+    $("#mbPrev").addEventListener("click", () => {
+      if (FLAT_PAGES.indexOf(currentRoute) < 0) navigate("root");
+      else if ($("#prevPageBtn").dataset.nav) navigate($("#prevPageBtn").dataset.nav);
+    });
+    $("#mbNext").addEventListener("click", () => {
+      if ($("#nextPageBtn").dataset.nav) navigate($("#nextPageBtn").dataset.nav);
+    });
+
+    $("#mapToggleMobile").addEventListener("click", () => {
+      const leaf = $("#mapLeaf");
+      const btn = $("#mapToggleMobile");
+      if (leaf.classList.contains("expanded")) {
+        leaf.classList.remove("expanded");
+        leaf.classList.add("collapsed");
+        btn.textContent = "显示地图 ▾";
+      } else if (leaf.classList.contains("collapsed")) {
+        leaf.classList.remove("collapsed");
+        btn.textContent = "放大地图 ▾";
+      } else {
+        leaf.classList.add("expanded");
+        btn.textContent = "收起地图 ▴";
+      }
+      setTimeout(() => map && map.resize(), 240);
+    });
+
+    $("#mapLayerGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-layer]");
+      if (!btn || !map) return;
+      $$("#mapLayerGroup .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      map.setLayer(btn.dataset.layer);
+    });
+
+    $("#mapTrailToggle").addEventListener("click", () => {
+      if (!map) return;
+      const next = !map.showTrails;
+      $("#mapTrailToggle").classList.toggle("active", next);
+      map.setTrailsOverlay(next);
+      showToast(next ? "已叠加 swisstopo 官方三色徒步路网（放大可看清详细步道）" : "已关闭徒步路网叠加");
+    });
+
+    $("#mapZoomIn").addEventListener("click", () => map && map.zoomBy(0.8));
+    $("#mapZoomOut").addEventListener("click", () => map && map.zoomBy(-0.8));
+    $("#mapReset").addEventListener("click", () => map && map.resetView());
+
+    $("#prevPageBtn").addEventListener("click", () => {
+      const id = $("#prevPageBtn").dataset.nav;
+      if (id) navigate(id);
+    });
+    $("#nextPageBtn").addEventListener("click", () => {
+      const id = $("#nextPageBtn").dataset.nav;
+      if (id) navigate(id);
+    });
+
+    $("#termPopClose").addEventListener("click", closeTermPopover);
+    $("#termPopAll").addEventListener("click", () => {
+      const nav = $("#termPopAll").dataset.nav || "glossary";
+      closeTermPopover();
+      navigate(nav);
+    });
+    $("#modalClose").addEventListener("click", closeModal);
+    $("#modalBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("#modalBackdrop")) closeModal();
+    });
+
+    // Global Search
+    const sInput = $("#searchInput");
+    sInput.addEventListener("input", () => runSearch(sInput.value));
+    sInput.addEventListener("focus", () => {
+      if (sInput.value.trim()) runSearch(sInput.value);
+    });
+    sInput.addEventListener("keydown", (e) => {
+      const items = $$("#searchResults .sr-item");
+      if (e.key === "Escape") {
+        $("#searchResults").hidden = true;
+        sInput.blur();
+      } else if (e.key === "ArrowDown" && items.length) {
+        e.preventDefault();
+        srActiveIdx = (srActiveIdx + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle("active", i === srActiveIdx));
+      } else if (e.key === "ArrowUp" && items.length) {
+        e.preventDefault();
+        srActiveIdx = (srActiveIdx - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle("active", i === srActiveIdx));
+      } else if (e.key === "Enter" && items.length) {
+        e.preventDefault();
+        const pick = items[Math.max(0, srActiveIdx)];
+        if (pick) {
+          navigate(pick.dataset.searchNav);
+          $("#searchResults").hidden = true;
+          sInput.blur();
+        }
+      }
+    });
+    $("#searchClear").addEventListener("click", () => {
+      sInput.value = "";
+      runSearch("");
+      sInput.focus();
+    });
+
+    // Delegated clicks
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#searchWrap")) $("#searchResults").hidden = true;
+      if (!e.target.closest("#termPopover") && !e.target.closest(".term-link")) {
+        closeTermPopover();
+      }
+
+      const srBtn = e.target.closest("[data-search-nav]");
+      if (srBtn) {
+        $("#searchResults").hidden = true;
+        navigate(srBtn.dataset.searchNav);
+        return;
+      }
+
+      const termBtn = e.target.closest("[data-term]");
+      if (termBtn) {
+        e.stopPropagation();
+        openTermPopover(termBtn.dataset.term, termBtn);
+        return;
+      }
+
+      const toggleSave = e.target.closest("[data-toggle-save]");
+      if (toggleSave) {
+        e.stopPropagation();
+        const id = toggleSave.dataset.toggleSave;
+        const n = NODES.get(id);
+        const added = planner.toggleSpot(id);
+        showToast(added ? `已加入手帖清单：${n ? n.name : id}` : `已移出清单：${n ? n.name : id}`);
+        navigate(currentRoute, { skipHash: true });
+        return;
+      }
+
+      if (e.target.closest("#focusMapBtn")) {
+        const n = NODES.get(currentRoute);
+        if (n && Array.isArray(n.route) && n.route.length >= 2) map.fitPoints(n.route, 50, 10.6, true);
+        else if (n && n.lat != null) map.flyTo(n.lat, n.lng, Math.max(13, n.zoom || 13), true);
+        return;
+      }
+
+      const filterTag = e.target.closest("[data-filter-tag]");
+      if (filterTag) {
+        filterState = { tags: [filterTag.dataset.filterTag], month: 0, region: "" };
+        navigate("filter");
+        return;
+      }
+
+      const toggleTag = e.target.closest("[data-toggle-tag]");
+      if (toggleTag) {
+        const tid = toggleTag.dataset.toggleTag;
+        const i = filterState.tags.indexOf(tid);
+        if (i >= 0) filterState.tags.splice(i, 1);
+        else filterState.tags.push(tid);
+        navigate("filter", { skipHash: true });
+        return;
+      }
+
+      const selMonth = e.target.closest("[data-sel-month]");
+      if (selMonth) {
+        const m = Number(selMonth.dataset.selMonth);
+        filterState.month = filterState.month === m ? 0 : m;
+        navigate("filter", { skipHash: true });
+        return;
+      }
+
+      const selRegion = e.target.closest("[data-sel-region]");
+      if (selRegion) {
+        filterState.region = selRegion.dataset.selRegion;
+        navigate("filter", { skipHash: true });
+        return;
+      }
+
+      if (e.target.closest("#resetFilterBtn")) {
+        filterState = { tags: [], month: 0, region: "" };
+        navigate("filter", { skipHash: true });
+        return;
+      }
+
+      const glossCat = e.target.closest("[data-gloss-cat]");
+      if (glossCat) {
+        glossaryCat = glossCat.dataset.glossCat;
+        navigate("glossary", { skipHash: true });
+        return;
+      }
+
+      // Planner actions
+      const switchPlan = e.target.closest("[data-switch-plan]");
+      if (switchPlan) {
+        planner.switchPlan(switchPlan.dataset.switchPlan);
+        navigate("plan", { skipHash: true });
+        return;
+      }
+      if (e.target.closest("#newPlanBtn")) {
+        const name = prompt("给新方案起个名字：", `瑞士方案 ${planner.getPlans().length + 1}`);
+        if (name !== null) {
+          planner.createPlan(name.trim() || undefined);
+          navigate("plan", { skipHash: true });
+        }
+        return;
+      }
+      if (e.target.closest("#renamePlanBtn")) {
+        const name = prompt("修改当前方案名称：", planner.getActive().name);
+        if (name && name.trim()) {
+          planner.renamePlan(name);
+          navigate("plan", { skipHash: true });
+        }
+        return;
+      }
+      if (e.target.closest("#deletePlanBtn")) {
+        if (confirm(`确定要清空/删除方案「${planner.getActive().name}」吗？`)) {
+          planner.deleteActivePlan();
+          navigate("plan", { skipHash: true });
+        }
+        return;
+      }
+
+      const presetBtn = e.target.closest("[data-load-preset]");
+      if (presetBtn) {
+        const pr = CFG.presets.find((x) => x.id === presetBtn.dataset.loadPreset);
+        if (pr) {
+          planner.loadPreset(pr);
+          showToast(`已载入并排程：${pr.name}`);
+          navigate("plan", { skipHash: true });
+        }
+        return;
+      }
+
+      if (e.target.closest("#autoScheduleBtn")) {
+        if (!planner.getActive().saved.length) {
+          showToast("请先收藏至少 1 个地点，或载入下方官方预设路线");
+          return;
+        }
+        planner.autoSchedule(true);
+        showToast("已按瑞士地理聚类与最短路径重排多日行程");
+        navigate("plan", { skipHash: true });
+        return;
+      }
+
+      const selDay = e.target.closest("[data-select-day]");
+      if (selDay) {
+        planner.setSelectedDay(Number(selDay.dataset.selectDay));
+        navigate("plan", { skipHash: true });
+        return;
+      }
+
+      const mvStop = e.target.closest("[data-move-stop]");
+      if (mvStop) {
+        const [d, s, delta] = mvStop.dataset.moveStop.split(":").map(Number);
+        planner.moveStop(d, s, delta);
+        navigate("plan", { skipHash: true });
+        return;
+      }
+
+      const shDay = e.target.closest("[data-shift-day]");
+      if (shDay) {
+        const [d, s, delta] = shDay.dataset.shiftDay.split(":").map(Number);
+        planner.shiftStopDay(d, s, delta);
+        navigate("plan", { skipHash: true });
+        return;
+      }
+
+      if (e.target.closest("#sharePlanBtn")) {
+        openShareModal();
+        return;
+      }
+      if (e.target.closest("#posterBtn")) {
+        openPosterModal();
+        return;
+      }
+      if (e.target.closest("#copyShareUrlBtn")) {
+        const inp = $("#shareUrlInput");
+        if (inp) {
+          inp.select();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(inp.value).then(() => showToast("分享链接已复制！"));
+          } else {
+            document.execCommand("copy");
+            showToast("分享链接已复制！");
+          }
+        }
+        return;
+      }
+
+      if (e.target.closest("#importSharedBtn") && pendingShared) {
+        planner.importSharedPlan(pendingShared);
+        showToast(`已导入行程：${pendingShared.name}`);
+        pendingShared = null;
+        navigate("plan");
+        return;
+      }
+      if (e.target.closest("#dismissSharedBtn")) {
+        pendingShared = null;
+        navigate("plan");
+        return;
+      }
+
+      const navEl = e.target.closest("[data-nav]");
+      if (navEl) {
+        closeTOC();
+        navigate(navEl.dataset.nav);
+      }
+    });
+
+    // Planner Settings
+    document.addEventListener("change", (e) => {
+      if (e.target.id === "planDays") {
+        planner.updateSettings({ days: Number(e.target.value) });
+        if (planner.getActive().schedule.length) planner.autoSchedule(true);
+        navigate("plan", { skipHash: true });
+      } else if (e.target.id === "planPace") {
+        planner.updateSettings({ pace: e.target.value });
+        if (planner.getActive().schedule.length) planner.autoSchedule(true);
+        navigate("plan", { skipHash: true });
+      } else if (e.target.id === "planMode") {
+        planner.updateSettings({ mode: e.target.value });
+        navigate("plan", { skipHash: true });
+      } else if (e.target.id === "planGateway") {
+        planner.updateSettings({ gateway: e.target.value });
+        if (planner.getActive().schedule.length) planner.autoSchedule(true);
+        navigate("plan", { skipHash: true });
+      }
+    });
+
+    $("#pageContent").addEventListener("mouseover", (e) => {
+      const card = e.target.closest("[data-hover-pin]");
+      if (card && map) map.setHovered(card.dataset.hoverPin);
+    });
+    $("#pageContent").addEventListener("mouseout", (e) => {
+      const card = e.target.closest("[data-hover-pin]");
+      if (card && map) map.setHovered(null);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        $("#searchInput").focus();
+      } else if (e.key === "ArrowLeft" && $("#prevPageBtn").dataset.nav && !$("#prevPageBtn").disabled) {
+        navigate($("#prevPageBtn").dataset.nav);
+      } else if (e.key === "ArrowRight" && $("#nextPageBtn").dataset.nav && !$("#nextPageBtn").disabled) {
+        navigate($("#nextPageBtn").dataset.nav);
+      } else if (e.key === "Escape") {
+        closeTOC();
+        closeModal();
+        closeTermPopover();
+      }
+    });
+
+    // Mobile Swipe
+    (function setupSwipe() {
+      const target = $("#pageLeaf");
+      const hint = $("#swipeHint");
+      let x0 = 0, y0 = 0, t0 = 0, dx = 0, active = false;
+
+      target.addEventListener(
+        "touchstart",
+        (e) => {
+          if (window.innerWidth > 960 || e.touches.length !== 1) return;
+          if (e.target.closest("[data-noswipe], input, select, textarea, .map-stage")) return;
+          const t = e.touches[0];
+          x0 = t.clientX;
+          y0 = t.clientY;
+          t0 = Date.now();
+          dx = 0;
+          active = x0 > 16 && x0 < window.innerWidth - 16;
+        },
+        { passive: true }
+      );
+
+      target.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!active) return;
+          const t = e.touches[0];
+          dx = t.clientX - x0;
+          const dy = t.clientY - y0;
+          if (Math.abs(dy) > Math.abs(dx) * 1.1 && Math.abs(dy) > 12) {
+            active = false;
+            hint.style.opacity = 0;
+            return;
+          }
+          if (Math.abs(dx) > 28) {
+            const next = dx < 0;
+            const btn = next ? $("#nextPageBtn") : $("#prevPageBtn");
+            if (btn.disabled || $("#pageNav").hidden) {
+              hint.style.opacity = 0;
+              return;
+            }
+            hint.textContent = next ? "›" : "‹";
+            hint.style.left = next ? "auto" : "10px";
+            hint.style.right = next ? "10px" : "auto";
+            hint.style.opacity = String(Math.min(1, (Math.abs(dx) - 28) / 55));
+          }
+        },
+        { passive: true }
+      );
+
+      target.addEventListener(
+        "touchend",
+        () => {
+          hint.style.opacity = 0;
+          if (!active) return;
+          active = false;
+          const fast = Date.now() - t0 < 420;
+          if (Math.abs(dx) > (fast ? 58 : 105)) {
+            const btn = dx < 0 ? $("#nextPageBtn") : $("#prevPageBtn");
+            if (!btn.disabled && btn.dataset.nav) navigate(btn.dataset.nav);
+          }
+        },
+        { passive: true }
+      );
+    })();
+
+    window.addEventListener("hashchange", handleHash);
+  }
+
+  function handleHash() {
+    const h = location.hash || "";
+    if (h.startsWith("#share=v1|")) {
+      const dec = planner.decodeShareHash(h);
+      if (dec) {
+        pendingShared = dec;
+        navigate("plan", { skipHash: true });
+        return;
+      }
+    }
+    const clean = h.replace(/^#/, "") || "root";
+    navigate(clean, { skipHash: true });
+  }
+
+  /* ---------- Bootstrap ---------- */
+  async function init() {
+    applyThemeIcon();
+    try {
+      const data = await loadData();
+      CFG = data.cfg;
+      GLOSSARY = data.glossary;
+      BOOK = data.book;
+      PHOTOS = data.photos || {};
+
+      indexBook(BOOK);
+      indexGlossary(GLOSSARY);
+
+      planner = new global.SwissPlanner({
+        cfg: CFG,
+        getNode: (id) => NODES.get(id),
+        getAllPlannable: () => ALL_PLANNABLE,
+        onChange: () => syncChrome(),
+      });
+
+      map = new global.SwissMap({
+        stage: $("#mapStage"),
+        canvas: $("#mapCanvas"),
+        overlay: $("#mapOverlay"),
+        tooltip: $("#mapTooltip"),
+        attribEl: $("#mapAttrib"),
+        cfg: CFG,
+        onSelect: (id) => navigate(id),
+      });
+
+      bindGlobalEvents();
+      handleHash();
+    } catch (err) {
+      $("#pageContent").innerHTML = `
+        <div class="highlights-box">
+          <h3>加载失败</h3>
+          <p>${esc(err.message || err)}</p>
+        </div>
+      `;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})(window);

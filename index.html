@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>瑞士旅行手帖 · 完整百科版</title>
+  <meta name="description" content="左图右文互动瑞士全境百科旅行电子书：手绘山河、swisstopo 瑞士国家地图与官方徒步路网叠加、8大区与勃朗峰/列支敦士登、8条观光列车、长线徒步、美食动植物地质三辞典、我的手帖与自动行程规划。">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("swiss-techo-theme") || "auto";
+        if (t !== "auto") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <!-- BUILD:CSS -->
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button class="brand" id="homeBtn" type="button" title="回到卷首总览">
+        <span class="seal" aria-hidden="true">瑞</span>
+        <span class="brand-text">
+          <strong>瑞士旅行手帖</strong>
+          <small>FULL ENCYCLOPEDIA · v2.0</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="search-wrap" id="searchWrap">
+      <svg class="search-ico" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <input id="searchInput" type="search" placeholder="搜索 150+ 景点、列车、美食、动植物、词条… ( / )" autocomplete="off" aria-label="搜索手帖内容">
+      <button id="searchClear" class="search-clear" type="button" hidden aria-label="清除搜索">×</button>
+      <div id="searchResults" class="search-results" hidden role="listbox"></div>
+    </div>
+
+    <nav class="topbar-actions" aria-label="手帖工具栏">
+      <button class="tool-btn" id="tocBtn" type="button" title="展开全书目录">
+        <span class="ico">☰</span><span class="lbl">目录</span>
+      </button>
+      <button class="tool-btn" id="filterBtn" type="button" title="标签与四季时令筛选">
+        <span class="ico">◈</span><span class="lbl">筛选·时令</span>
+      </button>
+      <button class="tool-btn" id="glossaryBtn" type="button" title="旅行小辞典">
+        <span class="ico">文</span><span class="lbl">辞典</span>
+      </button>
+      <button class="tool-btn tool-btn-accent" id="planBtn" type="button" title="我的清单与自动行程">
+        <span class="ico">✦</span><span class="lbl">行程</span>
+        <span class="badge-cnt" id="planCount" hidden>0</span>
+      </button>
+      <button class="tool-btn icon-only" id="themeBtn" type="button" title="切换日间/夜间模式" aria-label="切换日间/夜间模式">
+        <span id="themeIco">☀</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 主体双页摊开手帖 -->
+  <main class="desk" id="desk">
+    <div class="book" id="book">
+      <!-- 左页：互动地图 -->
+      <section class="leaf leaf-map" id="mapLeaf" aria-label="瑞士互动地图">
+        <div class="map-header-mobile">
+          <div class="map-mobile-title">
+            <span class="map-dot"></span>
+            <span id="mapMobileLabel">瑞士全境地图</span>
+          </div>
+          <button id="mapToggleMobile" class="mini-btn" type="button">展开地图 ▾</button>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+          <canvas id="mapCanvas" class="map-canvas"></canvas>
+          <div id="mapOverlay" class="map-overlay"></div>
+
+          <!-- 地图底图切换与控件 -->
+          <div class="map-ctrl-top">
+            <div class="map-ctrl-stack">
+              <div class="seg-group" id="mapLayerGroup" role="group" aria-label="地图底图切换">
+                <button type="button" class="seg-btn active" data-layer="vector">手绘山河</button>
+                <button type="button" class="seg-btn" data-layer="swisstopo" title="瑞士联邦测绘局官方高精度地形图">swisstopo</button>
+                <button type="button" class="seg-btn" data-layer="osm">OSM</button>
+                <button type="button" class="seg-btn" data-layer="topo">等高图</button>
+              </div>
+              <button type="button" class="trail-toggle" id="mapTrailToggle" title="叠加 swisstopo 官方黄/红/蓝三色徒步路网">
+                <span>➶ 叠加瑞士官方徒步路网</span>
+              </button>
+            </div>
+            <div class="map-zoom-btns">
+              <button type="button" class="map-fab" id="mapZoomIn" title="放大" aria-label="放大地图">+</button>
+              <button type="button" class="map-fab" id="mapZoomOut" title="缩小" aria-label="缩小地图">−</button>
+              <button type="button" class="map-fab" id="mapReset" title="聚焦当前页范围" aria-label="重置地图视角">⌖</button>
+            </div>
+          </div>
+
+          <!-- 地图左下角图例与版权署名 -->
+          <div class="map-ctrl-bottom">
+            <div class="map-legend" id="mapLegend">
+              <span class="lg-item"><i class="lg-dot lg-active"></i>当前</span>
+              <span class="lg-item"><i class="lg-dot lg-saved"></i>已收藏</span>
+              <span class="lg-item"><i class="lg-line"></i>列车/长线轨迹</span>
+            </div>
+            <div class="map-attrib" id="mapAttrib">手绘山河示意图 · WGS84</div>
+          </div>
+
+          <div class="map-tooltip" id="mapTooltip" hidden></div>
+        </div>
+      </section>
+
+      <!-- 装订中缝 -->
+      <div class="gutter" aria-hidden="true"></div>
+
+      <!-- 右页：手帖图文阅读区 -->
+      <section class="leaf leaf-page" id="pageLeaf" aria-label="手帖内容页">
+        <div class="page-scroll" id="pageScroll">
+          <div class="page-inner" id="pageContent">
+            <div class="loading-box">正在展开瑞士全境旅行手帖…</div>
+          </div>
+          <footer class="page-nav" id="pageNav">
+            <button type="button" class="nav-flip" id="prevPageBtn">
+              <span class="arrow">←</span>
+              <span class="meta"><small>上一页</small><strong id="prevPageName">—</strong></span>
+            </button>
+            <div class="page-folio" id="pageFolio">1 / 1</div>
+            <button type="button" class="nav-flip nav-flip-next" id="nextPageBtn">
+              <span class="meta"><small>下一页</small><strong id="nextPageName">—</strong></span>
+              <span class="arrow">→</span>
+            </button>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 移动端底部导航栏 -->
+  <nav class="mobile-bar" id="mobileBar" aria-label="移动端快捷导航">
+    <button type="button" class="mb-btn" id="mbPrev"><span>‹</span><small>上一页</small></button>
+    <button type="button" class="mb-btn" id="mbToc"><span>☰</span><small>目录</small></button>
+    <button type="button" class="mb-btn" id="mbFilter"><span>◈</span><small>筛选</small></button>
+    <button type="button" class="mb-btn" id="mbPlan">
+      <span>✦<em class="mb-cnt" id="mbPlanCnt" hidden>0</em></span><small>行程</small>
+    </button>
+    <button type="button" class="mb-btn" id="mbNext"><span>›</span><small>下一页</small></button>
+  </nav>
+
+  <!-- 滑动翻页边缘提示 -->
+  <div class="swipe-hint" id="swipeHint" aria-hidden="true"></div>
+
+  <!-- 目录抽屉 -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="tocDrawer" hidden aria-label="全书目录">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker">CONTENTS · 全书目录</span>
+        <h2>瑞士旅行手帖 · 完整版</h2>
+      </div>
+      <button type="button" class="icon-close" id="tocClose" aria-label="关闭目录">×</button>
+    </div>
+    <div class="drawer-body" id="tocBody"></div>
+  </aside>
+
+  <!-- 词条弹出卡片 -->
+  <div class="term-popover" id="termPopover" hidden role="dialog" aria-label="词条释义">
+    <div class="term-pop-head">
+      <div>
+        <span class="term-cat" id="termPopCat"></span>
+        <h4 id="termPopTitle"></h4>
+        <small id="termPopForeign"></small>
+      </div>
+      <button type="button" class="icon-close sm" id="termPopClose" aria-label="关闭词条">×</button>
+    </div>
+    <p class="term-pop-sum" id="termPopSum"></p>
+    <p class="term-pop-detail" id="termPopDetail"></p>
+    <div class="term-pop-foot">
+      <button type="button" class="link-btn" id="termPopAll">查看全部随行辞典 →</button>
+    </div>
+  </div>
+
+  <!-- 分享 / 导出模态框 -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-label="分享与导出行程">
+      <div class="modal-head">
+        <h3 id="modalTitle">分享与导出行程</h3>
+        <button type="button" class="icon-close" id="modalClose" aria-label="关闭窗口">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- BUILD:DATA -->
+  <!-- BUILD:JS -->
+  <script src="src/map.js"></script>
+  <script src="src/planner.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
