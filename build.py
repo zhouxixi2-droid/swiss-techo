@@ -94,6 +94,13 @@ def validate_data(cfg: dict, glossary: list, book: dict, photos: dict) -> dict:
         for sid in preset.get("spots", []):
             if sid not in seen_ids:
                 raise ValueError(f"Preset '{preset['id']}' references missing spot '{sid}'")
+        for d in preset.get("daysPlan", []):
+            for sid in d.get("stops", []):
+                if sid not in seen_ids:
+                    raise ValueError(f"Preset '{preset['id']}' day {d.get('day')} missing stop '{sid}'")
+            for bid in d.get("backupIds", []):
+                if bid not in seen_ids:
+                    raise ValueError(f"Preset '{preset['id']}' day {d.get('day')} missing backupId '{bid}'")
 
     gloss_ids = set()
     for g in glossary:
@@ -134,6 +141,7 @@ def build():
         "food-special": "food-fondue",
         "wildlife-special": "wild-ibex",
         "geology-special": "aletsch",
+        "winter-rain-backups": "leukerbad",
     }
     for rid, sid in region_cover_picks.items():
         if rid not in photos and sid in photos:

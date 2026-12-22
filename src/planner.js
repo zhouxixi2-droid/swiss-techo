@@ -422,13 +422,27 @@
     loadPreset(preset) {
       const p = this.getActive();
       p.name = preset.name;
+      p.stayPlan = preset.stayPlan || "";
       p.days = preset.days;
       p.pace = preset.pace || "balanced";
       p.mode = preset.mode || "transit";
       p.gateway = preset.gateway || "zurich";
       p.saved = preset.spots.filter((id) => !!this.getNode(id));
       p.selectedDay = 0;
-      this.autoSchedule(false);
+      if (Array.isArray(preset.daysPlan) && preset.daysPlan.length) {
+        p.schedule = preset.daysPlan.map((d, i) => {
+          const validStops = (d.stops || []).filter((id) => !!this.getNode(id));
+          const rec = this._buildDayRecord(i + 1, validStops);
+          if (d.hub) rec.hub = d.hub;
+          if (d.rainBackup) rec.rainBackup = d.rainBackup;
+          if (Array.isArray(d.backupIds)) {
+            rec.backupIds = d.backupIds.filter((id) => !!this.getNode(id));
+          }
+          return rec;
+        }).filter((d) => d.stops.length > 0);
+      } else {
+        this.autoSchedule(false);
+      }
       this._save();
     }
 
@@ -593,7 +607,13 @@
     }
 
     _reindexDays(p) {
-      p.schedule = p.schedule.map((d, i) => this._buildDayRecord(i + 1, d.stops));
+      p.schedule = p.schedule.map((d, i) => {
+        const rec = this._buildDayRecord(i + 1, d.stops);
+        if (d.hub && d.rainBackup) rec.hub = d.hub;
+        if (d.rainBackup) rec.rainBackup = d.rainBackup;
+        if (d.backupIds) rec.backupIds = d.backupIds;
+        return rec;
+      });
     }
 
     moveStop(dayIdx, stopIdx, delta) {
@@ -657,7 +677,7 @@
         .join("~");
       const modeCode = p.mode === "drive" ? "d" : "t";
       const paceCode = p.pace === "relaxed" ? "r" : p.pace === "active" ? "a" : "b";
-      const titleEnc = encodeURIComponent(p.name.slice(0, 20));
+      const titleEnc = encodeURIComponent(p.name.slice(0, 12));
       return `#share=v1|${modeCode}${paceCode}|${daysPart}|${titleEnc}`;
     }
 

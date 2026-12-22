@@ -507,8 +507,12 @@
             <small>穿越瑞士 1 号线、沃克尔高线与步道表</small>
           </button>
           <button type="button" class="quick-tile" data-nav="plan">
-            <strong>✦ 我的手帖 & 自动行程</strong>
-            <small>6 套精选路线模板 + 二维码 & 长图</small>
+            <strong>✦ 2月首刷 4 套方案 & 行程</strong>
+            <small>只住2酒店懒人版 · 全景版 · 列车环游</small>
+          </button>
+          <button type="button" class="quick-tile" data-nav="winter-rain-backups">
+            <strong>☁ 2月雨雪/大雾天备选库</strong>
+            <small>按驻地秒查温泉、古堡、室内馆平替</small>
           </button>
         </div>
       `;
@@ -750,13 +754,39 @@
       </div>
     `;
 
+    const featuredPresets = CFG.presets.filter((pr) => pr.featured);
+    const otherPresets = CFG.presets.filter((pr) => !pr.featured);
+
+    const featuredHtml = featuredPresets.length
+      ? `
+      <div class="section-head" style="margin-top:8px">
+        <h2>★ 2月不滑雪首刷定制方案（4 选 1 一键切换）</h2>
+        <small><button type="button" class="link-btn" data-nav="winter-rain-backups">☁ 查看雨雪/大雾全境备选表 →</button></small>
+      </div>
+      <div class="preset-strip featured-grid">
+        ${featuredPresets
+          .map(
+            (pr) => `
+          <button type="button" class="preset-card featured-preset${p.name === pr.name ? " active" : ""}" data-load-preset="${pr.id}">
+            <span class="preset-badge">${esc(pr.badge || "2月定制")}</span>
+            <strong>${esc(pr.name)}</strong>
+            ${pr.stayPlan ? `<div class="preset-stay">🏨 ${esc(pr.stayPlan)}</div>` : ""}
+            <p>${esc(pr.desc)}</p>
+          </button>
+        `
+          )
+          .join("")}
+      </div>
+    `
+      : "";
+
     const presetsHtml = `
-      <div class="section-head" style="margin-top:16px">
-        <h2>快速体验 · 6 套官方精选灵感路线</h2>
-        <small>一键载入后可自由增删与重排</small>
+      <div class="section-head" style="margin-top:20px">
+        <h2>更多四季灵感路线模板</h2>
+        <small>春夏秋冬通用 · 一键载入后可自由增删重排</small>
       </div>
       <div class="preset-strip">
-        ${CFG.presets
+        ${otherPresets
           .map(
             (pr) => `
           <button type="button" class="preset-card" data-load-preset="${pr.id}">
@@ -817,6 +847,21 @@
             })
             .join("");
 
+          const backupPills = (d.backupIds || [])
+            .map((bid) => {
+              const bn = NODES.get(bid);
+              if (!bn) return "";
+              return `<button type="button" class="backup-pill" data-nav="${bid}">${esc(bn.name)} →</button>`;
+            })
+            .join("");
+
+          const rainBox = d.rainBackup
+            ? `<div class="rain-backup-strip">
+                 <div class="rb-text"><strong>☁ 雨雪 / 起雾备选：</strong>${esc(d.rainBackup)}</div>
+                 ${backupPills ? `<div class="rb-pills">${backupPills}</div>` : ""}
+               </div>`
+            : "";
+
           return `
             <div class="day-card${isSel ? " active-day" : ""}">
               <div class="day-head" data-select-day="${d.day}" title="点击在左侧地图仅高亮这一天的路线">
@@ -831,6 +876,7 @@
                 </div>
               </div>
               <div class="day-stops">${stopsHtml}</div>
+              ${rainBox}
             </div>
           `;
         })
@@ -850,6 +896,12 @@
       <p class="page-sub">支持多版本方案管理、按地理聚类与交通耗时智能排程、短链二维码同步与手账风长图导出。</p>
 
       ${planTabsHtml}
+      ${featuredHtml}
+      ${
+        p.stayPlan
+          ? `<div class="stay-banner"><span>🏨 <strong>当前方案住宿节奏：</strong>${esc(p.stayPlan)}</span><button type="button" class="link-btn" data-nav="winter-rain-backups">☁ 完整雨雪避坑手册 →</button></div>`
+          : ""
+      }
 
       <div class="plan-controls">
         <div class="field">

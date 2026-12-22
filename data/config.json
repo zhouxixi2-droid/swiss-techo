@@ -6,15 +6,23 @@
   "eyebrow": "SCHWEIZ · SUISSE · SVIZZERA · SVIZRA · FULL EDITION",
   "version": "2.0.0",
   "authorNote": "原创开源互动旅行手帖引擎与瑞士全境百科数据",
-  "defaultCenter": [46.78, 8.22],
+  "defaultCenter": [
+    46.78,
+    8.22
+  ],
   "defaultZoom": 7.7,
   "bounds": {
     "minLat": 45.72,
     "maxLat": 47.86,
     "minLng": 5.85,
-    "maxLng": 10.60
+    "maxLng": 10.6
   },
-  "hierarchy": ["全境总览", "大区 / 专题", "目的地 / 分卷", "景点 / 图鉴条目"],
+  "hierarchy": [
+    "全境总览",
+    "大区 / 专题",
+    "目的地 / 分卷",
+    "景点 / 图鉴条目"
+  ],
   "infoLabels": {
     "elevation": "海拔",
     "hours": "开放 / 季候",
@@ -26,89 +34,859 @@
     "tips": "手帖提醒"
   },
   "tags": {
-    "peak": { "label": "雪峰观景", "icon": "▲", "group": "nature" },
-    "lake": { "label": "湖泊河谷", "icon": "≈", "group": "nature" },
-    "glacier": { "label": "冰川奇观", "icon": "❄", "group": "nature" },
-    "waterfall": { "label": "瀑布峡谷", "icon": "≋", "group": "nature" },
-    "wildlife": { "label": "生态动植物", "icon": "✿", "group": "nature" },
-    "geology": { "label": "地质地貌", "icon": "◆", "group": "nature" },
-    "town": { "label": "童话小镇", "icon": "⌂", "group": "culture" },
-    "oldtown": { "label": "老城古堡", "icon": "♜", "group": "culture" },
-    "unesco": { "label": "世界遗产", "icon": "✦", "group": "culture" },
-    "museum": { "label": "艺术建筑", "icon": "❖", "group": "culture" },
-    "crossborder": { "label": "跨境周边", "icon": "⚑", "group": "culture" },
-    "train": { "label": "观光列车", "icon": "⊶", "group": "transport" },
-    "cable": { "label": "缆车齿轨", "icon": "⟋", "group": "transport" },
-    "boat": { "label": "游船航线", "icon": "⛵", "group": "transport" },
-    "hike": { "label": "徒步路线", "icon": "➶", "group": "season" },
-    "longhike": { "label": "长线徒步", "icon": "⟿", "group": "season" },
-    "ski": { "label": "冬季滑雪", "icon": "✶", "group": "season" },
-    "autumn": { "label": "金色赏秋", "icon": "❦", "group": "season" },
-    "flower": { "label": "高山花海", "icon": "❀", "group": "season" },
-    "xmas": { "label": "圣诞市集", "icon": "★", "group": "season" },
-    "spa": { "label": "高山温泉", "icon": "♨", "group": "lifestyle" },
-    "food": { "label": "美食特产", "icon": "◉", "group": "lifestyle" },
-    "photo": { "label": "经典机位", "icon": "◎", "group": "lifestyle" },
-    "easy": { "label": "轻松漫步", "icon": "①", "group": "effort" },
-    "moderate": { "label": "中等体力", "icon": "②", "group": "effort" },
-    "hard": { "label": "进阶挑战", "icon": "③", "group": "effort" },
-    "family": { "label": "亲子友好", "icon": "♥", "group": "effort" },
-    "stp-free": { "label": "通票免费", "icon": "✓", "group": "pass" },
-    "stp-half": { "label": "通票优惠", "icon": "½", "group": "pass" }
+    "peak": {
+      "label": "雪峰观景",
+      "icon": "▲",
+      "group": "nature"
+    },
+    "lake": {
+      "label": "湖泊河谷",
+      "icon": "≈",
+      "group": "nature"
+    },
+    "glacier": {
+      "label": "冰川奇观",
+      "icon": "❄",
+      "group": "nature"
+    },
+    "waterfall": {
+      "label": "瀑布峡谷",
+      "icon": "≋",
+      "group": "nature"
+    },
+    "wildlife": {
+      "label": "生态动植物",
+      "icon": "✿",
+      "group": "nature"
+    },
+    "geology": {
+      "label": "地质地貌",
+      "icon": "◆",
+      "group": "nature"
+    },
+    "town": {
+      "label": "童话小镇",
+      "icon": "⌂",
+      "group": "culture"
+    },
+    "oldtown": {
+      "label": "老城古堡",
+      "icon": "♜",
+      "group": "culture"
+    },
+    "unesco": {
+      "label": "世界遗产",
+      "icon": "✦",
+      "group": "culture"
+    },
+    "museum": {
+      "label": "艺术建筑",
+      "icon": "❖",
+      "group": "culture"
+    },
+    "crossborder": {
+      "label": "跨境周边",
+      "icon": "⚑",
+      "group": "culture"
+    },
+    "train": {
+      "label": "观光列车",
+      "icon": "⊶",
+      "group": "transport"
+    },
+    "cable": {
+      "label": "缆车齿轨",
+      "icon": "⟋",
+      "group": "transport"
+    },
+    "boat": {
+      "label": "游船航线",
+      "icon": "⛵",
+      "group": "transport"
+    },
+    "hike": {
+      "label": "徒步路线",
+      "icon": "➶",
+      "group": "season"
+    },
+    "longhike": {
+      "label": "长线徒步",
+      "icon": "⟿",
+      "group": "season"
+    },
+    "ski": {
+      "label": "冬季滑雪",
+      "icon": "✶",
+      "group": "season"
+    },
+    "autumn": {
+      "label": "金色赏秋",
+      "icon": "❦",
+      "group": "season"
+    },
+    "flower": {
+      "label": "高山花海",
+      "icon": "❀",
+      "group": "season"
+    },
+    "xmas": {
+      "label": "圣诞市集",
+      "icon": "★",
+      "group": "season"
+    },
+    "spa": {
+      "label": "高山温泉",
+      "icon": "♨",
+      "group": "lifestyle"
+    },
+    "food": {
+      "label": "美食特产",
+      "icon": "◉",
+      "group": "lifestyle"
+    },
+    "photo": {
+      "label": "经典机位",
+      "icon": "◎",
+      "group": "lifestyle"
+    },
+    "easy": {
+      "label": "轻松漫步",
+      "icon": "①",
+      "group": "effort"
+    },
+    "moderate": {
+      "label": "中等体力",
+      "icon": "②",
+      "group": "effort"
+    },
+    "hard": {
+      "label": "进阶挑战",
+      "icon": "③",
+      "group": "effort"
+    },
+    "family": {
+      "label": "亲子友好",
+      "icon": "♥",
+      "group": "effort"
+    },
+    "stp-free": {
+      "label": "通票免费",
+      "icon": "✓",
+      "group": "pass"
+    },
+    "stp-half": {
+      "label": "通票优惠",
+      "icon": "½",
+      "group": "pass"
+    }
   },
   "tagGroups": [
-    { "id": "season", "label": "四季时令与徒步", "tags": ["hike", "longhike", "flower", "autumn", "ski", "xmas"] },
-    { "id": "nature", "label": "山川生态与地质", "tags": ["peak", "lake", "glacier", "waterfall", "wildlife", "geology"] },
-    { "id": "culture", "label": "城镇人文与跨境", "tags": ["town", "oldtown", "unesco", "museum", "crossborder"] },
-    { "id": "transport", "label": "立体山地交通", "tags": ["train", "cable", "boat"] },
-    { "id": "lifestyle", "label": "温泉美食与机位", "tags": ["spa", "food", "photo"] },
-    { "id": "effort", "label": "体力分级与人群", "tags": ["easy", "moderate", "hard", "family"] },
-    { "id": "pass", "label": "通票权益", "tags": ["stp-free", "stp-half"] }
+    {
+      "id": "season",
+      "label": "四季时令与徒步",
+      "tags": [
+        "hike",
+        "longhike",
+        "flower",
+        "autumn",
+        "ski",
+        "xmas"
+      ]
+    },
+    {
+      "id": "nature",
+      "label": "山川生态与地质",
+      "tags": [
+        "peak",
+        "lake",
+        "glacier",
+        "waterfall",
+        "wildlife",
+        "geology"
+      ]
+    },
+    {
+      "id": "culture",
+      "label": "城镇人文与跨境",
+      "tags": [
+        "town",
+        "oldtown",
+        "unesco",
+        "museum",
+        "crossborder"
+      ]
+    },
+    {
+      "id": "transport",
+      "label": "立体山地交通",
+      "tags": [
+        "train",
+        "cable",
+        "boat"
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "label": "温泉美食与机位",
+      "tags": [
+        "spa",
+        "food",
+        "photo"
+      ]
+    },
+    {
+      "id": "effort",
+      "label": "体力分级与人群",
+      "tags": [
+        "easy",
+        "moderate",
+        "hard",
+        "family"
+      ]
+    },
+    {
+      "id": "pass",
+      "label": "通票权益",
+      "tags": [
+        "stp-free",
+        "stp-half"
+      ]
+    }
   ],
   "seasonCalendar": [
     {
       "tag": "ski",
       "label": "滑雪与雪国",
       "color": "#5B84B1",
-      "months": [3, 3, 3, 2, 0, 0, 0, 0, 0, 0, 1, 3],
+      "months": [
+        3,
+        3,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
       "desc": "12月至次年3月雪质最佳；采尔马特、圣莫里茨、萨斯费与韦尔比耶高海拔雪场可延续至4月中下旬。"
     },
     {
       "tag": "flower",
       "label": "高山野花",
       "color": "#C97A90",
-      "months": [0, 0, 0, 1, 2, 3, 3, 2, 0, 0, 0, 0],
+      "months": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
       "desc": "5月低谷草甸与蒙特勒水仙绽放，6月下旬至7月是2000米高山野花盛放期，米伦、施尼格普拉特与曼利申最美。"
     },
     {
       "tag": "hike",
       "label": "高山徒步",
       "color": "#5F8D6B",
-      "months": [0, 0, 0, 1, 2, 3, 3, 3, 3, 2, 0, 0],
+      "months": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
       "desc": "6月中旬至10月初绝大多数高海拔步道除雪开放；Via Alpina 与高山之路 7–9 月通畅度最高。"
     },
     {
       "tag": "autumn",
       "label": "落叶松赏秋",
       "color": "#C67D3B",
-      "months": [0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 2, 0],
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        2,
+        0
+      ],
       "desc": "10月中下旬恩嘎丁、阿莱奇古松林、布雷加利亚谷与拉沃葡萄园金黄漫山，提契诺栗树林延至11月初。"
     },
     {
       "tag": "xmas",
       "label": "圣诞市集",
       "color": "#B84739",
-      "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3],
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3
+      ],
       "desc": "11月下旬至12月24日，蒙特勒湖畔、巴塞尔、苏黎世火车站与艾因西德伦修道院广场圣诞氛围最浓。"
     }
   ],
   "gateways": [
-    { "id": "zurich", "name": "苏黎世", "lat": 47.3769, "lng": 8.5417 },
-    { "id": "geneva", "name": "日内瓦", "lat": 46.2044, "lng": 6.1432 },
-    { "id": "basel", "name": "巴塞尔", "lat": 47.5596, "lng": 7.5886 },
-    { "id": "lugano", "name": "卢加诺 / 米兰方向", "lat": 46.0037, "lng": 8.9511 }
+    {
+      "id": "zurich",
+      "name": "苏黎世",
+      "lat": 47.3769,
+      "lng": 8.5417
+    },
+    {
+      "id": "geneva",
+      "name": "日内瓦",
+      "lat": 46.2044,
+      "lng": 6.1432
+    },
+    {
+      "id": "basel",
+      "name": "巴塞尔",
+      "lat": 47.5596,
+      "lng": 7.5886
+    },
+    {
+      "id": "lugano",
+      "name": "卢加诺 / 米兰方向",
+      "lat": 46.0037,
+      "lng": 8.9511
+    }
   ],
   "presets": [
+    {
+      "id": "feb-2hotel-interlaken",
+      "featured": true,
+      "badge": "选项一 · 只住2酒店最推",
+      "name": "2月懒人只住2酒店版（因特拉肯4晚+苏黎世3晚）",
+      "stayPlan": "全程仅换 1 次酒店：因特拉肯连住 4 晚（2/4–2/8）→ 苏黎世连住 3 晚（2/8–2/11）",
+      "days": 7,
+      "pace": "relaxed",
+      "mode": "transit",
+      "gateway": "zurich",
+      "desc": "不滑雪、零搬箱折腾！住固定基地可看每日清晨实时摄像头灵活互换雪山/晴天日，采尔马特轻装一日往返省掉高价房费。",
+      "spots": [
+        "spiez-thun",
+        "thun-oberhofen",
+        "lauterbrunnen",
+        "murren",
+        "schilthorn",
+        "jungfraujoch",
+        "grindelwald-first",
+        "gornergrat",
+        "zermatt-village",
+        "goldenpass",
+        "kapellbruecke",
+        "lion-monument",
+        "rigi",
+        "zurich-oldtown",
+        "lindt-chocolate-home"
+      ],
+      "daysPlan": [
+        {
+          "day": 1,
+          "hub": "因特拉肯（连住第1晚）",
+          "stops": [
+            "spiez-thun",
+            "thun-oberhofen"
+          ],
+          "rainBackup": "落地日如遇雨雪：直接改去伯尔尼 6 公里全有顶中世纪拱廊逛吃（52分钟）或酒店补觉休整。",
+          "backupIds": [
+            "bern-oldtown",
+            "zentrum-paul-klee"
+          ]
+        },
+        {
+          "day": 2,
+          "hub": "因特拉肯（连住第2晚）",
+          "stops": [
+            "lauterbrunnen",
+            "murren",
+            "schilthorn"
+          ],
+          "rainBackup": "山谷大雾看不到雪山时：改去洛伊克巴德雪崖露天温泉（1h20m，越下雪越浪漫）或雪中蓝湖森林。",
+          "backupIds": [
+            "leukerbad",
+            "blausee"
+          ]
+        },
+        {
+          "day": 3,
+          "hub": "因特拉肯（连住第3晚）",
+          "stops": [
+            "jungfraujoch",
+            "grindelwald-first"
+          ],
+          "rainBackup": "少女峰山顶白茫茫起雾时切勿硬买高价票！与 Day 2/4 互换，或下撤去伯尔尼老城 / 琉森交通博物馆。",
+          "backupIds": [
+            "bern-oldtown",
+            "swiss-transport-museum"
+          ]
+        },
+        {
+          "day": 4,
+          "hub": "因特拉肯（连住第4晚）",
+          "stops": [
+            "gornergrat",
+            "zermatt-village"
+          ],
+          "rainBackup": "采尔马特若大雪封峰：改乘车去西庸城堡+沃韦卓别林世界（室内恒温极好逛），或顺道泡洛伊克巴德温泉。",
+          "backupIds": [
+            "chillon",
+            "vevey-chaplin",
+            "leukerbad"
+          ]
+        },
+        {
+          "day": 5,
+          "hub": "苏黎世（唯一换酒店 · 第1晚）",
+          "stops": [
+            "goldenpass",
+            "kapellbruecke",
+            "lion-monument"
+          ],
+          "rainBackup": "琉森若逢雨雪：把室外漫步改为琉森冰川公园岩石隧道/镜子迷宫 + 瑞士交通博物馆 + KKL 湖景咖啡。",
+          "backupIds": [
+            "swiss-transport-museum",
+            "rosengart-kkl"
+          ]
+        },
+        {
+          "day": 6,
+          "hub": "苏黎世（连住第2晚）",
+          "stops": [
+            "rigi"
+          ],
+          "rainBackup": "瑞吉山云雾大时：直接坐车 1h05m 去圣加仑世界遗产巴洛克图书馆（全室内震撼），或巴德拉加兹塔米纳温泉。",
+          "backupIds": [
+            "st-gallen",
+            "tamina-gorge-badragaz",
+            "einsiedeln-abbey"
+          ]
+        },
+        {
+          "day": 7,
+          "hub": "苏黎世（连住第3晚 · 次日10分钟抵机场）",
+          "stops": [
+            "zurich-oldtown",
+            "lindt-chocolate-home"
+          ],
+          "rainBackup": "苏黎世本身雨天极友好：瑞士莲巧克力之家（全室内）+ 苏黎世美术馆/国家博物馆 + 班霍夫大街室内采买。",
+          "backupIds": [
+            "zurich-kunsthaus-west",
+            "lindt-chocolate-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feb-2hotel-bern",
+      "featured": true,
+      "badge": "选项二 · 只住2酒店性价比",
+      "name": "2月双城中心只住2酒店版（伯尔尼4晚+苏黎世3晚）",
+      "stayPlan": "全程仅换 1 次酒店：伯尔尼连住 4 晚（2/4–2/8）→ 苏黎世连住 3 晚（2/8–2/11）",
+      "days": 7,
+      "pace": "relaxed",
+      "mode": "transit",
+      "gateway": "zurich",
+      "desc": "以全瑞铁路十字枢纽伯尔尼为家！房价亲民、餐厅多、6公里有顶拱廊不怕雪，轻松一键辐射少女峰、西庸城堡、格吕耶尔奶酪巧克力与温泉。",
+      "spots": [
+        "bern-oldtown",
+        "zentrum-paul-klee",
+        "lauterbrunnen",
+        "murren",
+        "jungfraujoch",
+        "chillon",
+        "gruyeres",
+        "maison-cailler-broc",
+        "gornergrat",
+        "leukerbad",
+        "kapellbruecke",
+        "rigi",
+        "st-gallen",
+        "rhine-falls-stein",
+        "zurich-oldtown",
+        "lindt-chocolate-home"
+      ],
+      "daysPlan": [
+        {
+          "day": 1,
+          "hub": "伯尔尼（连住第1晚）",
+          "stops": [
+            "bern-oldtown",
+            "zentrum-paul-klee"
+          ],
+          "rainBackup": "伯尔尼老城自带 6 公里连续中世纪石砌骑楼，下大雪也可全程不打伞逛街喝咖啡+参观保罗·克利艺术中心。",
+          "backupIds": [
+            "bern-oldtown",
+            "zentrum-paul-klee"
+          ]
+        },
+        {
+          "day": 2,
+          "hub": "伯尔尼（连住第2晚）",
+          "stops": [
+            "lauterbrunnen",
+            "murren",
+            "jungfraujoch"
+          ],
+          "rainBackup": "伯尔尼高地大雾时：秒切 1 小时直达的巴塞尔贝耶勒美术馆 + 艺术博物馆，或穆尔滕/弗里堡古城室内喝热巧克力。",
+          "backupIds": [
+            "basel-art",
+            "fribourg-oldtown"
+          ]
+        },
+        {
+          "day": 3,
+          "hub": "伯尔尼（连住第3晚）",
+          "stops": [
+            "chillon",
+            "gruyeres",
+            "maison-cailler-broc"
+          ],
+          "rainBackup": "本天天然就是完美雨雪备选日！西庸古堡、格吕耶尔奶酪工坊、凯雅百年巧克力工厂均为全室内暖气体验。",
+          "backupIds": [
+            "chillon",
+            "maison-cailler-broc",
+            "vevey-chaplin"
+          ]
+        },
+        {
+          "day": 4,
+          "hub": "伯尔尼（连住第4晚）",
+          "stops": [
+            "gornergrat",
+            "leukerbad"
+          ],
+          "rainBackup": "采尔马特起雾看不见马特洪峰时：直接把全天留给洛伊克巴德高山温泉（1h45m直达）+ 洛桑奥林匹克博物馆。",
+          "backupIds": [
+            "leukerbad",
+            "lausanne-olympic"
+          ]
+        },
+        {
+          "day": 5,
+          "hub": "苏黎世（唯一换酒店 · 第1晚）",
+          "stops": [
+            "kapellbruecke",
+            "rigi"
+          ],
+          "rainBackup": "瑞吉山多云时：改逛琉森瑞士交通博物馆 + 冰川公园 + 罗森加特毕加索美术馆，傍晚直赴苏黎世。",
+          "backupIds": [
+            "swiss-transport-museum",
+            "lion-monument",
+            "rosengart-kkl"
+          ]
+        },
+        {
+          "day": 6,
+          "hub": "苏黎世（连住第2晚）",
+          "stops": [
+            "st-gallen",
+            "rhine-falls-stein"
+          ],
+          "rainBackup": "若大雪能见度差：专注圣加仑世界遗产巴洛克图书馆 + 温特图尔印象派美术馆，或巴德拉加兹塔米纳温泉。",
+          "backupIds": [
+            "st-gallen",
+            "winterthur-sammlung",
+            "tamina-gorge-badragaz"
+          ]
+        },
+        {
+          "day": 7,
+          "hub": "苏黎世（连住第3晚 · 次日10分钟抵机场）",
+          "stops": [
+            "zurich-oldtown",
+            "lindt-chocolate-home"
+          ],
+          "rainBackup": "瑞士莲巧克力之家 + 苏黎世美术馆 + 老城室内书店与百货采购，全天候无压力。",
+          "backupIds": [
+            "lindt-chocolate-home",
+            "zurich-kunsthaus-west"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feb-classic-nonskier",
+      "featured": true,
+      "badge": "选项三 · 经典不滑雪全景",
+      "name": "2月不滑雪经典全景7日（雪峰+温泉+法语湖堡）",
+      "stayPlan": "换宿较细但体验最饱满：琉森1晚 → 因特拉肯/格林德瓦2晚 → 采尔马特1晚 → 蒙特勒1晚 → 伯尔尼1晚 → 苏黎世1晚",
+      "days": 7,
+      "pace": "balanced",
+      "mode": "transit",
+      "gateway": "zurich",
+      "desc": "住进采尔马特看清晨马特洪峰日照金山，串联瑞吉山、少女峰、洛伊克巴德雪崖温泉、西庸水堡、格吕耶尔奶酪巧克力与双古都。",
+      "spots": [
+        "kapellbruecke",
+        "lion-monument",
+        "rigi",
+        "goldenpass",
+        "lauterbrunnen",
+        "murren",
+        "jungfraujoch",
+        "grindelwald-first",
+        "zermatt-village",
+        "gornergrat",
+        "leukerbad",
+        "montreux-promenade",
+        "chillon",
+        "gruyeres",
+        "maison-cailler-broc",
+        "bern-oldtown",
+        "zurich-oldtown",
+        "lindt-chocolate-home"
+      ],
+      "daysPlan": [
+        {
+          "day": 1,
+          "hub": "琉森（1晚）",
+          "stops": [
+            "kapellbruecke",
+            "lion-monument",
+            "rigi"
+          ],
+          "rainBackup": "若落地日阴雨：取消瑞吉山登顶，改去琉森冰川公园岩石隧道 + 瑞士交通博物馆 + 湖畔热茶早休。",
+          "backupIds": [
+            "swiss-transport-museum",
+            "rosengart-kkl"
+          ]
+        },
+        {
+          "day": 2,
+          "hub": "因特拉肯 / 格林德瓦（连住2晚）",
+          "stops": [
+            "goldenpass",
+            "lauterbrunnen",
+            "murren"
+          ],
+          "rainBackup": "黄金山口东段雨雪天坐暖气车厢同样绝美；若米伦大雾，改逛施皮茨城堡湖湾或雪中蓝湖秘林。",
+          "backupIds": [
+            "spiez-thun",
+            "blausee"
+          ]
+        },
+        {
+          "day": 3,
+          "hub": "因特拉肯 / 格林德瓦",
+          "stops": [
+            "jungfraujoch",
+            "grindelwald-first"
+          ],
+          "rainBackup": "少女峰如遇暴雪大雾：优先看雪朗峰/菲斯特摄像头；若全区浓雾则直接北上 52m 逛伯尔尼有顶拱廊。",
+          "backupIds": [
+            "schilthorn",
+            "bern-oldtown"
+          ]
+        },
+        {
+          "day": 4,
+          "hub": "采尔马特（1晚 · 次日看日照金山）",
+          "stops": [
+            "zermatt-village",
+            "gornergrat"
+          ],
+          "rainBackup": "采尔马特大雪时先逛马特洪峰沉浸博物馆 + 老村木屋喝热红酒烤奶酪，留到次日清晨放晴再冲戈尔内格拉特。",
+          "backupIds": [
+            "zermatt-village",
+            "leukerbad"
+          ]
+        },
+        {
+          "day": 5,
+          "hub": "蒙特勒（1晚 · 低海拔温暖湖区）",
+          "stops": [
+            "leukerbad",
+            "montreux-promenade"
+          ],
+          "rainBackup": "洛伊克巴德温泉越下雪越梦幻！若蒙特勒小雨，顺道逛沃韦卓别林世界或贝克斯恒温地下盐矿小火车。",
+          "backupIds": [
+            "vevey-chaplin",
+            "bex-salt-mines"
+          ]
+        },
+        {
+          "day": 6,
+          "hub": "伯尔尼（1晚）",
+          "stops": [
+            "chillon",
+            "gruyeres",
+            "maison-cailler-broc"
+          ],
+          "rainBackup": "全线室内友好：西庸城堡 + 格吕耶尔演示奶酪坊 + 凯雅巧克力工厂，零惧恶劣天气。",
+          "backupIds": [
+            "chillon",
+            "maison-cailler-broc",
+            "fribourg-oldtown"
+          ]
+        },
+        {
+          "day": 7,
+          "hub": "苏黎世（1晚 · 次日10分钟抵机场）",
+          "stops": [
+            "bern-oldtown",
+            "zurich-oldtown",
+            "lindt-chocolate-home"
+          ],
+          "rainBackup": "伯尔尼拱廊与苏黎世瑞士莲巧克力之家+美术馆全天无压力衔接。",
+          "backupIds": [
+            "zurich-kunsthaus-west",
+            "lindt-chocolate-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feb-snow-trains",
+      "featured": true,
+      "badge": "选项四 · 铁道控极致省腿",
+      "name": "2月雪国三大传奇列车大环游（黄金山口+冰川+伯尔尼纳）",
+      "stayPlan": "琉森1晚 → 格林德瓦/因特拉肯2晚 → 采尔马特1晚 → 圣莫里茨2晚 → 苏黎世1晚（需提前锁2/8冰川快车订座）",
+      "days": 7,
+      "pace": "balanced",
+      "mode": "transit",
+      "gateway": "zurich",
+      "desc": "全程在暖气全景玻璃车厢中看遍阿尔卑斯冰雪奇观，最少走路、最大窗景密度；横跨圣莫里茨香槟湖谷与世界遗产伯尔尼纳冰川线。",
+      "spots": [
+        "kapellbruecke",
+        "rigi",
+        "goldenpass",
+        "lauterbrunnen",
+        "murren",
+        "jungfraujoch",
+        "zermatt-village",
+        "gornergrat",
+        "glacier-express",
+        "st-moritz",
+        "bernina-express",
+        "diavolezza",
+        "landwasser",
+        "zurich-oldtown",
+        "lindt-chocolate-home"
+      ],
+      "daysPlan": [
+        {
+          "day": 1,
+          "hub": "琉森（1晚）",
+          "stops": [
+            "kapellbruecke",
+            "rigi"
+          ],
+          "rainBackup": "如遇阴雨取消登瑞吉山，改去琉森瑞士交通博物馆（铁道控天堂！）+ 冰川公园。",
+          "backupIds": [
+            "swiss-transport-museum",
+            "lion-monument"
+          ]
+        },
+        {
+          "day": 2,
+          "hub": "因特拉肯 / 格林德瓦（连住2晚）",
+          "stops": [
+            "goldenpass",
+            "lauterbrunnen",
+            "murren"
+          ],
+          "rainBackup": "坐全景火车本身不怕雨雪；若米伦浓雾改去施皮茨古堡或因特拉肯老城温泉咖啡馆。",
+          "backupIds": [
+            "spiez-thun",
+            "thun-oberhofen"
+          ]
+        },
+        {
+          "day": 3,
+          "hub": "因特拉肯 / 格林德瓦",
+          "stops": [
+            "jungfraujoch"
+          ],
+          "rainBackup": "少女峰大雾时不要硬上，改去伯尔尼有顶拱廊老城 + 爱因斯坦博物馆（往返均直达）。",
+          "backupIds": [
+            "bern-oldtown",
+            "zentrum-paul-klee"
+          ]
+        },
+        {
+          "day": 4,
+          "hub": "采尔马特（1晚）",
+          "stops": [
+            "zermatt-village",
+            "gornergrat"
+          ],
+          "rainBackup": "马特洪峰被云遮挡时逛马特洪峰博物馆 + 老木屋烤奶酪，为次日 8 小时冰川快车蓄力。",
+          "backupIds": [
+            "zermatt-village"
+          ]
+        },
+        {
+          "day": 5,
+          "hub": "圣莫里茨（连住2晚）",
+          "stops": [
+            "glacier-express",
+            "st-moritz"
+          ],
+          "rainBackup": "冰川快车全天在温暖玻璃车厢内穿雪原享热餐！下大雪反而更有「雪国列车」大片既视感。",
+          "backupIds": [
+            "st-moritz",
+            "chur-oldtown"
+          ]
+        },
+        {
+          "day": 6,
+          "hub": "圣莫里茨",
+          "stops": [
+            "bernina-express",
+            "diavolezza"
+          ],
+          "rainBackup": "若迪亚沃勒扎峰顶起雾：直接坐伯尔尼纳红火车一路向南翻山直降海拔 429m 的意大利提拉诺吃意面（南坡常放晴！）或去施库奥尔泡矿泉浴。",
+          "backupIds": [
+            "scuol-tarasp",
+            "sils-valfex"
+          ]
+        },
+        {
+          "day": 7,
+          "hub": "苏黎世（1晚 · 次日10分钟抵机场）",
+          "stops": [
+            "landwasser",
+            "zurich-oldtown",
+            "lindt-chocolate-home"
+          ],
+          "rainBackup": "经兰德瓦瑟石桥北上后，下午全部安排室内瑞士莲巧克力之家 + 苏黎世美术馆。",
+          "backupIds": [
+            "lindt-chocolate-home",
+            "zurich-kunsthaus-west"
+          ]
+        }
+      ]
+    },
     {
       "id": "classic-7d",
       "name": "7日经典雪峰湖泊环线",
@@ -118,9 +896,18 @@
       "gateway": "zurich",
       "desc": "涵盖琉森名峰、少女峰双谷、采尔马特马特洪峰与日内瓦湖区，最适合首次赴瑞。",
       "spots": [
-        "kapellbruecke", "rigi", "brienz-iseltwald", "jungfraujoch",
-        "grindelwald-first", "lauterbrunnen", "murren", "gornergrat",
-        "five-lakes", "chillon", "lavaux", "bern-oldtown"
+        "kapellbruecke",
+        "rigi",
+        "brienz-iseltwald",
+        "jungfraujoch",
+        "grindelwald-first",
+        "lauterbrunnen",
+        "murren",
+        "gornergrat",
+        "five-lakes",
+        "chillon",
+        "lavaux",
+        "bern-oldtown"
       ]
     },
     {
@@ -132,9 +919,18 @@
       "gateway": "zurich",
       "desc": "串联黄金山口、冰川快车、伯尔尼纳快车、圣哥达全景与沃拉尔卑快车，体验瑞士铁道美学全貌。",
       "spots": [
-        "zurich-oldtown", "voralpen-express", "kapellbruecke", "goldenpass",
-        "lauterbrunnen", "gornergrat", "glacier-express", "st-moritz",
-        "landwasser", "bernina-express", "lugano-gandria", "gotthard-panorama"
+        "zurich-oldtown",
+        "voralpen-express",
+        "kapellbruecke",
+        "goldenpass",
+        "lauterbrunnen",
+        "gornergrat",
+        "glacier-express",
+        "st-moritz",
+        "landwasser",
+        "bernina-express",
+        "lugano-gandria",
+        "gotthard-panorama"
       ]
     },
     {
@@ -146,8 +942,14 @@
       "gateway": "zurich",
       "desc": "精选高海拔绝美山脊与冰川湖泊步道，搭配缆车代步，零重装收获阿尔卑斯巅峰全景。",
       "spots": [
-        "stoos-ridge", "grindelwald-first", "wengen-mannlichen",
-        "schynige-platte", "oeschinensee", "aletsch", "five-lakes", "sils-valfex"
+        "stoos-ridge",
+        "grindelwald-first",
+        "wengen-mannlichen",
+        "schynige-platte",
+        "oeschinensee",
+        "aletsch",
+        "five-lakes",
+        "sils-valfex"
       ]
     },
     {
@@ -159,8 +961,14 @@
       "gateway": "zurich",
       "desc": "专为10月中旬定制：恩嘎丁金黄落叶松、索利奥山村、阿莱奇古松林、蓝湖红枫与拉沃金色葡萄园。",
       "spots": [
-        "sils-valfex", "muottas-muragl", "soglio-bregaglia", "guarra-engadin",
-        "aletsch", "blausee", "spiez-thun", "lavaux"
+        "sils-valfex",
+        "muottas-muragl",
+        "soglio-bregaglia",
+        "guarra-engadin",
+        "aletsch",
+        "blausee",
+        "spiez-thun",
+        "lavaux"
       ]
     },
     {
@@ -172,9 +980,15 @@
       "gateway": "geneva",
       "desc": "一次集齐勃朗峰南针峰、马特洪峰、少女峰三座四千米地标，并打卡袖珍邮票公国列支敦士登。",
       "spots": [
-        "chamonix-aiguille", "montenvers-merdeglace", "mont-blanc-express",
-        "gornergrat", "glacier-paradise", "lauterbrunnen", "jungfraujoch",
-        "vaduz-liechtenstein", "st-gallen"
+        "chamonix-aiguille",
+        "montenvers-merdeglace",
+        "mont-blanc-express",
+        "gornergrat",
+        "glacier-paradise",
+        "lauterbrunnen",
+        "jungfraujoch",
+        "vaduz-liechtenstein",
+        "st-gallen"
       ]
     },
     {
@@ -186,101 +1000,744 @@
       "gateway": "geneva",
       "desc": "低海拔友好、少爬坡，主打法语区葡萄园、古堡、湖船、中世纪古城与高山悬崖温泉疗愈。",
       "spots": [
-        "geneva-jet", "lavaux", "chillon", "vevey-chaplin",
-        "gruyeres", "murten", "leukerbad", "bern-oldtown"
+        "geneva-jet",
+        "lavaux",
+        "chillon",
+        "vevey-chaplin",
+        "gruyeres",
+        "murten",
+        "leukerbad",
+        "bern-oldtown"
       ]
     }
   ],
   "geo": {
     "border": [
-      [47.56, 7.59], [47.58, 7.88], [47.62, 8.22], [47.76, 8.62], [47.66, 9.02],
-      [47.55, 9.45], [47.48, 9.65], [47.27, 9.56], [47.06, 9.53], [47.04, 9.90],
-      [46.93, 10.45], [46.55, 10.48], [46.40, 10.09], [46.23, 10.12], [46.34, 9.52],
-      [46.15, 9.25], [45.84, 9.02], [45.97, 8.70], [46.18, 8.39], [46.46, 8.37],
-      [46.15, 8.05], [45.92, 7.86], [45.97, 7.55], [45.88, 7.12], [46.01, 6.89],
-      [46.39, 6.79], [46.25, 6.23], [46.13, 6.00], [46.32, 6.08], [46.52, 6.12],
-      [46.84, 6.46], [47.12, 6.86], [47.45, 6.96], [47.46, 7.35], [47.56, 7.59]
+      [
+        47.56,
+        7.59
+      ],
+      [
+        47.58,
+        7.88
+      ],
+      [
+        47.62,
+        8.22
+      ],
+      [
+        47.76,
+        8.62
+      ],
+      [
+        47.66,
+        9.02
+      ],
+      [
+        47.55,
+        9.45
+      ],
+      [
+        47.48,
+        9.65
+      ],
+      [
+        47.27,
+        9.56
+      ],
+      [
+        47.06,
+        9.53
+      ],
+      [
+        47.04,
+        9.9
+      ],
+      [
+        46.93,
+        10.45
+      ],
+      [
+        46.55,
+        10.48
+      ],
+      [
+        46.4,
+        10.09
+      ],
+      [
+        46.23,
+        10.12
+      ],
+      [
+        46.34,
+        9.52
+      ],
+      [
+        46.15,
+        9.25
+      ],
+      [
+        45.84,
+        9.02
+      ],
+      [
+        45.97,
+        8.7
+      ],
+      [
+        46.18,
+        8.39
+      ],
+      [
+        46.46,
+        8.37
+      ],
+      [
+        46.15,
+        8.05
+      ],
+      [
+        45.92,
+        7.86
+      ],
+      [
+        45.97,
+        7.55
+      ],
+      [
+        45.88,
+        7.12
+      ],
+      [
+        46.01,
+        6.89
+      ],
+      [
+        46.39,
+        6.79
+      ],
+      [
+        46.25,
+        6.23
+      ],
+      [
+        46.13,
+        6.0
+      ],
+      [
+        46.32,
+        6.08
+      ],
+      [
+        46.52,
+        6.12
+      ],
+      [
+        46.84,
+        6.46
+      ],
+      [
+        47.12,
+        6.86
+      ],
+      [
+        47.45,
+        6.96
+      ],
+      [
+        47.46,
+        7.35
+      ],
+      [
+        47.56,
+        7.59
+      ]
     ],
     "liechtenstein": [
-      [47.27, 9.53], [47.23, 9.56], [47.14, 9.63], [47.05, 9.60], [47.06, 9.49], [47.18, 9.49], [47.27, 9.53]
+      [
+        47.27,
+        9.53
+      ],
+      [
+        47.23,
+        9.56
+      ],
+      [
+        47.14,
+        9.63
+      ],
+      [
+        47.05,
+        9.6
+      ],
+      [
+        47.06,
+        9.49
+      ],
+      [
+        47.18,
+        9.49
+      ],
+      [
+        47.27,
+        9.53
+      ]
     ],
     "lakes": [
       {
         "name": "日内瓦湖",
-        "coords": [[46.21, 6.15], [46.33, 6.22], [46.46, 6.42], [46.51, 6.64], [46.46, 6.85], [46.40, 6.93], [46.39, 6.78], [46.37, 6.50], [46.29, 6.26], [46.21, 6.15]]
+        "coords": [
+          [
+            46.21,
+            6.15
+          ],
+          [
+            46.33,
+            6.22
+          ],
+          [
+            46.46,
+            6.42
+          ],
+          [
+            46.51,
+            6.64
+          ],
+          [
+            46.46,
+            6.85
+          ],
+          [
+            46.4,
+            6.93
+          ],
+          [
+            46.39,
+            6.78
+          ],
+          [
+            46.37,
+            6.5
+          ],
+          [
+            46.29,
+            6.26
+          ],
+          [
+            46.21,
+            6.15
+          ]
+        ]
       },
       {
         "name": "纳沙泰尔湖",
-        "coords": [[46.78, 6.65], [46.90, 6.78], [47.01, 7.01], [46.95, 7.04], [46.84, 6.84], [46.77, 6.69], [46.78, 6.65]]
+        "coords": [
+          [
+            46.78,
+            6.65
+          ],
+          [
+            46.9,
+            6.78
+          ],
+          [
+            47.01,
+            7.01
+          ],
+          [
+            46.95,
+            7.04
+          ],
+          [
+            46.84,
+            6.84
+          ],
+          [
+            46.77,
+            6.69
+          ],
+          [
+            46.78,
+            6.65
+          ]
+        ]
       },
       {
         "name": "康斯坦茨湖",
-        "coords": [[47.66, 9.08], [47.64, 9.35], [47.50, 9.64], [47.58, 9.65], [47.72, 9.25], [47.69, 9.04], [47.66, 9.08]]
+        "coords": [
+          [
+            47.66,
+            9.08
+          ],
+          [
+            47.64,
+            9.35
+          ],
+          [
+            47.5,
+            9.64
+          ],
+          [
+            47.58,
+            9.65
+          ],
+          [
+            47.72,
+            9.25
+          ],
+          [
+            47.69,
+            9.04
+          ],
+          [
+            47.66,
+            9.08
+          ]
+        ]
       },
       {
         "name": "苏黎世湖",
-        "coords": [[47.36, 8.54], [47.27, 8.60], [47.22, 8.82], [47.20, 8.95], [47.24, 8.86], [47.31, 8.61], [47.36, 8.54]]
+        "coords": [
+          [
+            47.36,
+            8.54
+          ],
+          [
+            47.27,
+            8.6
+          ],
+          [
+            47.22,
+            8.82
+          ],
+          [
+            47.2,
+            8.95
+          ],
+          [
+            47.24,
+            8.86
+          ],
+          [
+            47.31,
+            8.61
+          ],
+          [
+            47.36,
+            8.54
+          ]
+        ]
       },
       {
         "name": "琉森湖",
-        "coords": [[47.05, 8.31], [47.03, 8.43], [46.99, 8.58], [46.89, 8.62], [46.93, 8.58], [46.99, 8.44], [46.96, 8.33], [47.05, 8.31]]
+        "coords": [
+          [
+            47.05,
+            8.31
+          ],
+          [
+            47.03,
+            8.43
+          ],
+          [
+            46.99,
+            8.58
+          ],
+          [
+            46.89,
+            8.62
+          ],
+          [
+            46.93,
+            8.58
+          ],
+          [
+            46.99,
+            8.44
+          ],
+          [
+            46.96,
+            8.33
+          ],
+          [
+            47.05,
+            8.31
+          ]
+        ]
       },
       {
         "name": "图恩湖",
-        "coords": [[46.75, 7.63], [46.71, 7.75], [46.69, 7.84], [46.66, 7.79], [46.69, 7.68], [46.75, 7.63]]
+        "coords": [
+          [
+            46.75,
+            7.63
+          ],
+          [
+            46.71,
+            7.75
+          ],
+          [
+            46.69,
+            7.84
+          ],
+          [
+            46.66,
+            7.79
+          ],
+          [
+            46.69,
+            7.68
+          ],
+          [
+            46.75,
+            7.63
+          ]
+        ]
       },
       {
         "name": "布里恩茨湖",
-        "coords": [[46.69, 7.89], [46.75, 8.03], [46.73, 8.04], [46.68, 7.92], [46.69, 7.89]]
+        "coords": [
+          [
+            46.69,
+            7.89
+          ],
+          [
+            46.75,
+            8.03
+          ],
+          [
+            46.73,
+            8.04
+          ],
+          [
+            46.68,
+            7.92
+          ],
+          [
+            46.69,
+            7.89
+          ]
+        ]
       },
       {
         "name": "马焦雷湖",
-        "coords": [[46.16, 8.81], [46.14, 8.76], [46.02, 8.71], [46.05, 8.76], [46.15, 8.84], [46.16, 8.81]]
+        "coords": [
+          [
+            46.16,
+            8.81
+          ],
+          [
+            46.14,
+            8.76
+          ],
+          [
+            46.02,
+            8.71
+          ],
+          [
+            46.05,
+            8.76
+          ],
+          [
+            46.15,
+            8.84
+          ],
+          [
+            46.16,
+            8.81
+          ]
+        ]
       },
       {
         "name": "卢加诺湖",
-        "coords": [[46.01, 8.97], [45.95, 8.95], [45.91, 8.98], [45.97, 9.01], [46.01, 8.97]]
+        "coords": [
+          [
+            46.01,
+            8.97
+          ],
+          [
+            45.95,
+            8.95
+          ],
+          [
+            45.91,
+            8.98
+          ],
+          [
+            45.97,
+            9.01
+          ],
+          [
+            46.01,
+            8.97
+          ]
+        ]
       },
       {
         "name": "瓦伦湖",
-        "coords": [[47.13, 9.12], [47.14, 9.28], [47.11, 9.29], [47.11, 9.13], [47.13, 9.12]]
+        "coords": [
+          [
+            47.13,
+            9.12
+          ],
+          [
+            47.14,
+            9.28
+          ],
+          [
+            47.11,
+            9.29
+          ],
+          [
+            47.11,
+            9.13
+          ],
+          [
+            47.13,
+            9.12
+          ]
+        ]
       },
       {
         "name": "比尔湖",
-        "coords": [[47.05, 7.09], [47.13, 7.21], [47.11, 7.23], [47.04, 7.11], [47.05, 7.09]]
+        "coords": [
+          [
+            47.05,
+            7.09
+          ],
+          [
+            47.13,
+            7.21
+          ],
+          [
+            47.11,
+            7.23
+          ],
+          [
+            47.04,
+            7.11
+          ],
+          [
+            47.05,
+            7.09
+          ]
+        ]
       }
     ],
     "rivers": [
       {
         "name": "莱茵河",
-        "coords": [[46.63, 8.68], [46.79, 9.32], [46.85, 9.53], [47.25, 9.54], [47.49, 9.65], [47.66, 9.10], [47.68, 8.61], [47.58, 8.20], [47.56, 7.59]]
+        "coords": [
+          [
+            46.63,
+            8.68
+          ],
+          [
+            46.79,
+            9.32
+          ],
+          [
+            46.85,
+            9.53
+          ],
+          [
+            47.25,
+            9.54
+          ],
+          [
+            47.49,
+            9.65
+          ],
+          [
+            47.66,
+            9.1
+          ],
+          [
+            47.68,
+            8.61
+          ],
+          [
+            47.58,
+            8.2
+          ],
+          [
+            47.56,
+            7.59
+          ]
+        ]
       },
       {
         "name": "罗纳河",
-        "coords": [[46.57, 8.38], [46.32, 7.98], [46.23, 7.36], [46.10, 7.07], [46.39, 6.86], [46.21, 6.14]]
+        "coords": [
+          [
+            46.57,
+            8.38
+          ],
+          [
+            46.32,
+            7.98
+          ],
+          [
+            46.23,
+            7.36
+          ],
+          [
+            46.1,
+            7.07
+          ],
+          [
+            46.39,
+            6.86
+          ],
+          [
+            46.21,
+            6.14
+          ]
+        ]
       },
       {
         "name": "阿勒河",
-        "coords": [[46.56, 8.33], [46.72, 8.18], [46.70, 7.86], [46.76, 7.62], [46.95, 7.45], [47.14, 7.25], [47.39, 8.05], [47.60, 8.22]]
+        "coords": [
+          [
+            46.56,
+            8.33
+          ],
+          [
+            46.72,
+            8.18
+          ],
+          [
+            46.7,
+            7.86
+          ],
+          [
+            46.76,
+            7.62
+          ],
+          [
+            46.95,
+            7.45
+          ],
+          [
+            47.14,
+            7.25
+          ],
+          [
+            47.39,
+            8.05
+          ],
+          [
+            47.6,
+            8.22
+          ]
+        ]
       },
       {
         "name": "因河",
-        "coords": [[46.41, 9.71], [46.49, 9.84], [46.68, 10.09], [46.80, 10.30], [46.92, 10.48]]
+        "coords": [
+          [
+            46.41,
+            9.71
+          ],
+          [
+            46.49,
+            9.84
+          ],
+          [
+            46.68,
+            10.09
+          ],
+          [
+            46.8,
+            10.3
+          ],
+          [
+            46.92,
+            10.48
+          ]
+        ]
       }
     ],
     "alpsRidge": [
-      [45.83, 6.86], [45.92, 7.15], [45.98, 7.66], [46.10, 7.95], [46.48, 8.05],
-      [46.58, 8.55], [46.52, 9.20], [46.42, 9.90], [46.75, 10.30]
+      [
+        45.83,
+        6.86
+      ],
+      [
+        45.92,
+        7.15
+      ],
+      [
+        45.98,
+        7.66
+      ],
+      [
+        46.1,
+        7.95
+      ],
+      [
+        46.48,
+        8.05
+      ],
+      [
+        46.58,
+        8.55
+      ],
+      [
+        46.52,
+        9.2
+      ],
+      [
+        46.42,
+        9.9
+      ],
+      [
+        46.75,
+        10.3
+      ]
     ],
     "peaks": [
-      { "name": "勃朗峰 4808m", "lat": 45.8326, "lng": 6.8652 },
-      { "name": "杜富尔峰 4634m", "lat": 45.9369, "lng": 7.8667 },
-      { "name": "马特洪峰 4478m", "lat": 45.9763, "lng": 7.6586 },
-      { "name": "芬斯特拉峰 4274m", "lat": 46.5372, "lng": 8.1261 },
-      { "name": "少女峰 4158m", "lat": 46.5369, "lng": 7.9625 },
-      { "name": "伯尔尼纳峰 4049m", "lat": 46.3822, "lng": 9.9081 },
-      { "name": "铁力士峰 3238m", "lat": 46.7720, "lng": 8.4378 },
-      { "name": "森蒂斯峰 2502m", "lat": 47.2494, "lng": 9.3433 }
+      {
+        "name": "勃朗峰 4808m",
+        "lat": 45.8326,
+        "lng": 6.8652
+      },
+      {
+        "name": "杜富尔峰 4634m",
+        "lat": 45.9369,
+        "lng": 7.8667
+      },
+      {
+        "name": "马特洪峰 4478m",
+        "lat": 45.9763,
+        "lng": 7.6586
+      },
+      {
+        "name": "芬斯特拉峰 4274m",
+        "lat": 46.5372,
+        "lng": 8.1261
+      },
+      {
+        "name": "少女峰 4158m",
+        "lat": 46.5369,
+        "lng": 7.9625
+      },
+      {
+        "name": "伯尔尼纳峰 4049m",
+        "lat": 46.3822,
+        "lng": 9.9081
+      },
+      {
+        "name": "铁力士峰 3238m",
+        "lat": 46.772,
+        "lng": 8.4378
+      },
+      {
+        "name": "森蒂斯峰 2502m",
+        "lat": 47.2494,
+        "lng": 9.3433
+      }
     ]
   }
 }
