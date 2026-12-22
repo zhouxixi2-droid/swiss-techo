@@ -127,6 +127,8 @@ def build():
     spot_maps = json.loads(spot_maps_path.read_text(encoding="utf-8")) if spot_maps_path.exists() else {}
     city_shops_path = DATA_DIR / "city_shops.json"
     city_shops = json.loads(city_shops_path.read_text(encoding="utf-8")) if city_shops_path.exists() else []
+    stays_path = DATA_DIR / "stays_dining.json"
+    stays_dining = json.loads(stays_path.read_text(encoding="utf-8")) if stays_path.exists() else []
 
     book = build_book_tree()
 
@@ -170,7 +172,7 @@ def build():
 
     template = (ROOT / "index.html").read_text(encoding="utf-8")
     css = (SRC_DIR / "styles.css").read_text(encoding="utf-8")
-    js_files = ["map.js", "minimap.js", "planner.js", "app.js"]
+    js_files = ["map.js", "minimap.js", "planner.js", "budget.js", "app.js"]
     js_bundle = "\n\n".join(
         f"/* --- {name} --- */\n" + (SRC_DIR / name).read_text(encoding="utf-8")
         for name in js_files
@@ -185,6 +187,7 @@ def build():
             "photos": photos,
             "spotMaps": spot_maps,
             "cityShops": city_shops,
+            "staysDining": stays_dining,
         })
         + ";</script>"
     )
@@ -195,7 +198,7 @@ def build():
     )
     out = out.replace("<!-- BUILD:DATA -->", embedded_script)
     out = out.replace(
-        '<!-- BUILD:JS -->\n  <script src="src/map.js"></script>\n  <script src="src/minimap.js"></script>\n  <script src="src/planner.js"></script>\n  <script src="src/app.js"></script>',
+        '<!-- BUILD:JS -->\n  <script src="src/map.js"></script>\n  <script src="src/minimap.js"></script>\n  <script src="src/planner.js"></script>\n  <script src="src/budget.js"></script>\n  <script src="src/app.js"></script>',
         f"<script>\n{js_bundle}\n</script>",
     )
 
@@ -216,13 +219,16 @@ def build():
     size_kb = out_path.stat().st_size / 1024
     c = stats["counts"]
     total_shops = sum(len(c.get("shops", [])) for c in city_shops)
+    total_hotels = sum(len(c.get("hotels", [])) for c in stays_dining)
+    total_rests = sum(len(c.get("restaurants", [])) for c in stays_dining)
     print(f"Built {out_path} ({size_kb:.1f} KB)")
     print(
         f"Validated: {stats['total_pages']} pages "
         f"({c['region']} volumes, {c['dest']} destinations, {c['spot']} spots, "
         f"{c['train']} scenic/trek routes, {c['article']} encyclopedia/guide articles) "
         f"+ {stats['glossary']} glossary terms + {stats['photos']} verified CC photos "
-        f"+ {len(spot_maps)} detailed spot micro-maps + {total_shops} shops across {len(city_shops)} cities."
+        f"+ {len(spot_maps)} detailed spot micro-maps + {total_shops} shops "
+        f"+ {total_hotels} hotels + {total_rests} restaurants."
     )
 
 

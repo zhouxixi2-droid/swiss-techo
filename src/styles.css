@@ -1663,6 +1663,148 @@ button { cursor: pointer; }
   color: var(--muted);
 }
 
+/* ---------- Hotels (Marriott / Hilton) & Restaurants ---------- */
+.brand-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.brand-marriott { background: rgba(138, 36, 56, 0.14); color: #8a2438; border: 1px solid rgba(138, 36, 56, 0.32); }
+.brand-hilton   { background: rgba(16, 76, 151, 0.14); color: #104c97; border: 1px solid rgba(16, 76, 151, 0.32); }
+.brand-local    { background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--line-strong); }
+:root[data-theme="dark"] .brand-marriott { background: rgba(235, 118, 138, 0.18); color: #f29aaa; }
+:root[data-theme="dark"] .brand-hilton   { background: rgba(114, 178, 255, 0.18); color: #8fc1ff; }
+
+.price-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--spruce);
+  background: var(--spruce-soft);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.pts-tag {
+  font-size: 11.5px;
+  color: var(--alpine);
+  background: var(--alpine-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+/* ---------- Live Trip Budget Calculator ---------- */
+.budget-panel {
+  margin: 20px 0 22px;
+  padding: 18px 18px 20px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--paper-card);
+}
+.budget-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.budget-head h2 { margin: 0; font-family: var(--font-serif); font-size: 18px; }
+.budget-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--paper-2);
+  margin-bottom: 14px;
+}
+.budget-checks {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 4px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.budget-checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+.pass-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.pass-opt {
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  position: relative;
+  transition: all 0.15s;
+}
+.pass-opt:hover { border-color: var(--alpine); }
+.pass-opt.selected { border-color: var(--seal); background: var(--paper-hover); box-shadow: 0 0 0 2px var(--seal-soft); }
+.pass-opt.best-win::after {
+  content: "🏆 最划算";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--spruce);
+  color: #fff;
+}
+.pass-opt-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; padding-right: 54px; }
+.pass-opt-num { font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--ink); }
+.pass-opt-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+.budget-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.bkpi {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.bkpi.total {
+  background: var(--seal-soft);
+  border-color: rgba(182, 67, 54, 0.35);
+}
+.bkpi small { display: block; font-size: 11.5px; color: var(--muted); }
+.bkpi strong { display: block; font-family: var(--font-mono); font-size: 16.5px; margin-top: 2px; }
+.bkpi span { display: block; font-size: 11.5px; color: var(--ink-2); }
+
+.budget-details {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.budget-details summary {
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--paper-2);
+}
+.budget-details-body { padding: 10px 12px; overflow-x: auto; }
+
 .day-card {
   margin-bottom: 14px;
   border-radius: 12px;
