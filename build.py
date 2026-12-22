@@ -123,6 +123,10 @@ def build():
     glossary = json.loads((DATA_DIR / "glossary.json").read_text(encoding="utf-8"))
     photos_path = DATA_DIR / "photos.json"
     photos = json.loads(photos_path.read_text(encoding="utf-8")) if photos_path.exists() else {}
+    spot_maps_path = DATA_DIR / "spot_maps.json"
+    spot_maps = json.loads(spot_maps_path.read_text(encoding="utf-8")) if spot_maps_path.exists() else {}
+    city_shops_path = DATA_DIR / "city_shops.json"
+    city_shops = json.loads(city_shops_path.read_text(encoding="utf-8")) if city_shops_path.exists() else []
 
     book = build_book_tree()
 
@@ -166,7 +170,7 @@ def build():
 
     template = (ROOT / "index.html").read_text(encoding="utf-8")
     css = (SRC_DIR / "styles.css").read_text(encoding="utf-8")
-    js_files = ["map.js", "planner.js", "app.js"]
+    js_files = ["map.js", "minimap.js", "planner.js", "app.js"]
     js_bundle = "\n\n".join(
         f"/* --- {name} --- */\n" + (SRC_DIR / name).read_text(encoding="utf-8")
         for name in js_files
@@ -174,7 +178,14 @@ def build():
 
     embedded_script = (
         "<script>window.__EMBEDDED_DATA__="
-        + safe_inline_json({"cfg": cfg, "glossary": glossary, "book": book, "photos": photos})
+        + safe_inline_json({
+            "cfg": cfg,
+            "glossary": glossary,
+            "book": book,
+            "photos": photos,
+            "spotMaps": spot_maps,
+            "cityShops": city_shops,
+        })
         + ";</script>"
     )
 
@@ -184,7 +195,7 @@ def build():
     )
     out = out.replace("<!-- BUILD:DATA -->", embedded_script)
     out = out.replace(
-        '<!-- BUILD:JS -->\n  <script src="src/map.js"></script>\n  <script src="src/planner.js"></script>\n  <script src="src/app.js"></script>',
+        '<!-- BUILD:JS -->\n  <script src="src/map.js"></script>\n  <script src="src/minimap.js"></script>\n  <script src="src/planner.js"></script>\n  <script src="src/app.js"></script>',
         f"<script>\n{js_bundle}\n</script>",
     )
 
@@ -204,12 +215,14 @@ def build():
 
     size_kb = out_path.stat().st_size / 1024
     c = stats["counts"]
+    total_shops = sum(len(c.get("shops", [])) for c in city_shops)
     print(f"Built {out_path} ({size_kb:.1f} KB)")
     print(
         f"Validated: {stats['total_pages']} pages "
         f"({c['region']} volumes, {c['dest']} destinations, {c['spot']} spots, "
         f"{c['train']} scenic/trek routes, {c['article']} encyclopedia/guide articles) "
-        f"+ {stats['glossary']} glossary terms + {stats['photos']} verified CC photos."
+        f"+ {stats['glossary']} glossary terms + {stats['photos']} verified CC photos "
+        f"+ {len(spot_maps)} detailed spot micro-maps + {total_shops} shops across {len(city_shops)} cities."
     )
 
 

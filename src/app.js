@@ -31,6 +31,8 @@
   let BOOK = null;
   let GLOSSARY = [];
   let PHOTOS = {};
+  let SPOT_MAPS = {};
+  let CITY_SHOPS = [];
   let TERM_MAP = new Map();
   let TERM_REGEX = null;
   let ALIAS_TO_TERM = new Map();
@@ -42,9 +44,11 @@
 
   let map = null;
   let planner = null;
+  let activeMiniMap = null;
 
   let currentRoute = "root";
   let filterState = { tags: [], month: 0, region: "" };
+  let shopFilter = { city: "", cat: "全部" };
   let glossaryCat = "全部";
   let pendingShared = null;
   let srActiveIdx = -1;
@@ -62,21 +66,27 @@
     if (global.__EMBEDDED_DATA__) {
       return global.__EMBEDDED_DATA__;
     }
-    const [cfgRes, glosRes, bookRes, photoRes] = await Promise.all([
+    const [cfgRes, glosRes, bookRes, photoRes, smRes, shRes] = await Promise.all([
       fetch("data/config.json"),
       fetch("data/glossary.json"),
       fetch("data/swiss.json"),
       fetch("data/photos.json").catch(() => null),
+      fetch("data/spot_maps.json").catch(() => null),
+      fetch("data/city_shops.json").catch(() => null),
     ]);
     if (!cfgRes.ok || !glosRes.ok || !bookRes.ok) {
       throw new Error("无法加载数据文件，请通过本地服务器打开或使用单文件构建版 dist/index.html。");
     }
     const photos = photoRes && photoRes.ok ? await photoRes.json() : {};
+    const spotMaps = smRes && smRes.ok ? await smRes.json() : {};
+    const cityShops = shRes && shRes.ok ? await shRes.json() : [];
     return {
       cfg: await cfgRes.json(),
       glossary: await glosRes.json(),
       book: await bookRes.json(),
       photos,
+      spotMaps,
+      cityShops,
     };
   }
 
@@ -303,6 +313,270 @@
     `;
   }
 
+  /* ---------- Embedded Spot Micro-Map & Play Walkthrough ---------- */
+  function renderSpotMiniMapBlock(node) {
+    if ((node.kind !== "spot" && node.kind !== "train") || node.lat == null) return "";
+    const sm = SPOT_MAPS[node.id];
+    const poiMeta = global.SPOT_POI_META || {};
+    const hasCustomPois = sm && Array.isArray(sm.pois) && sm.pois.length > 0;
+    const isRouteOnly = !hasCustomPois && Array.isArray(node.route) && node.route.length >= 2;
+
+    const titleText = hasCustomPois
+      ? `🗺 景点微缩导览图 · 具体在哪边玩（${sm.pois.length} 站动线）`
+      : isRouteOnly
+      ? "🗺 线路高精微缩地图"
+      : "🗺 景点微观位置小地图 · 现场怎么玩";
+
+    const zoneNote = sm && sm.zoneNote
+      ? sm.zoneNote
+      : (node.info && node.info.transit ? `抵达与入口：${node.info.transit}。` : "") +
+        (node.info && node.info.tips ? ` ${node.info.tips}` : "");
+
+    let stepsHtml = "";
+    if (hasCustomPois) {
+      stepsHtml = `<div class="poi-steps">${sm.pois
+        .map((p, idx) => {
+          const m = poiMeta[p.kind] || { label: "打卡点", color: "#b64336" };
+          const navUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+          return `
+            <div class="poi-step${idx === 0 ? " active" : ""}" data-mm-focus="${idx}">
+              <div class="poi-step-left">
+                <span class="poi-badge" style="background:${m.color}">${idx + 1}</span>
+                <div>
+                  <div class="poi-name">
+                    <span>${esc(p.name)}</span>
+                    <span class="poi-kind-tag">${esc(m.label)}</span>
+                  </div>
+                  <div class="poi-tip">${linkTerms(p.tip || "")}</div>
+                </div>
+              </div>
+              <a class="poi-nav-link" href="${esc(navUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">📍 导航</a>
+            </div>
+          `;
+        })
+        .join("")}</div>`;
+    } else if (node.highlights && node.highlights.length) {
+      stepsHtml = `<div class="poi-steps">${node.highlights
+        .map(
+          (h, idx) => `
+          <div class="poi-step">
+            <div class="poi-step-left">
+              <span class="poi-badge" style="background:${node._regionColor || "#2f607d"}">${idx + 1}</span>
+              <div class="poi-tip" style="color:var(--ink)">${linkTerms(h)}</div>
+            </div>
+          </div>
+        `
+        )
+        .join("")}</div>`;
+    }
+
+    return `
+      <section class="minimap-card" id="spotMiniMapCard" data-noswipe="1">
+        <div class="minimap-head">
+          <h3>${esc(titleText)}</h3>
+          ${sm && sm.bestArea ? `<span class="minimap-best">★ 核心区：${esc(sm.bestArea)}</span>` : ""}
+        </div>
+        <div class="minimap-stage" id="spotMiniStage">
+          <canvas class="minimap-canvas" id="spotMiniCanvas"></canvas>
+          <div class="minimap-overlay" id="spotMiniOverlay"></div>
+          <div class="mm-bar">
+            <div class="mm-seg" id="mmLayerSeg">
+              <button type="button" class="active" data-mm-layer="swisstopo">swisstopo 地形</button>
+              <button type="button" data-mm-layer="osm">OSM 街道</button>
+              <button type="button" data-mm-layer="schematic">极简图</button>
+            </div>
+            <button type="button" class="mm-trail-btn" id="mmTrailBtn">➶ 徒步标</button>
+          </div>
+          <div class="mm-zoom">
+            <button type="button" id="mmZoomIn" title="放大">+</button>
+            <button type="button" id="mmZoomOut" title="缩小">−</button>
+            <button type="button" id="mmReset" title="复位">⌖</button>
+          </div>
+          <div class="mm-scale" id="mmScale">200 m</div>
+        </div>
+        <div class="minimap-body">
+          ${zoneNote ? `<p class="minimap-note"><strong>游玩动线：</strong>${linkTerms(zoneNote)}</p>` : ""}
+          ${sm && sm.winterNote ? `<div class="minimap-winter">❄️ <strong>冬季 / 2月实玩贴士：</strong>${linkTerms(sm.winterNote)}</div>` : ""}
+          ${stepsHtml}
+        </div>
+      </section>
+    `;
+  }
+
+  function mountSpotMiniMap(node) {
+    if (activeMiniMap) {
+      activeMiniMap.destroy();
+      activeMiniMap = null;
+    }
+    const stage = $("#spotMiniStage");
+    if (!stage || !global.SpotMiniMap) return;
+    const sm = SPOT_MAPS[node.id];
+    const pois = sm && Array.isArray(sm.pois) ? sm.pois : [];
+
+    activeMiniMap = new global.SpotMiniMap({
+      wrap: stage,
+      canvas: $("#spotMiniCanvas"),
+      overlay: $("#spotMiniOverlay"),
+      scaleEl: $("#mmScale"),
+      pois,
+      routeCoords: Array.isArray(node.route) ? node.route : null,
+      lat: node.lat,
+      lng: node.lng,
+      zoom: (sm && sm.zoom) || Math.max(13.8, node.zoom || 14.2),
+      onSelectPoi: (idx) => {
+        $$(".poi-step").forEach((el, i) => el.classList.toggle("active", i === idx));
+      },
+    });
+
+    const seg = $("#mmLayerSeg");
+    if (seg) {
+      seg.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mm-layer]");
+        if (!btn) return;
+        $$("[data-mm-layer]", seg).forEach((b) => b.classList.toggle("active", b === btn));
+        activeMiniMap.setLayer(btn.dataset.mmLayer);
+      });
+    }
+    const trBtn = $("#mmTrailBtn");
+    if (trBtn) {
+      trBtn.addEventListener("click", () => {
+        const next = !activeMiniMap.showTrails;
+        trBtn.classList.toggle("active", next);
+        activeMiniMap.setTrails(next);
+      });
+    }
+    const zIn = $("#mmZoomIn"), zOut = $("#mmZoomOut"), rst = $("#mmReset");
+    if (zIn) zIn.addEventListener("click", () => activeMiniMap.zoomBy(0.9));
+    if (zOut) zOut.addEventListener("click", () => activeMiniMap.zoomBy(-0.9));
+    if (rst) rst.addEventListener("click", () => activeMiniMap.reset());
+  }
+
+  /* ---------- City Must-Visit Local Shops ---------- */
+  function matchCityShopsForNode(node) {
+    if (!CITY_SHOPS.length || !node || node.kind === "root") return [];
+    const exact = CITY_SHOPS.filter(
+      (c) =>
+        (c.matchNodes && c.matchNodes.includes(node.id)) ||
+        (node.hub && (c.matchHubs || []).some((h) => node.hub.includes(h)))
+    );
+    if (exact.length) return exact;
+    if (node.kind === "region") {
+      return CITY_SHOPS.filter((c) => c.regionId === node.id);
+    }
+    return [];
+  }
+
+  function renderShopCard(shop, cityLabel) {
+    const gUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name)}&query_place_id=&center=${shop.lat},${shop.lng}`;
+    const coordUrl = `https://www.google.com/maps/search/?api=1&query=${shop.lat},${shop.lng}`;
+    return `
+      <article class="shop-card" data-hover-pin="${shop.id}">
+        <div>
+          <div class="shop-top">
+            <div>
+              <h4 class="shop-name">${esc(shop.name)}</h4>
+              <div class="shop-area">${cityLabel ? esc(cityLabel) + " · " : ""}${esc(shop.area || "")}</div>
+            </div>
+            <span class="shop-cat">${esc(shop.cat)}</span>
+          </div>
+          <div class="shop-must" style="margin-top:8px"><strong>必买 / 招牌：</strong>${esc(shop.mustBuy)}</div>
+          <p class="shop-why" style="margin-top:7px">${esc(shop.why)}</p>
+        </div>
+        <div class="shop-foot">
+          <span>${esc(shop.tips || "周日多数店歇业，留意营业时间")}</span>
+          <span style="display:inline-flex;gap:6px;flex-shrink:0">
+            <button type="button" class="link-btn" data-fly-shop="${shop.lat},${shop.lng},${esc(shop.name)}">⌖ 地图</button>
+            <a class="link-btn" href="${esc(coordUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📍 导航</a>
+          </span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderContextualShops(node) {
+    const groups = matchCityShopsForNode(node);
+    if (!groups.length) return "";
+    const first = groups[0];
+    const shops = groups.flatMap((g) => g.shops.map((s) => ({ ...s, _city: g.city })));
+    const shown = shops.slice(0, 6);
+    return `
+      <section class="shops-block">
+        <div class="section-head" style="margin-top:0">
+          <h2>🛍 ${esc(groups.map((g) => g.city).join(" / "))}必逛宝藏小店（${shops.length} 家）</h2>
+          <small><button type="button" class="link-btn" data-nav="shops/${first.id}">查看全瑞小店总览 →</button></small>
+        </div>
+        ${first.areaTip ? `<div class="shops-area-tip"><strong>逛街片区贴士：</strong>${esc(first.areaTip)}</div>` : ""}
+        <div class="shops-grid">
+          ${shown.map((s) => renderShopCard(s, groups.length > 1 ? s._city : "")).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderShopsPage() {
+    const cats = ["全部", "百年甜品", "手工巧克力", "奶酪与风物", "设计手作", "特色市集"];
+    const cityTabs =
+      `<button type="button" class="tag-pill${!shopFilter.city ? " active" : ""}" data-shop-city="">全部 ${CITY_SHOPS.length} 城</button>` +
+      CITY_SHOPS.map(
+        (c) =>
+          `<button type="button" class="tag-pill${shopFilter.city === c.id ? " active" : ""}" data-shop-city="${c.id}">${esc(
+            c.city
+          )}</button>`
+      ).join("");
+
+    const catTabs = cats
+      .map(
+        (cat) =>
+          `<button type="button" class="tag-pill${shopFilter.cat === cat ? " active" : ""}" data-shop-cat="${esc(
+            cat
+          )}">${esc(cat)}</button>`
+      )
+      .join("");
+
+    const visibleCities = shopFilter.city
+      ? CITY_SHOPS.filter((c) => c.id === shopFilter.city)
+      : CITY_SHOPS;
+
+    let totalShown = 0;
+    const sections = visibleCities
+      .map((cg) => {
+        const list =
+          shopFilter.cat === "全部"
+            ? cg.shops
+            : cg.shops.filter((s) => s.cat === shopFilter.cat);
+        if (!list.length) return "";
+        totalShown += list.length;
+        return `
+          <section class="shops-block">
+            <div class="section-head" style="margin-top:0">
+              <h2>${esc(cg.city)} · ${esc(cg.sub || "")}（${list.length} 家）</h2>
+              <small><button type="button" class="link-btn" data-fly-shop="${cg.lat},${cg.lng},${esc(cg.city)}">⌖ 地图聚焦本城</button></small>
+            </div>
+            ${cg.areaTip ? `<div class="shops-area-tip">${esc(cg.areaTip)}</div>` : ""}
+            <div class="shops-grid">${list.map((s) => renderShopCard(s, "")).join("")}</div>
+          </section>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="eyebrow">LOCAL SHOPS & CONFISERIES · 全瑞必逛宝藏小店</div>
+      <h1 class="page-title">瑞士 14 城必逛百年甜品、手工巧克力、奶酪铺与设计小店</h1>
+      <p class="page-sub">严选各地真实口碑老店与独立手作街区，点击任意城市或品类即可在左侧地图同步定位。</p>
+
+      <div class="filter-group">
+        <div class="filter-group-title">按城市 / 雪镇筛选</div>
+        <div class="tag-list">${cityTabs}</div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">按小店品类筛选（当前匹配 ${totalShown} 家）</div>
+        <div class="tag-list">${catTabs}</div>
+      </div>
+
+      ${sections || `<div class="highlights-box"><p style="margin:0">该城市下暂无此品类小店，切换「全部」查看全部推荐。</p></div>`}
+    `;
+  }
+
   /* ---------- Render Helpers ---------- */
   function renderBreadcrumbs(node) {
     if (!node || !node._path || node._path.length <= 1) return "";
@@ -510,6 +784,10 @@
             <strong>✦ 2月首刷 4 套方案 & 行程</strong>
             <small>只住2酒店懒人版 · 全景版 · 列车环游</small>
           </button>
+          <button type="button" class="quick-tile" data-nav="shops">
+            <strong>🛍 14 城必逛宝藏小店</strong>
+            <small>百年甜品、手工巧克力、奶酪铺与设计店</small>
+          </button>
           <button type="button" class="quick-tile" data-nav="winter-rain-backups">
             <strong>☁ 2月雨雪/大雾天备选库</strong>
             <small>按驻地秒查温泉、古堡、室内馆平替</small>
@@ -546,6 +824,7 @@
     }
 
     html += renderRatings(node.rating);
+    html += renderSpotMiniMapBlock(node);
     html += renderInfoGrid(node);
 
     if (node.body && node.body.length) {
@@ -582,6 +861,8 @@
         </div>
       `;
     }
+
+    html += renderContextualShops(node);
 
     return html;
   }
@@ -1072,6 +1353,40 @@
       return;
     }
 
+    if (currentRoute === "shops") {
+      const visibleCities = shopFilter.city
+        ? CITY_SHOPS.filter((c) => c.id === shopFilter.city)
+        : CITY_SHOPS;
+      if (mobileLabel) {
+        mobileLabel.textContent = shopFilter.city && visibleCities[0]
+          ? `必逛小店 · ${visibleCities[0].city}`
+          : "全瑞 14 城必逛小店地图";
+      }
+      const markers = [];
+      const fitPts = [];
+      for (const cg of visibleCities) {
+        for (const s of cg.shops) {
+          if (shopFilter.cat !== "全部" && s.cat !== shopFilter.cat) continue;
+          fitPts.push([s.lat, s.lng]);
+          markers.push({
+            id: s.id,
+            name: s.name,
+            shortName: s.name.split(" ")[0].slice(0, 9),
+            sub: `${cg.city} · ${s.cat} · ${s.area}`,
+            lat: s.lat,
+            lng: s.lng,
+            color: "#b64336",
+            saved: true,
+            showLabel: visibleCities.length === 1,
+          });
+        }
+      }
+      map.setData({ markers, routes: [] });
+      if (fitPts.length) map.fitPoints(fitPts, 60, visibleCities.length === 1 ? 14.5 : 8.5, true);
+      else map.flyTo(CFG.defaultCenter[0], CFG.defaultCenter[1], CFG.defaultZoom, true);
+      return;
+    }
+
     if (currentRoute === "glossary") {
       if (mobileLabel) mobileLabel.textContent = "瑞士全境地图";
       const regionPins = BOOK.children
@@ -1199,23 +1514,45 @@
       focusTerm = target.slice("glossary/".length);
       target = "glossary";
       glossaryCat = "全部";
+    } else if (target.startsWith("shops/")) {
+      shopFilter.city = target.slice("shops/".length);
+      shopFilter.cat = "全部";
+      target = "shops";
     }
 
-    if (target !== "filter" && target !== "glossary" && target !== "plan" && !NODES.has(target)) {
+    if (
+      target !== "filter" &&
+      target !== "glossary" &&
+      target !== "shops" &&
+      target !== "plan" &&
+      !NODES.has(target)
+    ) {
       target = "root";
     }
 
     currentRoute = target;
     if (!opts.skipHash) {
-      const hashTarget = focusTerm ? `#glossary/${focusTerm}` : `#${target}`;
+      const hashTarget = focusTerm
+        ? `#glossary/${focusTerm}`
+        : target === "shops" && shopFilter.city
+        ? `#shops/${shopFilter.city}`
+        : `#${target}`;
       if (location.hash !== hashTarget) history.pushState(null, "", hashTarget);
     }
 
     const container = $("#pageContent");
     if (target === "filter") container.innerHTML = renderFilterPage();
     else if (target === "glossary") container.innerHTML = renderGlossaryPage(focusTerm);
+    else if (target === "shops") container.innerHTML = renderShopsPage();
     else if (target === "plan") container.innerHTML = renderPlanPage();
     else container.innerHTML = renderBookNode(NODES.get(target));
+
+    if (NODES.has(target)) {
+      mountSpotMiniMap(NODES.get(target));
+    } else if (activeMiniMap) {
+      activeMiniMap.destroy();
+      activeMiniMap = null;
+    }
 
     const scroller = $("#pageScroll");
     if (focusTerm) {
@@ -1235,6 +1572,7 @@
   function syncChrome() {
     $("#filterBtn").classList.toggle("active", currentRoute === "filter");
     $("#glossaryBtn").classList.toggle("active", currentRoute === "glossary");
+    if ($("#shopsBtn")) $("#shopsBtn").classList.toggle("active", currentRoute === "shops");
     $("#planBtn").classList.toggle("active", currentRoute === "plan");
     $("#mbFilter").classList.toggle("active", currentRoute === "filter");
     $("#mbPlan").classList.toggle("active", currentRoute === "plan");
@@ -1287,8 +1625,10 @@
       <div style="margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
         <button type="button" class="btn btn-sm" data-nav="root">⌂ 卷首总览</button>
         <button type="button" class="btn btn-sm" data-nav="filter">◈ 筛选·时令</button>
+        <button type="button" class="btn btn-sm" data-nav="shops">🛍 必逛小店</button>
         <button type="button" class="btn btn-sm" data-nav="glossary">文 随行辞典</button>
-        <button type="button" class="btn btn-sm btn-primary" data-nav="plan">✦ 我的行程 (${savedSet.size})</button>
+        <button type="button" class="btn btn-sm" data-nav="winter-rain-backups">☁ 雨雪备选</button>
+        <button type="button" class="btn btn-sm btn-primary" data-nav="plan">✦ 2月方案 (${savedSet.size})</button>
       </div>
     `;
 
@@ -1414,6 +1754,21 @@
       }
     }
 
+    for (const cg of CITY_SHOPS) {
+      for (const s of cg.shops) {
+        const hay = `${s.name} ${cg.city} ${s.area || ""} ${s.cat} ${s.mustBuy || ""} ${s.why || ""}`.toLowerCase();
+        if (hay.includes(query)) {
+          results.push({
+            score: s.name.toLowerCase().includes(query) ? 2 : 1,
+            nav: `shops/${cg.id}`,
+            title: s.name,
+            sub: `${cg.city} · ${s.mustBuy || s.area}`,
+            kind: "小店",
+          });
+        }
+      }
+    }
+
     results.sort((a, b) => b.score - a.score);
     const top = results.slice(0, 14);
 
@@ -1519,6 +1874,10 @@
     $("#drawerBackdrop").addEventListener("click", closeTOC);
     $("#filterBtn").addEventListener("click", () => navigate("filter"));
     $("#glossaryBtn").addEventListener("click", () => navigate("glossary"));
+    if ($("#shopsBtn")) $("#shopsBtn").addEventListener("click", () => {
+      shopFilter = { city: "", cat: "全部" };
+      navigate("shops");
+    });
     $("#planBtn").addEventListener("click", () => navigate("plan"));
     $("#themeBtn").addEventListener("click", toggleTheme);
 
@@ -1705,6 +2064,40 @@
       if (glossCat) {
         glossaryCat = glossCat.dataset.glossCat;
         navigate("glossary", { skipHash: true });
+        return;
+      }
+
+      const mmStep = e.target.closest("[data-mm-focus]");
+      if (mmStep && activeMiniMap) {
+        const idx = Number(mmStep.dataset.mmFocus);
+        $$(".poi-step").forEach((el, i) => el.classList.toggle("active", i === idx));
+        activeMiniMap.focusPoi(idx);
+        return;
+      }
+
+      const shopCityBtn = e.target.closest("[data-shop-city]");
+      if (shopCityBtn) {
+        shopFilter.city = shopCityBtn.dataset.shopCity;
+        navigate("shops");
+        return;
+      }
+
+      const shopCatBtn = e.target.closest("[data-shop-cat]");
+      if (shopCatBtn) {
+        shopFilter.cat = shopCatBtn.dataset.shopCat;
+        navigate("shops", { skipHash: true });
+        return;
+      }
+
+      const flyShop = e.target.closest("[data-fly-shop]");
+      if (flyShop && map) {
+        const parts = flyShop.dataset.flyShop.split(",");
+        const lat = Number(parts[0]), lng = Number(parts[1]);
+        const name = parts.slice(2).join(",");
+        if (!isNaN(lat) && !isNaN(lng)) {
+          map.flyTo(lat, lng, 14.8, true);
+          showToast(`已在左侧地图定位：${name}`);
+        }
         return;
       }
 
@@ -1963,6 +2356,8 @@
       GLOSSARY = data.glossary;
       BOOK = data.book;
       PHOTOS = data.photos || {};
+      SPOT_MAPS = data.spotMaps || {};
+      CITY_SHOPS = data.cityShops || [];
 
       indexBook(BOOK);
       indexGlossary(GLOSSARY);
@@ -1981,7 +2376,19 @@
         tooltip: $("#mapTooltip"),
         attribEl: $("#mapAttrib"),
         cfg: CFG,
-        onSelect: (id) => navigate(id),
+        onSelect: (id) => {
+          if (id && id.startsWith("shop-")) {
+            for (const cg of CITY_SHOPS) {
+              const s = cg.shops.find((x) => x.id === id);
+              if (s) {
+                map.flyTo(s.lat, s.lng, 15.2, true);
+                showToast(`${s.name} · ${s.mustBuy.slice(0, 26)}`);
+                return;
+              }
+            }
+          }
+          navigate(id);
+        },
       });
 
       bindGlobalEvents();

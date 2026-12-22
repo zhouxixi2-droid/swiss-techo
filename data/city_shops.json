@@ -1,0 +1,1070 @@
+[
+  {
+    "id": "zurich",
+    "city": "苏黎世",
+    "sub": "Zürich",
+    "regionId": "zurich-east",
+    "matchHubs": ["苏黎世"],
+    "matchNodes": [
+      "zurich-metro",
+      "zurich-oldtown",
+      "lindt-chocolate-home",
+      "uetliberg-zurich",
+      "zurich-kunsthaus-west",
+      "rapperswil-rose-town",
+      "winterthur-sammlung"
+    ],
+    "lat": 47.3717,
+    "lng": 8.5404,
+    "areaTip": "逛店分两大黄金片区：① 班霍夫大街与老城利马特河两岸（百年甜品、手表军刀、Niederdorf 老杂货与独立书店）；② 苏黎世西区高架桥下 Im Viadukt 与 Freitag 集装箱塔（先锋环保设计与工业风潮牌）。注意瑞士周日绝大多数街铺关门，仅苏黎世中央车站地下 ShopVille 与机场商圈全年营业。",
+    "shops": [
+      {
+        "id": "shop-sprungli",
+        "name": "Confiserie Sprüngli 阅兵广场总店",
+        "cat": "百年甜品",
+        "area": "Bahnhofstrasse 21 · Paradeplatz 阅兵广场",
+        "lat": 47.3698,
+        "lng": 8.5389,
+        "mustBuy": "现做 Luxemburgerli 迷你马卡龙（香槟/覆盆子/开心果/波旁香草味，保质期短建议当天吃）、Grand Cru 热巧克力、Truffe du Jour 当日松露",
+        "why": "1836 年创立的苏黎世甜品灵魂，招牌 Luxemburgerli 比法式马卡龙更小巧轻盈、内馅慕斯绵密且甜度克制，二楼复古咖啡沙龙早午餐气氛优雅。",
+        "tips": "总店周一至周六营业（周日仅咖啡厅部分时段开放）；赶火车或飞机可在苏黎世中央车站（Zürich HB）和机场内分店临走补货，全年无休。"
+      },
+      {
+        "id": "shop-zurich-laderach",
+        "name": "Läderach 班霍夫大街旗舰店",
+        "cat": "手工巧克力",
+        "area": "Bahnhofstrasse 106 · 近中央车站",
+        "lat": 47.3767,
+        "lng": 8.5398,
+        "mustBuy": "现敲大片 FrischSchoggi 鲜巧克力（榛子牛奶、覆盆子黑巧、焦糖扁桃仁、开心果白巧）、爆米花松露",
+        "why": "瑞士国民级鲜巧克力代表，柜台整块巨型坚果莓果巧克力板现场按克敲碎称重，可可脂新鲜醇厚，试吃大方，是回国最稳妥的高颜值手信。",
+        "tips": "街铺周一至周六营业；周日若需采购，苏黎世中央车站地下 ShopVille 与机场分店均照常开门。鲜巧克力建议 3–4 周内食用口感最佳。"
+      },
+      {
+        "id": "shop-freitag-tower",
+        "name": "Freitag Flagship Store 集装箱旗舰塔",
+        "cat": "设计手作",
+        "area": "Geroldstrasse 17 · 苏黎世西区 Hardbrücke",
+        "lat": 47.3858,
+        "lng": 8.5194,
+        "mustBuy": "孤品卡车篷布邮差包（F41 Hawaii Five-O / F11 Lassie）、卡包零钱包、可折叠轻量托特包",
+        "why": "苏黎世本土环保设计传奇，由 17 个锈迹斑斑的废弃海运集装箱叠成 26 米高塔；所有包袋均用回收卡车篷布、汽车安全带与自行车内胎手工剪裁，每一只花纹全球唯一。",
+        "tips": "周一至周六营业（周日闭店）；一定要爬上顶层免费观景平台俯瞰苏黎世西区铁轨与阿尔卑斯远景，顺路逛隔壁 Frau Gerolds Garten 文创市集。"
+      },
+      {
+        "id": "shop-schwarzenbach",
+        "name": "Schwarzenbach Kolonialwaren 百年杂货香料烘焙铺",
+        "cat": "奶酪与风物",
+        "area": "Münstergasse 19 · Niederdorf 老城",
+        "lat": 47.3713,
+        "lng": 8.5441,
+        "mustBuy": "自家现烘单品咖啡豆、阿尔卑斯草本花茶、手工糖渍果干与坚果、瑞士产高山蜂蜜及罕见香料",
+        "why": "1864 年开业并保留全套 19 世纪木柜抽屉的传奇老杂货铺，推门即被现烘咖啡与香料芬芳包裹，是苏黎世本地老饕私藏的宝藏风物店。",
+        "tips": "周一至周六营业（周日休息）；隔壁同家族经营的 Schwarzenbach Tee & Kaffee 咖啡吧可坐下喝一杯现冲手冲或意式浓缩。"
+      },
+      {
+        "id": "shop-victorinox-zh",
+        "name": "Victorinox 瑞士军刀苏黎世旗舰店",
+        "cat": "设计手作",
+        "area": "Rennweg 58 · 近班霍夫大街",
+        "lat": 47.3728,
+        "lng": 8.5382,
+        "mustBuy": "现场刻字定制瑞士军刀（Classic SD / Huntsman / Spartan）、瑞士限定柄面图案款、家用锯齿番茄餐刀",
+        "why": "拥有由数千把红白瑞士军刀拼成的震撼地球雕塑，店内设有互动定制台，可自选刀片组合、彩壳并现场激光刻上姓名，实用又有纪念意义。",
+        "tips": "周一至周六营业（周日休）；切记所有含刀刃的瑞士军刀都必须办理飞机托运，千万不要放随身手提行李过安检！"
+      },
+      {
+        "id": "shop-teuscher-zh",
+        "name": "Teuscher 香槟松露总店 & Café Felix",
+        "cat": "手工巧克力",
+        "area": "Bahnhofstrasse 79 & Bellevueplatz 5",
+        "lat": 47.3736,
+        "lng": 8.5387,
+        "mustBuy": "镇店之宝 Dom Pérignon 香槟松露巧克力（黑巧/白巧糖霜款）、季节限定果香夹心礼盒",
+        "why": "1932 年创立、被誉为香槟松露巧克力鼻祖，选用唐培里侬香槟奶油甘纳许包裹入口即化，丝毫不含人工防腐剂，风味细腻华丽。",
+        "tips": "班霍夫大街 79 号门店周一至周六营业；若逢周日想吃，可前往同属 Teuscher 家族的 Bellevueplatz 5 号 Café Felix，周日照常营业并设甜品柜台。"
+      }
+    ]
+  },
+  {
+    "id": "lucerne",
+    "city": "琉森",
+    "sub": "Luzern",
+    "regionId": "central",
+    "matchHubs": ["琉森"],
+    "matchNodes": [
+      "lucerne-city",
+      "kapellbruecke",
+      "lion-monument",
+      "lake-lucerne-boat",
+      "swiss-transport-museum",
+      "rosengart-kkl",
+      "rigi",
+      "pilatus",
+      "titlis",
+      "stanserhorn",
+      "burgenstock-hammetschwand"
+    ],
+    "lat": 47.0518,
+    "lng": 8.3088,
+    "areaTip": "琉森逛店路线极其紧凑顺路：以天鹅广场（Schwanenplatz）和卡贝尔廊桥北岸为圆心，沿 Hertensteinstrasse、Kapellgasse 与 Weggisgasse 步行 15 分钟即可扫遍所有老店。作为热门旅游城，天鹅广场周边多家钟表、纪念品与 Bachmann 旗舰店在旺季周日也会开门。",
+    "shops": [
+      {
+        "id": "shop-bachmann-lu",
+        "name": "Confiserie Bachmann 天鹅广场巧克力世界总店",
+        "cat": "百年甜品",
+        "area": "Schwanenplatz 7 · 天鹅广场",
+        "lat": 47.0528,
+        "lng": 8.3095,
+        "mustBuy": "招牌 Schoggi-Schümli 巧克力泡芙、Schutzengeli 守护天使松露、琉森核桃杏仁酥与现烤羊角面包",
+        "why": "1897 年扎根琉森的本土百年名店，天鹅广场旗舰店拥有世界首创的「流动巧克力瀑布墙」，集面包烘焙、手工松露与湖畔咖啡厅于一体。",
+        "tips": "全年几乎每日营业（含周日），一楼适合快速买早餐带上瑞吉山或皮拉图斯游船，琉森火车站地下亦有分店可随时补给。"
+      },
+      {
+        "id": "shop-max-chocolatier",
+        "name": "Max Chocolatier 琉森小批量手工巧克力坊",
+        "cat": "手工巧克力",
+        "area": "Schweizerhofquai 2 · 琉森湖滨大道",
+        "lat": 47.0543,
+        "lng": 8.3106,
+        "mustBuy": "四季限定单源黑巧排块、高山花蜜/盐之花焦糖松露、琉森定制手工礼盒",
+        "why": "2009 年由父亲以儿子 Max 命名的琉森精品独立工坊，坚持 100% 天然有机原料、小批量纯手工调温，在本地人心目中属于比连锁品牌更精致的藏宝小店。",
+        "tips": "周一至周六营业（周日闭店）；可提前预约店内 1 小时精品巧克力品鉴课，逛完垂死狮子像顺路走回湖滨即达。"
+      },
+      {
+        "id": "shop-chas-barmettler",
+        "name": "Chäs Barmettler 琉森老城高山奶酪店",
+        "cat": "奶酪与风物",
+        "area": "Hertensteinstrasse 2 · 老城核心",
+        "lat": 47.0542,
+        "lng": 8.3081,
+        "mustBuy": "瑞士中部特产 Sbrinz AOP 陈年硬奶酪、现烤热腾腾 Chäs-Chüechli 咸奶酪挞、真空封装便携奶酪块与火锅底料",
+        "why": "1972 年创立的家族奶酪名铺，专攻瑞士中部高山牧场陈年乳酪，门口热出炉的芝士挞香气飘满半条街，是性价比极高的地道街头美味。",
+        "tips": "周一至周六营业（周日休）；告知店员要带回国，可帮忙抽真空密封，常温携带 24–48 小时无压力。"
+      },
+      {
+        "id": "shop-casagrande",
+        "name": "Casagrande 卡贝尔桥畔瑞士传统工艺名店",
+        "cat": "设计手作",
+        "area": "Kapellgasse 24 · 卡贝尔桥北侧",
+        "lat": 47.0525,
+        "lng": 8.3075,
+        "mustBuy": "手工彩绘阿尔卑斯铜牛铃、布里恩茨木雕牛/土拨鼠、瑞士十字 SIGG 保温壶、正版机械八音盒",
+        "why": "琉森最具代表性的多代家族工艺纪念品百货，从平价冰箱贴到大师级瑞士木雕、杜鹃钟与天梭/维氏全系应有尽有，二楼巨幅 SIGG 水壶瑞士国旗墙十分吸睛。",
+        "tips": "旅游旺季周日通常也开放；店内提供专业中文导购及即时退税单办理（单笔满 300 瑞郎即可在离境时申请退税）。"
+      },
+      {
+        "id": "shop-bucherer-lu",
+        "name": "Bucherer 宝齐莱琉森百年总店",
+        "cat": "设计手作",
+        "area": "Schwanenplatz 5 · 天鹅广场",
+        "lat": 47.0531,
+        "lng": 8.3094,
+        "mustBuy": "瑞士高奢与经典机械腕表（含官方认证二手劳力士专区）、宝齐莱琉森限定蓝盘系列",
+        "why": "1888 年即诞生于琉森天鹅广场的欧洲最大钟表珠宝旗舰总店，整栋五层建筑汇集数十个瑞士顶级制表品牌，即使纯逛也能感受瑞士钟表之都的排场。",
+        "tips": "周一至周六常规营业，旺季周日亦有部分时段开门；离境退税可直接在店内办好 Global Blue 单据，机场或边境盖章即可。"
+      },
+      {
+        "id": "shop-lackerli-lu",
+        "name": "Läckerli Huus 琉森老城蜂蜜姜饼铺",
+        "cat": "百年甜品",
+        "area": "Hertensteinstrasse 22 · 老城步行街",
+        "lat": 47.0545,
+        "lng": 8.3091,
+        "mustBuy": "原味 Basler Läckerli 蜂蜜香料姜饼（复古铁盒装）、Flûtes 芝士酥棒、焦糖奶油软糖 Rahmtäfeli",
+        "why": "1904 年源自巴塞尔的百年经典点心屋，琉森分店橱窗精致复古，免费试吃给得极豪爽；铁盒装姜饼耐压、保质期长达数月，堪称瑞士最省心的办公伴手礼。",
+        "tips": "周一至周六营业（周日闭店）；逛完 Chäs Barmettler 沿 Hertensteinstrasse 往狮子像方向走 2 分钟即到。"
+      }
+    ]
+  },
+  {
+    "id": "interlaken-grindelwald",
+    "city": "因特拉肯与格林德瓦",
+    "sub": "Interlaken & Grindelwald",
+    "regionId": "berner",
+    "matchHubs": ["因特拉肯", "格林德瓦"],
+    "matchNodes": [
+      "interlaken-lakes",
+      "harder-kulm",
+      "brienz-iseltwald",
+      "giessbach-falls",
+      "spiez-thun",
+      "thun-oberhofen",
+      "jungfrau-region",
+      "jungfraujoch",
+      "grindelwald-first",
+      "pfingstegg-glacier-gorge",
+      "schynige-platte",
+      "kleine-scheidegg-eiger"
+    ],
+    "lat": 46.6863,
+    "lng": 7.8632,
+    "areaTip": "因特拉肯逛店集中于东西火车站之间的何维克大街（Höheweg），一边远眺少女峰与滑翔伞降落草坪，一边串起百年甜品屋与钟表旗舰店；格林德瓦则围绕 Dorfstrasse 主街，主打高山木屋烘焙与本地牧场奶酪干肉。两地均为旅游核心镇，旺季周日多数纪念品店、甜品屋和大型户外店照常开门。",
+    "shops": [
+      {
+        "id": "shop-schuh-interlaken",
+        "name": "Grand Café Restaurant Schuh 1818 百年甜品露台",
+        "cat": "百年甜品",
+        "area": "Höheweg 56 · 因特拉肯何维克街",
+        "lat": 46.6868,
+        "lng": 7.8588,
+        "mustBuy": "手工巧克力排块、栗子泥蒙布朗（秋季限定）、传统瑞士奶油千层与热巧克力",
+        "why": "1818 年创立的因特拉肯传奇百年名店，正对 Höhematte 大草坪与少女峰雪顶，天气晴朗时在露台喝一杯下午茶看滑翔伞漫天降落，仪式感拉满。",
+        "tips": "每日营业（含周日）；一楼 Confiserie 甜品巧克力外带柜台无需等位，可以直接买手工巧克力礼盒和蛋糕带走。"
+      },
+      {
+        "id": "shop-funky-chocolate",
+        "name": "Funky Chocolate Club Interlaken 手工巧克力工坊",
+        "cat": "手工巧克力",
+        "area": "Postgasse 10 · 因特拉肯西站步行 5 分钟",
+        "lat": 46.6854,
+        "lng": 7.8535,
+        "mustBuy": "亲手 DIY 浇铸配料的手工瑞士巧克力板（含调温教学与无限试吃）、现蘸热巧克力草莓杯",
+        "why": "因特拉肯人气爆棚的互动式手工巧克力俱乐部，尤其适合雨雪天无法上少女峰时作为满分 B 计划，亲子与情侣都能亲手做出三块专属瑞士巧克力带回家。",
+        "tips": "每日开放（含周日）；每日工作坊场次有限且旺季极易售罄，建议提前 2–3 天在线预约，单逛门店买现成巧克力则无需预约。"
+      },
+      {
+        "id": "shop-kirchhofer",
+        "name": "Kirchhofer 何维克街老牌钟表军刀总店",
+        "cat": "设计手作",
+        "area": "Höheweg 9 & 21 · 因特拉肯主街",
+        "lat": 46.6860,
+        "lng": 7.8555,
+        "mustBuy": "70+ 瑞士腕表品牌（含少女峰/艾格峰冰川蓝特别版）、定制瑞士军刀、瑞士高端护肤品与伴手礼",
+        "why": "伯尔尼高地最具规模的百年老牌钟表与瑞士精品零售商，甚至在海拔 3454 米的少女峰山顶也经营着欧洲最高表店，何维克街旗舰店款全且服务成熟。",
+        "tips": "全年几乎每日营业（含周日）；配备中文导购，刷卡退税流程熟练，购表可享官方全球联保。"
+      },
+      {
+        "id": "shop-ringgenberg-grindelwald",
+        "name": "Bäckerei Ringgenberg 格林德瓦主街百年烘焙坊",
+        "cat": "百年甜品",
+        "area": "Dorfstrasse 115 · 格林德瓦村中心",
+        "lat": 46.6244,
+        "lng": 8.0369,
+        "mustBuy": "高山泉水手工酸种面包、当地特色坚果杏仁酥 Challigroosi Chuechen、刚出炉的黄油扭结面包与徒步三明治",
+        "why": "格林德瓦本地人清晨排队的传统家族烘焙屋，坚持用阿尔卑斯山泉水和慢发酵工艺烤制，面香扎实，是上 First 峰或巴克普湖徒步前采购干粮的绝佳起点。",
+        "tips": "清晨 6:30 即开门（旺季周日通常上午营业，淡季周日可能休）；窗边咖啡座能一边啃羊角包一边抬头看艾格北壁晨光。"
+      },
+      {
+        "id": "shop-eigerness-grindelwald",
+        "name": "Eigerness – Der Laden & Eigermilch 格林德瓦牧场风物铺",
+        "cat": "奶酪与风物",
+        "area": "Dorfstrasse 102 · 格林德瓦主街（乳品厂位于 Wärgistalstrasse 4）",
+        "lat": 46.6242,
+        "lng": 8.0361,
+        "mustBuy": "Eigermilch 本地自产高山奶酪（Bergsteiger Käse / Weisse Spinne）、高山羊奶小圆酪 Mutschli、本地风干香肠与格林德瓦草本浴盐",
+        "why": "「Eigerness」是格林德瓦本土匠人与牧民联合创立的地域风物集合品牌，只售 100% 本地山谷出产的奶酪、干肉、山野蜂蜜与手工艺品，绝非千篇一律的流水线纪念品。",
+        "tips": "周一至周六营业（旺季部分周日下午开放）；若想直接去奶酪工坊直购大块陈年奶酪和现成火锅包，也可步行至村西 Eigermilch 乳品铺。"
+      }
+    ]
+  },
+  {
+    "id": "lauterbrunnen-murren",
+    "city": "劳特布龙嫩与米伦/温根",
+    "sub": "Lauterbrunnen, Mürren & Wengen",
+    "regionId": "berner",
+    "matchHubs": ["劳特布龙嫩", "米伦", "温根"],
+    "matchNodes": [
+      "lauterbrunnen",
+      "murren",
+      "schilthorn",
+      "wengen-mannlichen"
+    ],
+    "lat": 46.5935,
+    "lng": 7.9091,
+    "areaTip": "瀑布谷与悬崖无车村没有大型百货，逛店精髓在于「小而美的山居日常」：在劳特布龙嫩主街喝精品咖啡，沿米伦—吉梅尔瓦尔德或温特雷格步道偶遇农夫 24 小时诚信自助奶酪冰箱，再在温根和米伦老牌烘焙铺与户外店挑件阿尔卑斯羊毛小物。山区村落商店多在 17:30–18:00 早早打烊，切记合理安排时间！",
+    "shops": [
+      {
+        "id": "shop-airtime-lauterbrunnen",
+        "name": "Airtime Café & Bakery 瀑布谷精品咖啡烘焙",
+        "cat": "百年甜品",
+        "area": "Auf der Fuhren 424 · 劳特布龙嫩主街",
+        "lat": 46.5944,
+        "lng": 7.9082,
+        "mustBuy": "现烤肉桂卷与手作风味派（新西兰风格咸派/素食甜点）、自烘精品拿铁、独家代理的本地精酿 Staubbach Beer 施陶河啤酒",
+        "why": "瀑布谷口碑断层第一的独立精品咖啡烘焙小馆，由热爱山地运动的店主主理，窗口正对施陶河瀑布方向，是滑翔伞与徒步玩家的山谷据点。",
+        "tips": "旺季每日营业（淡季休整期如 11 月或 4 月下旬会短暂关店，出行前建议查当季时段）；早午高峰座位抢手，可打包坐在主街长椅上看瀑布。"
+      },
+      {
+        "id": "shop-honesty-cheese-fridge",
+        "name": "瀑布谷 & Winteregg / 吉梅尔瓦尔德 24 小时农夫自助奶酪冰箱",
+        "cat": "奶酪与风物",
+        "area": "Winteregg 牧场小道 / Gimmelwald 村道 / Stechelberg 谷底农庄",
+        "lat": 46.5718,
+        "lng": 7.8981,
+        "mustBuy": "牧民自产高山阿尔卑斯硬奶酪（Alpkäse / Hobelkäse 薄片卷）、农家烟熏干肠、高山鲜鸡蛋",
+        "why": "瑞士最迷人的「诚信文化」活化石——无人值守的木棚冰柜 24 小时全年敞开，明码标价，旅人自行挑一块带着高山野花香气的原生态奶酪，把硬币投进铁盒或扫 TWINT 付款即可。",
+        "tips": "全年 24 小时营业（周日无休！）；务必提前备好 5–20 瑞郎小额现金硬币或纸币（冰箱不找零，海外游客多无法使用瑞士本地 TWINT 扫码）。"
+      },
+      {
+        "id": "shop-stager-murren",
+        "name": "Stäger Sport (现 Intersport Mürren) & 米伦山地手作小店",
+        "cat": "设计手作",
+        "area": "Dorfstrasse · 米伦无车悬崖村主街",
+        "lat": 46.5593,
+        "lng": 7.8924,
+        "mustBuy": "瑞士本土 Mammut / Odlo 山地羊毛帽与美利奴袜、米伦定制木刻滑雪牌与雪绒花刺绣徽章、专业徒步杖与冰爪租赁",
+        "why": "自 1985 年起服务米伦雪友与徒步者的传奇家族名店（现并入 Intersport Mürren-Schilthorn 体系并新设 InSport 咖啡吧），逛完雪朗峰可顺便淘高品质瑞士山地装备与木雕小物。",
+        "tips": "冬夏旅游季每日开放（春秋换季淡季可能短休）；店内可现场租借米伦铁道攀岩（Via Ferrata）全套安全装备。"
+      },
+      {
+        "id": "shop-vincenz-wengen",
+        "name": "Bäckerei-Konditorei Vincenz 温根无车村百年烘焙铺",
+        "cat": "百年甜品",
+        "area": "Dorfstrasse · 温根火车站步行 3 分钟",
+        "lat": 46.6079,
+        "lng": 7.9219,
+        "mustBuy": "温根限定山峰造型巧克力（Lauberhörnli 劳伯角峰与 Silberhörnli 银峰松露）、长时发酵手工脆皮 Bürli 面包、周末辫子面包 Zopf",
+        "why": "扎根温根无车阳光露台的百年家族烘焙与巧克力铺，坚持长时低温发酵，Grand Cru 可可手制出的周边雪峰造型巧克力精致小众，只有来温根才能买到。",
+        "tips": "旅游季周一至周日清早即营业（淡季 5 月/11 月可能闭店休假）；上曼利申缆车前顺路买一份三明治和热苹果派，完美解决山顶午餐。"
+      }
+    ]
+  },
+  {
+    "id": "zermatt",
+    "city": "采尔马特",
+    "sub": "Zermatt",
+    "regionId": "valais",
+    "matchHubs": ["采尔马特"],
+    "matchNodes": [
+      "zermatt",
+      "gornergrat",
+      "glacier-paradise",
+      "five-lakes",
+      "zermatt-village",
+      "gorner-gorge-furi",
+      "edelweiss-trift-hike",
+      "schwarzsee-hornli"
+    ],
+    "lat": 46.0207,
+    "lng": 7.7491,
+    "areaTip": "无车山谷采尔马特的所有宝藏小店几乎都串在从火车站一直延伸到老教堂的班霍夫大街（Bahnhofstrasse）及邻近老木屋巷 Hinterdorf 上，全程步行不过 12 分钟。作为全年国际度假胜地，绝大多数主街商店、烘焙铺和户外店在周日也照常营业（淡季 5 月与 11 月部分小店会轮休）。",
+    "shops": [
+      {
+        "id": "shop-fuchs-zermatt",
+        "name": "Bäckerei Fuchs 采尔马特传奇烘焙与巧克力坊",
+        "cat": "百年甜品",
+        "area": "Bahnhofstrasse 26 · 采尔马特主街（另有车站旁等多家分店）",
+        "lat": 46.0225,
+        "lng": 7.7484,
+        "mustBuy": "马特洪峰立体造型手工巧克力（Matterhörnli）、瓦莱州 AOP 黑麦面包（Walliser Roggenbrot）、获奖登山向导面包 Bergführerbrot、现烤杏子派",
+        "why": "1965 年创立的采尔马特国民烘焙之王，几乎包揽全镇酒店的早餐面包；其独创的马特洪峰造型夹心巧克力和浓郁酸香的瓦莱黑麦面包是离开采尔马特必带的风味名片。",
+        "tips": "几乎全年无休（含周日清晨 6:30 即营业）；赶早班戈尔内格拉特小火车看马特洪峰日照金山前，强烈推荐在车站旁分店买热咖啡与现烤酥点。"
+      },
+      {
+        "id": "shop-laderach-zermatt",
+        "name": "Läderach 采尔马特班霍夫大街专卖店",
+        "cat": "手工巧克力",
+        "area": "Bahnhofstrasse 49 · 采尔马特主街中段",
+        "lat": 46.0211,
+        "lng": 7.7482,
+        "mustBuy": "马特洪峰限定铁盒礼装、现敲 FrischSchoggi 覆盆子黑巧与焦糖榛子牛奶巧、热巧克力饮",
+        "why": "置身童话木屋商业街的鲜巧克力柜台，滑完雪或走完五湖徒步回到村里，走进暖气十足的店里咬一口冰脆可可与满口焦糖榛子，瞬间回血。",
+        "tips": "冬夏旺季每日营业（含周日）；高海拔山谷气温凉爽，在这里买鲜巧克力比在低地城市更不易融化，适合行程后段采购。"
+      },
+      {
+        "id": "shop-horu-bayard-zermatt",
+        "name": "Horu Käserei 奶酪工坊 & Metzgerei Bayard 瓦莱风干牛肉铺",
+        "cat": "奶酪与风物",
+        "area": "Bahnhofstrasse 9 (Metzgerei Bayard) & 村内 Horu 奶酪自售点",
+        "lat": 46.0234,
+        "lng": 7.7485,
+        "mustBuy": "瓦莱州 AOP 风干牛肉（Walliser Trockenfleisch）、正宗瓦莱 Raclette 烤奶酪、Horu-Mutschli 采尔马特本村鲜奶小圆酪、街头现烤香肠",
+        "why": "Metzgerei Bayard 是采尔马特主街入口口碑极佳的老牌肉铺，门口常架炭炉卖热腾腾的炭烤香肠，店内可真空现切瓦莱风干牛肉；Horu Käserei 则是采尔马特本地唯一使用 100% 本村鲜奶制酪的工坊（Horu 即当地方言「马特洪峰」）。",
+        "tips": "Metzgerei Bayard 周一至周六营业（旺季部分周日开门）；注意风干肉类受各国海关入境检疫限制，建议在瑞士旅途中配瓦莱白葡萄酒现吃最过瘾！"
+      },
+      {
+        "id": "shop-bayard-sport",
+        "name": "Bayard Sport & Fashion 采尔马特百年户外精品店",
+        "cat": "设计手作",
+        "area": "Bahnhofplatz / Bahnhofstrasse 33 · 火车站对面与主街",
+        "lat": 46.0239,
+        "lng": 7.7484,
+        "mustBuy": "瑞士本土高端户外与滑雪装备（Mammut / On 昂跑 / Bogner / Kjus）、专业定制雪靴与阿尔卑斯保暖羊绒针织",
+        "why": "采尔马特最具历史与规模的多层旗舰户外与阿尔卑斯时尚百货，集顶尖雪具租售、手工雪靴塑形与瑞士运动美学于一体，即使临阵发现少带冲锋衣或防风手套也能一站配齐。",
+        "tips": "冬夏旺季每日营业（含周日）；在车站正对面设有大店，租赁滑雪装备或专业冰川徒步鞋非常方便，满额同样支持退税。"
+      },
+      {
+        "id": "shop-matterland-sheep",
+        "name": "Matterland & Inside Altitude 瓦莱黑面羊手作专门店",
+        "cat": "特色市集",
+        "area": "Bahnhofstrasse 24 · 采尔马特主街",
+        "lat": 46.0226,
+        "lng": 7.7484,
+        "mustBuy": "纯天然瓦莱黑面羊毛手工毡制玩偶（Chubby Sheep / 采尔马特吉祥物 Wolli）、手工木雕牛铃、瑞士传统音乐盒与马特洪峰浮雕杯",
+        "why": "黑脸卷毛的瓦莱黑面羊（Walliser Schwarznasenschaf）是采尔马特最萌活招牌；Matterland 与本地设计选物店 Inside Altitude 都能买到用真实黑面羊毛和阿尔卑斯松木手工制作的精品玩偶与家居好物。",
+        "tips": "旅游季每日营业（含周日）；选购黑面羊玩偶时可认准带「100% 瑞士羊毛手工制作」吊牌的款式，质感远胜普通化纤公仔。"
+      }
+    ]
+  },
+  {
+    "id": "bern",
+    "city": "伯尔尼",
+    "sub": "Bern",
+    "regionId": "bern-basel",
+    "matchHubs": ["伯尔尼"],
+    "matchNodes": [
+      "bern-emmental",
+      "bern-oldtown",
+      "zentrum-paul-klee",
+      "gurten-aare-float",
+      "emmental-cheese-kambly"
+    ],
+    "lat": 46.948,
+    "lng": 7.4474,
+    "areaTip": "伯尔尼老城拥有欧洲最长的 6 公里中世纪石砌拱廊（Lauben），无论刮风下雨还是暴雪都能全程不打伞从火车站一路逛到熊公园！逛店精髓藏在 Spitalgasse、Marktgasse、Kramgasse 与 Gerechtigkeitsgasse 两侧的「地下拱窖小店（Kellerläden）」，许多独立书店、古董唱片行、陶艺坊和奶酪地窖就藏在人行道斜开的木门之下。注意周日老城几乎全数休市，仅伯尔尼火车站地下商圈营业。",
+    "shops": [
+      {
+        "id": "shop-tschirren-bern",
+        "name": "Confiserie Tschirren 1919 皇家松露巧克力总店",
+        "cat": "手工巧克力",
+        "area": "Kramgasse 73 · 伯尔尼老城近钟楼",
+        "lat": 46.948,
+        "lng": 7.449,
+        "mustBuy": "传奇香槟松露巧克力、招牌「伯尔尼蜂蜜榛子饼」（Berner Haselnuss-Läckerli）、手工姜汁黑巧与爱因斯坦主题纪念巧",
+        "why": "1919 年起传承三代的伯尔尼殿堂级家族巧克力坊，曾多次入选世界顶级巧克力名录，其松露外壳薄脆、内馅酒香丝滑，距离爱因斯坦故居与钟楼仅几步之遥。",
+        "tips": "周一至周六营业（周日闭店）；建议单颗散买几粒招牌松露现场品尝，同时带一盒耐放的伯尔尼蜂蜜榛子饼作为首都特色手信。"
+      },
+      {
+        "id": "shop-adrianos-bern",
+        "name": "Adrianos Bar & Café 钟楼旁自烘精品咖啡馆",
+        "cat": "百年甜品",
+        "area": "Theaterplatz 2 · 紧邻 Zytglogge 钟楼",
+        "lat": 46.9478,
+        "lng": 7.4468,
+        "mustBuy": "自家烘焙单品精品咖啡豆、手工百吉饼/帕尼尼、晚间自酿本地精酿啤酒",
+        "why": "伯尔尼极具活力的先锋自烘咖啡馆，白天是老城拱廊下最时髦的咖啡据点，咖啡豆坚持小批量鲜烘，坐露天座就能一边喝平白一边看钟楼报时与老电车叮当驶过。",
+        "tips": "每日营业（含周日！是周日逛空荡老城时的宝贵歇脚处）；店内咖啡豆包装简洁酷炫，很适合送给爱喝咖啡的朋友。"
+      },
+      {
+        "id": "shop-chasbueb-chashutte",
+        "name": "Chäsbueb & Chäshütte Bern 老城拱廊奶酪名店",
+        "cat": "奶酪与风物",
+        "area": "Kramgasse 83 (Chäsbueb) / Rathausgasse 82 (Chäshütte)",
+        "lat": 46.948,
+        "lng": 7.4485,
+        "mustBuy": "埃门塔尔洞穴熟成大孔奶酪（Emmentaler Höhlengereift）、伯尔尼高地 Alpkäse、松露布里与自家调配火锅奶酪包",
+        "why": "伯尔尼老城两座并立的奶酪殿堂：Chäsbueb 坐镇钟楼旁，常备逾 250 种瑞士匠心奶酪并自带地下芝士地窖 ChäsChäuer；Chäshütte 则是始于 19 世纪末的百年老铺，自家地窖熟成风味深邃。",
+        "tips": "周一至周六营业（周日闭店，但 Chäsbueb 地下地窖周末偶有早午餐活动）；买满任意重量皆可请店员免费试吃并抽真空打包。"
+      },
+      {
+        "id": "shop-loeb-kramgasse",
+        "name": "Loeb 百年百货 & Kramgasse 地下拱窖独立书店手作坊",
+        "cat": "设计手作",
+        "area": "Spitalgasse 47 (Loeb) & Kramgasse / Gerechtigkeitsgasse 拱窖街区",
+        "lat": 46.9482,
+        "lng": 7.4418,
+        "mustBuy": "瑞士本土家居与文具设计品、地下拱窖独立书店的德法文艺术画册、手工陶瓷与复古海报、Loeb 地下精品超市瑞士风味酱料",
+        "why": "1881 年创立的 Loeb 被称为「伯尔尼哈罗德百货」，门口玻璃转角是当地人世代相约的「Loebegge」地标；顺着主街往东进入 Kramgasse 与 Gerechtigkeitsgasse，推开阶梯通向地下的拱窖木门，满是独立书店、画廊与手工作坊。",
+        "tips": "周一至周六营业（周四通常延迟至 20:00/21:00 闭店，是伯尔尼夜逛黄金日！周日全休）；Loeb 地下超市也是扫货瑞士本土茶包与饼干的好去处。"
+      },
+      {
+        "id": "shop-beeler-bern",
+        "name": "Confiserie Beeler 经典伯尔尼蜂蜜榛子饼老铺",
+        "cat": "百年甜品",
+        "area": "Spitalgasse 36 · 火车站步行 3 分钟",
+        "lat": 46.9482,
+        "lng": 7.4426,
+        "mustBuy": "传统伯尔尼榛子蜂蜜饼（Berner Haselnusslebkuchen，表面印有伯尔尼棕熊糖霜画）、手工杏仁脆饼 Mandelbärli、复古茶室甜点",
+        "why": "伯尔尼本地人代代相传的传统糕点茶室，最擅长制作印有精美糖画的「伯尔尼棕熊姜饼」与湿润香甜的小熊造型杏仁蛋糕，完全体现首都古朴温厚的味觉记忆。",
+        "tips": "周一至周六营业（周日休）；位置紧邻伯尔尼火车站，非常适合离开伯尔尼前最后半小时顺路带走几只糖霜棕熊饼。"
+      }
+    ]
+  },
+  {
+    "id": "montreux-vevey",
+    "city": "蒙特勒与沃韦",
+    "sub": "Montreux & Vevey",
+    "regionId": "geneva",
+    "matchHubs": ["蒙特勒", "沃韦"],
+    "matchNodes": [
+      "montreux-vaud",
+      "chillon",
+      "vevey-chaplin",
+      "rochers-de-naye",
+      "montreux-promenade",
+      "lavaux",
+      "st-saphorin-lutry"
+    ],
+    "lat": 46.4312,
+    "lng": 6.9107,
+    "areaTip": "瑞士里维埃拉的逛店充满法语区悠闲度假感：蒙特勒沿湖滨鲜花长廊与 Avenue du Casino 藏着百年法式甜品沙龙；沃韦（Vevey）作为雀巢全球总部与卓别林晚年故居所在地，拥有莱芒湖畔最迷人的大广场农夫市集与老城 Rue du Lac 古董设计街；再往西坐一站火车即入拉沃世界遗产梯田酒乡。注意法语区周日传统商铺关门，但拉沃酒庄品酒馆和湖滨咖啡甜品店往往开门迎客。",
+    "shops": [
+      {
+        "id": "shop-zurcher-montreux",
+        "name": "Confiserie Zurcher 1879 蒙特勒百年法式甜品沙龙",
+        "cat": "百年甜品",
+        "area": "Avenue du Casino 45 · 蒙特勒湖滨核心",
+        "lat": 46.4318,
+        "lng": 6.9114,
+        "mustBuy": "法式水果挞与千层酥（Mille-feuille）、蒙特勒限定手工松露巧克力、复古茶室早午餐与现烤可颂",
+        "why": "1879 年创立于蒙特勒的美好年代（Belle Époque）风格百年甜品屋，融合瑞士顶级可可工艺与法式优雅甜点美学，逛完鲜花湖岸与佛莱迪·摩克瑞雕像来此歇脚堪称绝配。",
+        "tips": "周二至周日通常营业（周一可能公休，出行前留意门牌）；周末上午茶室本地老绅士与游客云集，外带甜品去湖边长椅野餐也很惬意。"
+      },
+      {
+        "id": "shop-poyet-vevey",
+        "name": "Läderach 沃韦老店（原 Poyet 百年老址）& DAVID Chocolatier",
+        "cat": "手工巧克力",
+        "area": "Rue du Théâtre 8 & Rue du Torrent 19 · 沃韦老城",
+        "lat": 46.4601,
+        "lng": 6.8452,
+        "mustBuy": "现场手工鲜敲板巧（Rue du Théâtre 8 含小型巧克力工艺展）、DAVID Chocolatier 独立匠人单源甘纳许与松露",
+        "why": "沃韦是牛奶巧克力的历史发源地（1875 年丹尼尔·彼得在此发明牛奶巧克力）；传奇大师 Blaise Poyet 曾以「卓别林大皮鞋巧克力」蜚声国际的 Rue du Théâtre 8 老铺现由 Läderach 延续手工巧克力传统，若想寻访当代独立大师则推荐步行 5 分钟的 DAVID Chocolatier。",
+        "tips": "周一至周六营业（周日闭店，部分独立店周一上午也休）；逛完沃韦湖中巨叉（The Fork）步行 5 分钟即可深入老城寻巧。"
+      },
+      {
+        "id": "shop-marche-vevey",
+        "name": "Marché de Vevey 沃韦莱芒湖畔农夫大市集",
+        "cat": "特色市集",
+        "area": "Place du Marché (Grande Place) · 沃韦湖畔大广场",
+        "lat": 46.4598,
+        "lng": 6.8424,
+        "mustBuy": "沃州农家高山奶酪（L'Etivaz AOP / Gruyère）、拉沃酒农直售夏斯拉白葡萄酒、法式现烤面包与应季车厘子/白桃",
+        "why": "莱芒湖畔最具烟火气的百年传统露天大市集，背靠雪山与粼粼湖面，夏秋（7–8 月）周六上午还会举行盛大的「民俗品酒市集（Marchés Folkloriques）」，买一只纪念酒杯即可畅饮当地酒庄美酒。",
+        "tips": "仅限每周二、周六上午 07:30–13:00 开放！建议 10:00 前抵达避开收摊，多备些瑞郎现金小钞方便在农户小摊交易。"
+      },
+      {
+        "id": "shop-lavaux-vinorama",
+        "name": "Lavaux Vinorama 拉沃世界遗产梯田酒庄体验馆",
+        "cat": "奶酪与风物",
+        "area": "Route du Lac 2 · 1071 Rivaz（沃韦与洛桑之间湖岸）",
+        "lat": 46.4733,
+        "lng": 6.7824,
+        "mustBuy": "几乎不出口的瑞士国宝级拉沃梯田夏斯拉白葡萄酒（Chasselas · Dézaley / St-Saphorin 特级园）、迷你瓶装便携品鉴酒",
+        "why": "由于瑞士人几乎喝光了本国 98% 的葡萄酒，拉沃梯田白葡萄美酒在国内一瓶难求；这座面向世界遗产梯田的官方直营酒馆集结了近 300 款本地小酒庄佳酿，可按杯付费品鉴并直接带走。",
+        "tips": "周三至周日开放（周一、周二及冬季部分时段闭馆，周日照常营业！）；徒步完 Saint-Saphorin 至 Rivaz 葡萄园小径正好顺路进来小酌一杯。"
+      },
+      {
+        "id": "shop-nestle-vevey",
+        "name": "Nestlé Shop 总部直营店 & 沃韦老城 Rue du Lac 古董设计街",
+        "cat": "设计手作",
+        "area": "Avenue Nestlé 55 & Rue du Lac 步行老街 · 沃韦",
+        "lat": 46.4666,
+        "lng": 6.8355,
+        "mustBuy": "雀巢总部限定瑞士产 Cailler / Frigor 巧克力礼装、Rue du Lac 独立古董海报/复古机械表/法语区手作陶瓷",
+        "why": "沃韦是雀巢全球总部与食品博物馆（Alimentarium）所在地，总部商店常有划算的本地限定巧克力与咖啡；而穿行老城的 Rue du Lac 与 Rue du Conseil 则是文艺青年挚爱的古董杂货、独立画廊与设计选物天堂。",
+        "tips": "周一至周六营业（周日多数店铺休息）；周日可改逛湖畔食品博物馆 Alimentarium 纪念品店或去山上的卓别林世界（Chaplin's World）主题商店。"
+      }
+    ]
+  },
+  {
+    "id": "gruyeres-fribourg",
+    "city": "格吕耶尔与弗里堡",
+    "sub": "Gruyères & Fribourg",
+    "regionId": "geneva",
+    "matchHubs": ["格吕耶尔", "弗里堡"],
+    "matchNodes": [
+      "fribourg-jura",
+      "gruyeres",
+      "maison-cailler-broc",
+      "fribourg-oldtown"
+    ],
+    "lat": 46.5839,
+    "lng": 7.0819,
+    "areaTip": "这里是瑞士当之无愧的「奶酪与巧克力圣地」：格吕耶尔火车站旁的展示奶酪总店、山顶中世纪石板老街 Rue du Bourg，以及一站之遥的布罗克凯雅百年巧克力工厂构成完美半日/一日「甜蜜咸香闭环」；北上弗里堡古城还能直奔 Villars 百年奶牛巧克力工厂店。两大景区工厂店与格吕耶尔山顶老街全年无休（含周日），周末放心冲！",
+    "shops": [
+      {
+        "id": "shop-maison-gruyere",
+        "name": "La Maison du Gruyère 格吕耶尔展示奶酪总店",
+        "cat": "奶酪与风物",
+        "area": "Place de la Gare 3 · 1663 Pringy-Gruyères（火车站旁）",
+        "lat": 46.5823,
+        "lng": 7.0728,
+        "mustBuy": "洞穴熟成 12/18 个月 Gruyère AOP 陈年奶酪（微带结晶咸香）、瓦舍林奶酪 Vacherin Fribourgeois、双倍厚奶油（Crème Double）与 Moitié-Moitié 火锅预拌包",
+        "why": "格吕耶尔产区官方展示乳酪厂，上午可隔窗观摩大师现场煮奶凝固压模，一楼直营商店能买到不同熟成月龄的整切原产 AOP 奶酪及瑞士顶级双倍奶油。",
+        "tips": "全年每日营业（含周日！）；上午 09:00–11:00 最容易看到现场制酪过程；商店提供真空抽气服务，且凭瑞士旅行通票（STP）参观奶酪博物馆免费。"
+      },
+      {
+        "id": "shop-maison-cailler",
+        "name": "Maison Cailler Boutique 布罗克凯雅百年巧克力工厂店",
+        "cat": "手工巧克力",
+        "area": "Rue Jules Bellet 7 · 1636 Broc（格吕耶尔乘车 10 分钟）",
+        "lat": 46.6069,
+        "lng": 7.1087,
+        "mustBuy": "仅限工厂发售的季节限定手工松露与 Branches 榛子棒礼盒、Frigor 融心夹心巧克力、超大份量家庭装特惠排块",
+        "why": "瑞士现存最古老的巧克力品牌（1819 年创立），只使用工厂周边 30 公里内弗里堡牧场的新鲜全脂炼乳，工厂直营商店货品比瑞士普通超市全得多，还能买到罕见的限量铁盒。",
+        "tips": "全年每日开放（含周日）；参观互动展览结尾可无限试吃，建议提前网上订票免排队，凭瑞士旅行通票或半价卡常有票价折扣。"
+      },
+      {
+        "id": "shop-gruyeres-traditions",
+        "name": "Gruyère Traditions 老街雕花木奶油勺与蛋白霜铺",
+        "cat": "特色市集",
+        "area": "Rue du Bourg 20 · 格吕耶尔山顶中世纪老街",
+        "lat": 46.5838,
+        "lng": 7.0815,
+        "mustBuy": "传统手工雕花木制奶油勺与木桶（Baquet à crème）、酥脆手烤蛋白霜（Meringues）、瑞士手工彩绘剪纸画（Scherenschnitt）与铸铁火锅锅具",
+        "why": "弗里堡经典吃法是用雕花木勺从木桶舀起厚重如凝脂的双倍奶油，浇在入口即化的蛋白霜上；Rue du Bourg 主街上的老牌风物店满是这套极富仪式感的阿尔卑斯餐具与传统民俗工艺品。",
+        "tips": "旺季及周末每日营业（含周日）；蛋白霜非常轻盈但极易压碎，建议买带硬纸盒包装的款式或直接当场配双倍奶油和树莓吃掉！"
+      },
+      {
+        "id": "shop-villars-fribourg",
+        "name": "Villars Maître Chocolatier 弗里堡百年奶牛巧克力工厂店",
+        "cat": "手工巧克力",
+        "area": "Route de la Fonderie 2 · 1700 Fribourg（弗里堡市中心南侧）",
+        "lat": 46.7944,
+        "lng": 7.1540,
+        "mustBuy": "经典瑞士名酒夹心排块（樱桃白兰地 Kirsch / 梨子酒 Poire Williams）、黑巧高纯度 72%–85% 礼装、工厂直供折扣散装包",
+        "why": "1901 年创立于弗里堡的经典瑞士巧克力品牌，从可可豆烘焙到成品全流程在本地工厂完成；标志性的复古奶牛广告铁牌和酒心巧克力是老派瑞士人的心头好。",
+        "tips": "工厂历史门店 La Boutique Historique 周一至周六营业（周日闭店）；内设复古咖啡茶室，距离弗里堡火车站步行约 12 分钟或乘公交 3 分钟即达。"
+      }
+    ]
+  },
+  {
+    "id": "geneva-lausanne",
+    "city": "日内瓦与洛桑",
+    "sub": "Genève & Lausanne",
+    "regionId": "geneva",
+    "matchHubs": ["日内瓦", "洛桑"],
+    "matchNodes": [
+      "geneva-west",
+      "geneva-jet",
+      "cern-science-gateway",
+      "carouge-geneva",
+      "nyon-yvoire",
+      "morges-tulips",
+      "lausanne-lavaux",
+      "lausanne-olympic",
+      "lausanne-cathedral-flons"
+    ],
+    "lat": 46.2044,
+    "lng": 6.1432,
+    "areaTip": "法语区两大核心城市堪称「瑞士手工巧克力圣殿」：日内瓦以 Rue de Rive、Rue du Rhône 商业区和充满波西米亚气息的意式手作街区卡鲁日（Carouge）最值得一逛；洛桑则围绕中世纪坡道老城 Rue de Bourg 与 Rue Mercerie，藏着全瑞士最具古董气质的百年板巧与先锋有机巧克力工坊。注意日内瓦与洛桑周日街铺严格闭店，仅机场、火车站及个别景区纪念品店开放。",
+    "shops": [
+      {
+        "id": "shop-auer-geneva",
+        "name": "Chocolaterie Auer 1939 日内瓦传奇杏仁公主巧克力",
+        "cat": "手工巧克力",
+        "area": "Rue de Rive 4 · 日内瓦左岸老城旁",
+        "lat": 46.2022,
+        "lng": 6.1518,
+        "mustBuy": "镇店传奇「杏仁公主」（Amandes Princesses · 焦糖烤全杏仁裹薄脆牛奶巧）、日内瓦石板冰心巧（Pavés de Genève）",
+        "why": "1939 年开业、已传承五代的日内瓦殿堂级家族巧克力店，招牌 Amandes Princesses 被无数饕客奉为「全瑞士最好吃的杏仁巧克力」，焦糖香、坚果脆与丝滑可可完美平衡。",
+        "tips": "周一至周六营业（周日闭店）；杏仁公主极易一口停不下来，建议直接买 200g 以上大盒，另售复古粉绿礼盒颜值极高。"
+      },
+      {
+        "id": "shop-favarger-geneva",
+        "name": "Favarger Chocolatier 1826 日内瓦百年石磨巧克力",
+        "cat": "手工巧克力",
+        "area": "Quai des Bergues 19 · 日内瓦罗纳河畔（工厂位于 Versoix）",
+        "lat": 46.2063,
+        "lng": 6.1456,
+        "mustBuy": "1922 年诞生的秘方榛子夹心块 Avelines、零棕榈油传统石磨排块、日内瓦天鹅礼盒",
+        "why": "创立于 1826 年的日内瓦最古老巧克力制造商，至今坚持古法石磨精研、零棕榈油与纯天然可可脂，招牌 Avelines 榛子香气醇厚绵长，入口如天鹅绒般化开。",
+        "tips": "周一至周六营业（周日休息）；如果对制巧过程感兴趣，也可以坐 S-Bahn 15 分钟去湖畔小镇 Versoix 探访百年老厂。"
+      },
+      {
+        "id": "shop-carouge-district",
+        "name": "Carouge 卡鲁日独立手作、陶艺与古董书街区",
+        "cat": "设计手作",
+        "area": "Rue Saint-Joseph & Rue Ancienne · 卡鲁日老区",
+        "lat": 46.1836,
+        "lng": 6.1404,
+        "mustBuy": "独立职人手工陶瓷器皿、手工制帽与皮革饰品、法语古董绘本与版画、复古机械钟表工作室小物",
+        "why": "曾由撒丁国王请意大利建筑师规划的「日内瓦小意大利」，满街彩色百叶窗与隐秘葡萄藤庭院里扎堆着数十家独立陶艺坊、独立书店与手工首饰工作室，完全没有大都市商场的千篇一律。",
+        "tips": "从日内瓦市中心坐 12 路或 18 路复古电车 10 分钟即达；周二至周六午后最热闹（周日及周一多数手工作坊休息），周三与周六上午 Place du Marché 还有本地鲜花农夫市集。"
+      },
+      {
+        "id": "shop-blondel-lausanne",
+        "name": "Chocolats Blondel 1850 洛桑传奇锤敲板巧老店",
+        "cat": "手工巧克力",
+        "area": "Rue de Bourg 5 · 洛桑老城坡道商业街",
+        "lat": 46.5204,
+        "lng": 6.6345,
+        "mustBuy": "按克现场锤敲的复古大片巧克力板（Marteaux · 推荐焦糖杏仁/橘皮/榛子黑巧）、糖渍柑橘条裹黑巧、当日松露",
+        "why": "1850 年开业至今仍保留全木质古董柜台与玻璃罐，后屋就是纯手工制巧工坊；连英国前首相丘吉尔都曾慕名邮购，进店挑选几大块带坚果干果的厚板巧敲碎装进复古纸袋，仪式感满分。",
+        "tips": "周一至周六营业（周日休）；建议买「混合拼装袋」一次性尝遍 4–5 种经典锤敲板巧，逛完洛桑圣母大教堂沿老城下坡即可顺路打卡。"
+      },
+      {
+        "id": "shop-durig-lausanne",
+        "name": "Durig Chocolatier 洛桑有机单源手工巧克力工坊",
+        "cat": "手工巧克力",
+        "area": "Avenue d'Ouchy 15 & Rue Mercerie 3 · 洛桑",
+        "lat": 46.5150,
+        "lng": 6.6309,
+        "mustBuy": "100% 有机公平贸易单源黑巧排块（秘鲁/马达加斯加等）、低糖高山有机鲜奶油甘纳许、创意罗勒/胡椒风味巧克力",
+        "why": "1998 年由大师 Dan Durig 创立的洛桑先锋有机巧克力工坊，坚决拒绝工业添加剂，突出高可可含量与低糖克制美学，是精品可可重度爱好者的朝圣必逛店。",
+        "tips": "周二至周六营业（周日、周一通常闭店）；Rue Mercerie 分店就在洛桑大教堂木梯（Escaliers du Marché）脚下，逛老城顺路度极高。"
+      }
+    ]
+  },
+  {
+    "id": "stmoritz-chur",
+    "city": "圣莫里茨与库尔",
+    "sub": "St. Moritz & Chur",
+    "regionId": "graubuenden",
+    "matchHubs": ["圣莫里茨", "库尔", "菲利苏尔"],
+    "matchNodes": [
+      "engadin-upper",
+      "st-moritz",
+      "sils-valfex",
+      "diavolezza",
+      "muottas-muragl",
+      "morteratsch-glacier",
+      "pontresina-val-rosegg",
+      "corvatsch-silvaplana",
+      "chur-davos-arosa",
+      "chur-oldtown",
+      "landwasser",
+      "rhine-gorge"
+    ],
+    "lat": 46.4983,
+    "lng": 9.8392,
+    "areaTip": "格劳宾登的逛店呈现出极致的「奢华阿尔卑斯」与「古朴罗曼什风土」双面魅力：圣莫里茨 Dorf 山顶主街 Via Maistra 与 Via Serlas 两侧一边是百年核桃派老店与建筑大师设计的风干牛肉精品店，一边是顶级奢侈品橱窗；邻镇蓬特雷西纳（Pontresina）主打纯正冰川奶酪，而瑞士最古老城市库尔（Chur）的石板无车老城则充满平易近人的罗曼什手工艺与草本老铺。圣莫里茨旺季周日多开门，库尔周日则大多歇业。",
+    "shops": [
+      {
+        "id": "shop-hanselmann-stmoritz",
+        "name": "Confiserie Hanselmann 1894 恩嘎丁核桃派传奇老店",
+        "cat": "百年甜品",
+        "area": "Via Maistra 8 · 圣莫里茨村中心",
+        "lat": 46.4979,
+        "lng": 9.8407,
+        "mustBuy": "恩嘎丁焦糖核桃派（Engadiner Nusstorte · 提供多种尺寸复古铁盒/纸盒）、栗子梨子面包 Birnbrot、松露热巧克力",
+        "why": "1894 年开业并坐拥标志性恩嘎丁刮画外墙（Sgraffito）的传奇百年老店，其焦糖核桃派酥皮黄油香扑鼻、内馅焦糖拉丝不腻，从奥黛丽·赫本到王室名流都曾是座上宾。",
+        "tips": "冬夏旺季每日营业（含周日！春秋季 5 月/11 月淡季可能休假数周）；核桃派常温可放 2–3 周且不易碎，是带回国最具格劳宾登灵魂的伴手礼。"
+      },
+      {
+        "id": "shop-hauser-stmoritz",
+        "name": "Hauser Confiserie 圣莫里茨手工焦糖核桃派坊",
+        "cat": "百年甜品",
+        "area": "Via Traunter Plazzas 7 · 圣莫里茨村中心",
+        "lat": 46.4970,
+        "lng": 9.8390,
+        "mustBuy": "Hauser 原创手工恩嘎丁核桃派（小号迷你单人装超贴心）、手工杏仁核桃能量棒、阿尔卑斯露台咖啡甜点",
+        "why": "圣莫里茨另一家深受本地人推崇的核桃派家族名宿与烘焙屋，与 Hanselmann 各擅胜场——Hauser 的核桃派坚果塞得极其饱满、甜度更偏清爽，而且单人迷你派方便边走边吃。",
+        "tips": "每日开放（含周日）；就在 Hanselmann 步行 2 分钟处，强烈推荐两家各买一块小号对比盲测，决出你心中的圣莫里茨核桃派之王！"
+      },
+      {
+        "id": "shop-sennerei-pontresina",
+        "name": "Sennerei Pontresina 蓬特雷西纳高山乳酪与花蜜坊",
+        "cat": "奶酪与风物",
+        "area": "Via Maistra 181 · 7504 Pontresina（圣莫里茨旁 10 分钟）",
+        "lat": 46.4926,
+        "lng": 9.9030,
+        "mustBuy": "招牌冰川火锅奶酪包（Gletscherfondue）、冰川小圆酪 Gletschermutschli、恩嘎丁高山野花蜂蜜与五针松香木刨花",
+        "why": "上恩嘎丁最地道的高山乳品工坊，夏季在莫特拉奇冰川脚下（Alp-Schaukäserei Morteratsch）现场柴火煮奶制酪，蓬特雷西纳镇上总店全年供应奶香馥郁的高山乳品与天然花蜜。",
+        "tips": "周一至周六营业（冬夏旺季部分周日开门）；逛完罗塞格山谷或莫特拉奇冰川步道回程正好顺路带走一盒冰川奶酪。"
+      },
+      {
+        "id": "shop-hatecke-stmoritz",
+        "name": "Hatecke Bar Boucherie 格劳宾登先锋风干牛肉精品店",
+        "cat": "奶酪与风物",
+        "area": "Via Maistra 16 · 圣莫里茨主街",
+        "lat": 46.4981,
+        "lng": 9.8414,
+        "mustBuy": "格劳宾登顶级高山风干牛肉（Bündnerfleisch）、手工鹿肉与牛肉 Salsiz 风干肠、现点热牛肉卷小食配红酒",
+        "why": "被《米其林》与设计杂志争相报道的「肉铺界爱马仕」，出自名厨肉匠 Ludwig Hatecke 之手，极简石材与玻璃空间宛如当代画廊；其风干牛肉用极少盐和纯高山冷风缓慢熟成，肉香惊人。",
+        "tips": "旺季周二至周日多有营业（周一或淡季偶休）；同样提醒风干肉制品请在瑞士旅途中配杯瓦尔泰利纳红酒享用，勿违规携带入境。"
+      },
+      {
+        "id": "shop-heimatwerk-chur",
+        "name": "Bündner Heimatwerk & Confiserie Merz 库尔老城工艺草本铺",
+        "cat": "设计手作",
+        "area": "Poststrasse 24 / Obere Gasse · 库尔无车老城",
+        "lat": 46.8495,
+        "lng": 9.5326,
+        "mustBuy": "格劳宾登传统手工编织羊毛披肩、瑞士五针松（Arve）安神木雕与香枕、阿尔卑斯有机草本茶包、Merz 手工核桃派",
+        "why": "在瑞士最古老的五千年古城库尔石板巷中，Bündner Heimatwerk 完整收录了全州罗曼什山区匠人的木作、织物与草本风物；转角老牌 Confiserie Merz 则能以比圣莫里茨更亲民的价格买到地道格劳宾登点心。",
+        "tips": "周一至周六营业（周日闭店）；搭乘冰川快车或伯尔尼纳快车在库尔中转时，从火车站步行 8 分钟即入老城石巷，非常适合留出 2 小时慢逛。"
+      }
+    ]
+  },
+  {
+    "id": "basel",
+    "city": "巴塞尔",
+    "sub": "Basel",
+    "regionId": "bern-basel",
+    "matchHubs": ["巴塞尔"],
+    "matchNodes": [
+      "basel-region",
+      "basel-art",
+      "basel-kunstmuseum-oldtown",
+      "tinguelly-museum-basel",
+      "vitra-campus-basel",
+      "augusta-raurica"
+    ],
+    "lat": 47.5581,
+    "lng": 7.5877,
+    "areaTip": "瑞士艺术与设计之都巴塞尔极度好逛！老城从红砂岩市政厅市场广场（Marktplatz）一路往西攀上 Spalenberg 缓坡，密集分布着全年开放的传奇玻璃圣诞饰品屋、独立书店、先锋买手店与百年姜饼总店；火车站 SBB 旁的 1929 年大穹顶 Markthalle 则是周末与雨天吃遍世界风味的宝藏大厅。注意老城街铺周日闭店，但 Markthalle Basel 周日照常开放！",
+    "shops": [
+      {
+        "id": "shop-lackerli-basel",
+        "name": "Läckerli Huus 巴塞尔百年蜂蜜香料姜饼旗舰店",
+        "cat": "百年甜品",
+        "area": "Gerbergasse 57 · 巴塞尔老城核心",
+        "lat": 47.5567,
+        "lng": 7.5877,
+        "mustBuy": "正宗原味 Basler Läckerli 蜂蜜香料姜饼（铁盒限量绘本款）、瑞士牛奶焦糖软糖 Rahmtäfeli、杏仁薄片饼干",
+        "why": "1904 年诞生于巴塞尔的国民级蜂蜜姜饼总舵，以蜂蜜、杏仁、蜜饯果皮与丁香肉桂烘焙出独特韧劲和温润甜香，店员热情递上的现切试吃往往让人瞬间爱上。",
+        "tips": "周一至周六营业（周日闭店）；若赶火车，巴塞尔 SBB 火车站内也设有分店且周日开放。"
+      },
+      {
+        "id": "shop-beschle-basel",
+        "name": "Confiserie Beschle 1898 巴塞尔单源精品巧克力",
+        "cat": "手工巧克力",
+        "area": "Clarastrasse 4 / Barfüsserplatz 周边 · 巴塞尔",
+        "lat": 47.5621,
+        "lng": 7.5936,
+        "mustBuy": "Grand Cru 单一产区精品黑巧排块（Criollo 珍稀可可豆）、香槟与榛子夹心松露、季节限定巴塞尔狂欢节主题点心",
+        "why": "创立于 1898 年的巴塞尔百年独立甜品世家，在传统瑞士工艺中融入极高审美水准的现代包装，其单源 Criollo 可可排块风味层次堪比精品手冲咖啡。",
+        "tips": "周一至周六常规营业（部分咖啡茶室分店周日上午开放）；包装极具设计感，买给注重审美的艺术设计圈朋友绝对加分。"
+      },
+      {
+        "id": "shop-johann-wanner",
+        "name": "Johann Wanner Weihnachtshaus 全年开放手工玻璃圣诞饰品屋",
+        "cat": "设计手作",
+        "area": "Spalenberg 14 · 巴塞尔老城坡道街",
+        "lat": 47.5582,
+        "lng": 7.5858,
+        "mustBuy": "欧洲匠人口吹手绘玻璃圣诞挂饰（涵盖雪山缆车、复古怀表、瑞士奶酪到各类奇趣微缩造型）、复古蜂蜡圣诞蜡烛",
+        "why": "全球最传奇的圣诞饰品博物馆级老店，曾为英国皇室、梵蒂冈与白宫定制圣诞树装饰；哪怕盛夏七月推门而入，500 平米老宅里依然闪耀着上万件如梦似幻的口吹玻璃艺术品。",
+        "tips": "周一至周六全年开放（周日休；圣诞季前夕部分周日特别开门）；玻璃挂饰极其精巧脆弱，结账时店员会用专用防震纸盒层层包好，建议随身登机携带。"
+      },
+      {
+        "id": "shop-spalenberg-basel",
+        "name": "Spalenberg 巴塞尔独立买手、文具与古董书店街区",
+        "cat": "设计手作",
+        "area": "Spalenberg & Andreasplatz · 巴塞尔老城西坡",
+        "lat": 47.5584,
+        "lng": 7.5844,
+        "mustBuy": "巴塞尔独立设计品牌包袋与首饰、瑞士经典排版海报与建筑画册、复古黑胶唱片及手工文具",
+        "why": "巴塞尔最具文艺调性的石板老街，避开了连锁快时尚，满满都是本地独立设计师工作室、百年版画古籍书店和藏在 Andreasplatz 喷泉广场旁的复古杂货店。",
+        "tips": "周一至周六营业（周日仅少数咖啡馆开门）；非常建议从市政厅出发一路向上逛完 Spalenberg，穿行至中世纪 Spalentor 城门，全程 1 小时极度出片。"
+      },
+      {
+        "id": "shop-markthalle-basel",
+        "name": "Markthalle Basel 1929 穹顶美食与市集大厅",
+        "cat": "特色市集",
+        "area": "Steinentorberg 20 · 紧邻 Basel SBB 火车站",
+        "lat": 47.5491,
+        "lng": 7.5867,
+        "mustBuy": "瑞士本地手工奶酪/热熔 Raclette 摊、巴塞尔本地精酿啤酒与葡萄酒吧、30+ 独立风味小吃档及周末创意手作市集",
+        "why": "建于 1929 年、曾创下欧洲最大钢筋混凝土无柱八角穹顶纪录的历史建筑，如今活化为巴塞尔最有生活气息的室内美食与手作市集大厅，本地学生、艺术家与旅人同桌畅饮。",
+        "tips": "每日开放（含周日！）；就在 Basel SBB 主站步行 3 分钟处，刚下火车或准备搭跨国列车前，这里既能填饱肚子又能逛各种独立快闪摊位。"
+      }
+    ]
+  },
+  {
+    "id": "stgallen-appenzell-vaduz",
+    "city": "圣加仑、阿彭策尔与瓦杜兹",
+    "sub": "St. Gallen, Appenzell & Vaduz",
+    "regionId": "zurich-east",
+    "matchHubs": ["圣加仑", "阿彭策尔", "瓦杜兹"],
+    "matchNodes": [
+      "stgallen-appenzell",
+      "st-gallen",
+      "appenzell-ascher",
+      "santis-schwaegalp",
+      "seealpsee-appenzell",
+      "liechtenstein",
+      "vaduz-liechtenstein",
+      "malbun-liechtenstein",
+      "balzers-gutenberg"
+    ],
+    "lat": 47.4245,
+    "lng": 9.3767,
+    "areaTip": "瑞东与列支敦士登公国串联起三条风格迥异的逛店体验：① 圣加仑老城围绕修道院广场与 Multergasse，以百年高定刺绣织物和精致咖啡甜品闻名；② 阿彭策尔彩绘木屋主街 Hauptgasse 宛如童话片场，满街都是杏仁姜饼 Biber、42 种草本利口酒与红标陈年奶酪；③ 列支敦士登首都瓦杜兹 Städtle 步行街虽短却浓缩了护照盖章、邮票艺术馆与王室直营酒庄。阿彭策尔和瓦杜兹旺季周日多有部分旅游名店营业。",
+    "shops": [
+      {
+        "id": "shop-bohli-appenzell",
+        "name": "Bäckerei Böhli 阿彭策尔百年杏仁姜饼 Biber 老铺",
+        "cat": "百年甜品",
+        "area": "Hauptgasse 20 / Landsgemeindeplatz · 阿彭策尔彩绘主街",
+        "lat": 47.3312,
+        "lng": 9.4092,
+        "mustBuy": "现烤阿彭策尔杏仁夹心蜂蜜姜饼（Appenzeller Biber · 带传统木模雕花纹样）、迷你熊仔姜饼 Bärli-Biber、本地黄油酥饼",
+        "why": "扎根阿彭策尔童话彩屋街区的多代家族百年烘焙坊，手工压模烘烤的 Biber 外皮微韧带肉桂蜂蜜香，内里藏着极其湿润绵密的杏仁酱夹心，是瑞东最具代表性的非遗点心。",
+        "tips": "周一至周六常规营业（夏秋旅游旺季周日多有开放）；买大块木模浮雕 Biber 送人既有颜值又极其耐保存。"
+      },
+      {
+        "id": "shop-alpenbitter-appenzell",
+        "name": "Appenzeller Alpenbitter 草本酒厂店 & 阿彭策尔奶酪坊",
+        "cat": "奶酪与风物",
+        "area": "Weissbadstrasse 27 (Alpenbitter) & Hauptgasse 奶酪专卖 · 阿彭策尔",
+        "lat": 47.3292,
+        "lng": 9.4106,
+        "mustBuy": "42 种阿尔卑斯草本秘方利口酒 Alpenbitter（含 50ml 迷你绿瓶装与草本巧克力）、银标/黑标陈年阿彭策尔草药洗皮奶酪（Appenzeller Extra）",
+        "why": "1902 年创立的阿彭策尔草本利口酒厂至今仅由两位家族成员掌握 42 种草药根茎的完整秘方；配上一块同样用神秘草药卤水刷洗熟成的阿彭策尔奶酪，堪称瑞东双绝。",
+        "tips": "酒厂直营店周一至周五及周六上午营业（周日休）；若想在周日买奶酪和草本酒，可前往邻镇 Stein 的阿彭策尔展示奶酪厂（Appenzeller Schaukäserei），全年周日照常开放！"
+      },
+      {
+        "id": "shop-roggwiller-stgallen",
+        "name": "Confiserie Roggwiller & 圣加仑纺织博物馆刺绣精品店",
+        "cat": "设计手作",
+        "area": "Multergasse 17 (Roggwiller) & Vadianstrasse 2 (Textilmuseum Shop) · 圣加仑",
+        "lat": 47.4241,
+        "lng": 9.3746,
+        "mustBuy": "圣加仑百年高定蕾丝刺绣手帕/丝巾与书签（Textilmuseum 商店免票可逛）、Roggwiller 招牌「圣加仑蕾丝糖点」St. Galler Spitzen 与老城石板巧克力",
+        "why": "圣加仑曾以巧夺天工的蕾丝刺绣供应巴黎高定与欧美皇室，纺织博物馆一楼设计商店无需买门票即可挑到正宗本地刺绣织物；转角 1941 年创立的 Roggwiller 更是老城最具优雅气质的甜品沙龙。",
+        "tips": "纺织博物馆商店周二至周日开放（周一闭馆），Roggwiller 门店周一至周六营业；逛完世界遗产修道院图书馆步行 5 分钟即串起两处。"
+      },
+      {
+        "id": "shop-liechtenstein-center",
+        "name": "Liechtenstein Center & 邮政博物馆艺术邮票店",
+        "cat": "特色市集",
+        "area": "Städtle 39 & 37 · 列支敦士登首都瓦杜兹步行主街",
+        "lat": 47.1397,
+        "lng": 9.5218,
+        "mustBuy": "3 瑞郎官方列支敦士登王冠纪念护照盖章、全球集邮界公认殿堂级的列支敦士登雕刻/烫金特种邮票、公国纪念徽章与明信片",
+        "why": "袖珍富裕小国列支敦士登是享誉全球的「邮票王国」，其微缩雕刻邮票常年斩获国际设计大奖；在步行主街中心盖一枚公国纪念章再给国内寄一张贴满精美邮票的明信片，是到此一游的必做仪式。",
+        "tips": "旺季（4–10 月）每日营业（含周日！淡季周日可能短休）；相邻的邮政博物馆（PostMuseum）全年免费入馆，内有极其精美的百年邮票原版展陈。"
+      },
+      {
+        "id": "shop-hofkellerei-vaduz",
+        "name": "Hofkellerei des Fürsten von Liechtenstein 王室酒庄直营店",
+        "cat": "奶酪与风物",
+        "area": "Feldstrasse 4 · 9490 Vaduz（瓦杜兹市中心步行 8 分钟）",
+        "lat": 47.1449,
+        "lng": 9.5211,
+        "mustBuy": "列支敦士登亲王独占名园 Herawingert 出品的黑皮诺（Pinot Noir）与霞多丽白葡萄酒、王室礼盒单瓶装",
+        "why": "列支敦士登亲王家族私有的百年葡萄庄园，背靠陡峭的瓦杜兹山顶城堡，得益于阿尔卑斯温暖焚风吹拂，出产的精致黑皮诺在欧洲小众酒圈声誉卓著。",
+        "tips": "周一至周六常规开放（周日休，夏季部分时段开放品酒）；店内设有极简高雅的现代品酒室，可单点 3 款王室美酒小杯品鉴，门口葡萄藤下还能远拍山顶王宫。"
+      }
+    ]
+  },
+  {
+    "id": "ticino",
+    "city": "卢加诺、贝林佐纳与阿斯科纳",
+    "sub": "Lugano, Bellinzona & Ascona",
+    "regionId": "ticino",
+    "matchHubs": ["卢加诺", "贝林佐纳", "洛迦诺", "阿斯科纳"],
+    "matchNodes": [
+      "lugano-south",
+      "lugano-gandria",
+      "monte-san-salvatore",
+      "morcote-village",
+      "monte-generoso-fiore",
+      "monte-tamaro-botta",
+      "bellinzona-area",
+      "bellinzona",
+      "carasc-tibetan-bridge",
+      "locarno-valleys",
+      "locarno-madonna",
+      "ascona",
+      "verzasca"
+    ],
+    "lat": 46.004,
+    "lng": 8.9511,
+    "areaTip": "翻越圣哥达山口进入提契诺意语区，逛店瞬间切换为棕榈摇曳的意式「甜蜜生活（Dolce Vita）」：卢加诺以 Via Nassa 百年拱廊、Piazza Riforma 与 Piazza Cioccaro 美食老铺为核心；周六上午务必留给贝林佐纳三座世界遗产古堡脚下的百年大集市；阿斯科纳马焦雷湖畔则是画廊、手工皮具与意式风情小店的精华。意语区周日传统商铺关闭，但湖滨冰淇淋店、阿斯科纳旅游精品店与咖啡露台在春夏季周日热闹非凡。",
+    "shops": [
+      {
+        "id": "shop-gabbani-lugano",
+        "name": "Gabbani 1937 卢加诺传奇意式熟食奶酪烘焙总铺",
+        "cat": "奶酪与风物",
+        "area": "Via Pessina 12 / Piazza Cioccaro · 卢加诺老城核心",
+        "lat": 46.0041,
+        "lng": 8.9502,
+        "mustBuy": "提契诺高山小圆奶酪（Formaggini / Alpe Piora）、意式风干松露萨拉米、提契诺白梅洛葡萄酒（Bianco di Merlot）、手工石磨粗玉米粉（Polenta）与现烤佛卡夏",
+        "why": "自 1937 年扎根卢加诺的美食帝国，一口气占领广场周边的熟食铺、面包房、酒窖与鲜果店，陈列如意式静物油画般令人垂涎，是提契诺风土最浓缩的味觉宝库。",
+        "tips": "熟食店与面包房周一至周六营业（周日闭店，但同集团餐厅照常营业）；强烈推荐在这里买齐意式火腿、奶酪和热佛卡夏，带去卢加诺湖畔 Parco Ciani 公园野餐。"
+      },
+      {
+        "id": "shop-al-porto-lugano",
+        "name": "Grand Café Al Porto 1803 卢加诺百年意式甜品沙龙",
+        "cat": "百年甜品",
+        "area": "Via Pessina 3 · 近 Piazza Riforma 广场",
+        "lat": 46.0036,
+        "lng": 8.9508,
+        "mustBuy": "提契诺传统栗子蛋糕与米兰风格潘妮托妮（Panettone）、手工意式杏仁小饼 Amaretti、Confiserie Al Porto 精致果仁巧克力",
+        "why": "创立于 1803 年、被誉为「卢加诺城市会客厅」的传奇沙龙，二楼完整保留了 16 世纪修道院木雕天花板，历代欧洲作家、政治家与艺术家都曾在此品一杯意式浓缩配手工甜点。",
+        "tips": "周一至周六常规营业（周日及节假日多休，出行前留意门牌）；一楼外带甜品柜台包装极其古典考究，买一盒提契诺传统意式酥饼送人极显品味。"
+      },
+      {
+        "id": "shop-vanini-lugano",
+        "name": "Vanini 1871 卢加诺百年手工意式冰淇淋与巧克力",
+        "cat": "手工巧克力",
+        "area": "Piazza della Riforma 7 · 卢加诺改革广场",
+        "lat": 46.0037,
+        "lng": 8.9519,
+        "mustBuy": "现挖手工意式冰淇淋（开心果/提契诺栗子/黑巧味）、Vanini 百年单源与意式榛子巧克力（Gianduja）、浓厚热巧克力",
+        "why": "1871 年创立于提契诺的瑞士南部百年巧克力与意式甜品代表，坐镇卢加诺最热闹的改革广场正中央，完美结合瑞士顺滑可可与意大利 Gelato 的绵密工艺。",
+        "tips": "每日营业（含周日！）；傍晚手拿一支 Vanini 双球 Gelato，沿湖畔散步去看布雷山落日，是卢加诺最具幸福感的时刻。"
+      },
+      {
+        "id": "shop-mercato-bellinzona",
+        "name": "Mercato di Bellinzona 贝林佐纳周六百年露天市集",
+        "cat": "特色市集",
+        "area": "Piazza Collegiata & Piazza Nosetto · 贝林佐纳老城",
+        "lat": 46.1924,
+        "lng": 9.0241,
+        "mustBuy": "高山牧民直售山谷奶酪（Valle di Blenio / Leventina）、提契诺手工栗子蜂蜜、意式风味腊肠与现烤脆皮面包、本地木作与亚麻布艺",
+        "why": "提契诺州最负盛名、历史绵延数百年的周六传统大集市！约 120 个彩色摊位蜿蜒在三座世界遗产中世纪古堡脚下的石板街巷中，氛围热络如小型嘉年华。",
+        "tips": "仅限每周六上午 08:00–13:00 举办！强烈建议把贝林佐纳古堡行程排在周六上午，先逛吃大市集再登卡斯特尔格兰德堡；多带瑞郎现金小钞。"
+      },
+      {
+        "id": "shop-ascona-promenade",
+        "name": "Ascona 湖滨长廊 Piazza Giuseppe Motta 画廊与手工皮具街",
+        "cat": "设计手作",
+        "area": "Piazza Giuseppe Motta & Borgo 老巷 · 阿斯科纳",
+        "lat": 46.1544,
+        "lng": 8.7726,
+        "mustBuy": "意大利与瑞士独立工坊手工植鞣皮包/凉鞋、提契诺本土画家水彩版画、手工陶瓷餐具与亚麻度假服饰",
+        "why": "被誉为「马焦雷湖珍珠」的阿斯科纳曾是 20 世纪初欧洲前卫艺术家的乌托邦（真理山 Monte Verità），如今彩色湖滨长廊背后窄巷里云集了全瑞士最有品味的独立画廊、手工皮具与精品买手小店。",
+        "tips": "作为旅游特区，阿斯科纳在 4–10 月旺季的周日多数画廊与精品店都照常开门！从洛迦诺乘公交 15 分钟或搭游船直达，午后逛店配湖畔 Aperol Spritz 绝佳。"
+      }
+    ]
+  },
+  {
+    "id": "chamonix",
+    "city": "法属夏慕尼勃朗峰",
+    "sub": "Chamonix–Mont-Blanc",
+    "regionId": "valais",
+    "matchHubs": ["夏慕尼", "霞慕尼"],
+    "matchNodes": [
+      "chamonix-montblanc",
+      "chamonix-aiguille",
+      "montenvers-merdeglace",
+      "lac-blanc-chamonix",
+      "mont-blanc-express",
+      "walkers-haute-route"
+    ],
+    "lat": 45.9237,
+    "lng": 6.8694,
+    "areaTip": "越过瑞法边境来到阿尔卑斯登山圣地夏慕尼，物价瞬间比瑞士亲民约 30%，且逛店全集中在阿尔沃河畔的 Rue du Dr Paccard 与 Place Balmat 步行街！这里既有法式金黄酥脆的蓝莓塔与萨瓦高山奶酪腊肠，也有全欧洲最硬核的百年登山户外老店。切记夏慕尼属法国境内，使用欧元（€），且作为全年山地度假中心，几乎所有主街名店周日照常营业！",
+    "shops": [
+      {
+        "id": "shop-chalet4810-chamonix",
+        "name": "Aux Petits Gourmands & Chalet 4810 勃朗峰法式甜品烘焙",
+        "cat": "百年甜品",
+        "area": "Rue du Dr Paccard 12 & 196 · 夏慕尼中心步行街",
+        "lat": 45.9228,
+        "lng": 6.8692,
+        "mustBuy": "招牌高山野生蓝莓挞（Tarte aux Myrtilles）、勃朗峰栗子泥蛋糕 Mont-Blanc、萨瓦十字巧克力（Croix de Savoie）与现烤黄油可颂",
+        "why": "由当地 Fattier 家族主理的夏慕尼顶级法式甜品与巧克力双子星（Aux Petits Gourmands 与同门精致茶室 Chalet 4810，取名自勃朗峰 4810 米海拔），蓝莓挞果粒堆成小山、派皮酥香掉渣，是登完南针峰下山后的最佳犒赏。",
+        "tips": "每日营业（含周日）；下南针峰缆车步行 8 分钟即到，午后蓝莓挞经常售罄建议早点去买。"
+      },
+      {
+        "id": "shop-refuge-payot-chamonix",
+        "name": "Le Refuge Payot 萨瓦高山奶酪腊肠铺（及 Les Praz 农舍风味）",
+        "cat": "奶酪与风物",
+        "area": "Rue du Dr Paccard 168 · 夏慕尼步行街（La Crèmerie du Moulin 位于 Les Praz 农舍区）",
+        "lat": 45.9225,
+        "lng": 6.8690,
+        "mustBuy": "上萨瓦正宗农场生乳 Reblochon 软质奶酪（焗土豆塔 Tartiflette 灵魂）、高山 Beaufort 博福尔硬奶酪、野生蓝莓与核桃风干腊肠（Saucisson）",
+        "why": "夏慕尼主街极具口碑的萨瓦风土熟食奶酪铺，整面墙挂满各式手工干肠与金黄车轮奶酪；若想在百年木屋里大快朵颐现焗奶酪大餐，则可顺路前往 Les Praz 的家族名店 La Crèmerie du Moulin。",
+        "tips": "旺季每日营业（含周日）；Reblochon 奶酪气味浓郁绵软，买走时可请店员抽真空，并注意法国境内购物结账使用欧元（€）或信用卡无忧。"
+      },
+      {
+        "id": "shop-snell-sports",
+        "name": "Snell Sports 1934 夏慕尼百年登山与阿尔卑斯户外名店",
+        "cat": "设计手作",
+        "area": "Rue du Dr Paccard 104 · 夏慕尼中心主街",
+        "lat": 45.9234,
+        "lng": 6.8691,
+        "mustBuy": "欧洲顶级阿式攀登、越野跑与滑雪装备（Millet / Salomon / Patagonia / Scarpa / Black Diamond）、夏慕尼复古徽章与技术型徒步袜",
+        "why": "1934 年创立的夏慕尼山谷历史最悠久、规模最大的独立专业登山户外老店，堪称全球高海拔攀登者与 UTMB 越野跑者的装备圣地，店员本身多为资深山地向导与滑雪教练。",
+        "tips": "冬夏旺季每日营业（含周日）；欧盟境内单店购物满 100.01 欧元即可申请法国退税（注意需在离开欧盟海关时办理退税盖章，若之后回瑞士乘机则需在瑞法边境口岸如日内瓦机场法瑞通关处盖法国海关章！）。"
+      },
+      {
+        "id": "shop-genepi-chamonix",
+        "name": "Altitude Distillerie & 夏慕尼冰川草本 Génépi 蜂蜜专卖",
+        "cat": "特色市集",
+        "area": "Rue du Dr Paccard / 夏慕尼中心及山谷酿酒工坊",
+        "lat": 45.9239,
+        "lng": 6.8696,
+        "mustBuy": "萨瓦阿尔卑斯传统草本利口酒 Génépi（由高海拔野生蒿花浸泡蒸馏，分经典草本款与陈酿款）、勃朗峰高山杜鹃花蜜（Miel de Rhododendron）与松林蜜",
+        "why": "Génépi 是法国阿尔卑斯山民世代珍藏的「雪山生命之水」，入口清冽带高山艾草与柑橘花香，极具地域辨识度；搭配夏慕尼山谷小蜂农产的雪山高山杜鹃花蜜，堪称最地道轻便的法属阿尔卑斯伴手礼。",
+        "tips": "主街特产店旺季每日开放（含周日）；购买含酒精的 Génépi 请注意随身航班托运规定，通常也有 100ml–200ml 精致小瓶装方便试喝或打包。"
+      }
+    ]
+  }
+]
