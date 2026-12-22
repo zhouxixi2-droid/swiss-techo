@@ -386,13 +386,13 @@
       "id": "feb-2hotel-interlaken",
       "featured": true,
       "badge": "选项一 · 只住2酒店最推",
-      "name": "2月懒人只住2酒店版（因特拉肯4晚+苏黎世3晚）",
-      "stayPlan": "全程仅换 1 次酒店：因特拉肯连住 4 晚（2/4–2/8）→ 苏黎世连住 3 晚（2/8–2/11）",
+      "name": "2月懒人只住2酒店版（因特拉肯/格林德瓦4晚+苏黎世3晚）",
+      "stayPlan": "全程仅换 1 次酒店：因特拉肯或格林德瓦（希尔顿SLH）连住 4 晚（2/4–2/8）→ 苏黎世（万豪/希尔顿）连住 3 晚（2/8–2/11）",
       "days": 7,
       "pace": "relaxed",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "不滑雪、零搬箱折腾！住固定基地可看每日清晨实时摄像头灵活互换雪山/晴天日，采尔马特轻装一日往返省掉高价房费。",
+      "desc": "不滑雪、零搬箱、避开采尔马特2月高价旺季！住少女峰核心基地看实时摄像头挑晴天登雪山，加入雪中蓝湖与雪崖露天温泉（若遇超级大晴天也可随时把D4临时换去采尔马特一日往返）。",
       "spots": [
         "spiez-thun",
         "thun-oberhofen",
@@ -401,8 +401,8 @@
         "schilthorn",
         "jungfraujoch",
         "grindelwald-first",
-        "gornergrat",
-        "zermatt-village",
+        "blausee",
+        "leukerbad",
         "goldenpass",
         "kapellbruecke",
         "lion-monument",
@@ -418,7 +418,7 @@
             "spiez-thun",
             "thun-oberhofen"
           ],
-          "rainBackup": "落地日如遇雨雪：直接改去伯尔尼 6 公里全有顶中世纪拱廊逛吃（52分钟）或酒店补觉休整。",
+          "rainBackup": "落地日如遇雨雪：改去伯尔尼 6 公里全有顶中世纪拱廊逛吃（52分钟）或酒店补觉休整。",
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
@@ -432,10 +432,10 @@
             "murren",
             "schilthorn"
           ],
-          "rainBackup": "山谷大雾看不到雪山时：改去洛伊克巴德雪崖露天温泉（1h20m，越下雪越浪漫）或雪中蓝湖森林。",
+          "rainBackup": "山谷大雾看不到雪山时：与 D4 互换泡洛伊克巴德雪崖温泉（越下雪越浪漫），或逛伯尔尼老城。",
           "backupIds": [
             "leukerbad",
-            "blausee"
+            "bern-oldtown"
           ]
         },
         {
@@ -445,7 +445,7 @@
             "jungfraujoch",
             "grindelwald-first"
           ],
-          "rainBackup": "少女峰山顶白茫茫起雾时切勿硬买高价票！与 Day 2/4 互换，或下撤去伯尔尼老城 / 琉森交通博物馆。",
+          "rainBackup": "少女峰山顶起雾时切勿硬买高价票！与 D2/D4 互换，或下撤去伯尔尼老城 / 琉森交通博物馆。",
           "backupIds": [
             "bern-oldtown",
             "swiss-transport-museum"
@@ -453,16 +453,16 @@
         },
         {
           "day": 4,
-          "hub": "因特拉肯（连住第4晚）",
+          "hub": "因特拉肯（连住第4晚 · 温泉日/晴天备选采尔马特）",
           "stops": [
-            "gornergrat",
-            "zermatt-village"
-          ],
-          "rainBackup": "采尔马特若大雪封峰：改乘车去西庸城堡+沃韦卓别林世界（室内恒温极好逛），或顺道泡洛伊克巴德温泉。",
-          "backupIds": [
-            "chillon",
-            "vevey-chaplin",
+            "blausee",
             "leukerbad"
+          ],
+          "rainBackup": "本日主打雪中蓝湖+洛伊克巴德 40℃ 露天雪崖温泉，下雪天反而最出片！✨ 若当天万里无云且想冲马特洪峰，也可将本日灵活替换为【备选：采尔马特+戈尔内格拉特一日轻装往返】。",
+          "backupIds": [
+            "gornergrat",
+            "chillon",
+            "vevey-chaplin"
           ]
         },
         {
@@ -510,14 +510,14 @@
     {
       "id": "feb-2hotel-bern",
       "featured": true,
-      "badge": "选项二 · 只住2酒店性价比",
+      "badge": "选项二 · 全程万豪2酒店",
       "name": "2月双城中心只住2酒店版（伯尔尼4晚+苏黎世3晚）",
-      "stayPlan": "全程仅换 1 次酒店：伯尔尼连住 4 晚（2/4–2/8）→ 苏黎世连住 3 晚（2/8–2/11）",
+      "stayPlan": "全程仅换 1 次酒店且可 100% 住万豪：伯尔尼（Moxy Bern Expo）连住 4 晚（2/4–2/8）→ 苏黎世（Zurich Marriott）连住 3 晚（2/8–2/11）",
       "days": 7,
       "pace": "relaxed",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "以全瑞铁路十字枢纽伯尔尼为家！房价亲民、餐厅多、6公里有顶拱廊不怕雪，轻松一键辐射少女峰、西庸城堡、格吕耶尔奶酪巧克力与温泉。",
+      "desc": "以全瑞铁路十字枢纽伯尔尼为家，抽掉远途采尔马特后节奏极其松弛！房价亲民、6公里有顶拱廊不怕雪，一键辐射少女峰、西庸城堡、格吕耶尔奶酪巧克力、雪崖温泉与圣加仑（采尔马特留作晴天可选替换）。",
       "spots": [
         "bern-oldtown",
         "zentrum-paul-klee",
@@ -527,8 +527,8 @@
         "chillon",
         "gruyeres",
         "maison-cailler-broc",
-        "gornergrat",
         "leukerbad",
+        "spiez-thun",
         "kapellbruecke",
         "rigi",
         "st-gallen",
@@ -544,7 +544,7 @@
             "bern-oldtown",
             "zentrum-paul-klee"
           ],
-          "rainBackup": "伯尔尼老城自带 6 公里连续中世纪石砌骑楼，下大雪也可全程不打伞逛街喝咖啡+参观保罗·克利艺术中心。",
+          "rainBackup": "伯尔尼老城拥有 6 公里全遮雨中世纪拱廊，下雪下雨完全不湿身，配保罗·克利美术馆最适合落地日倒时差。",
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
@@ -558,7 +558,7 @@
             "murren",
             "jungfraujoch"
           ],
-          "rainBackup": "伯尔尼高地大雾时：秒切 1 小时直达的巴塞尔贝耶勒美术馆 + 艺术博物馆，或穆尔滕/弗里堡古城室内喝热巧克力。",
+          "rainBackup": "少女峰大雾时：与 D3/D4 互换，或 1 小时直奔巴塞尔贝耶勒美术馆 / 弗里堡中世纪古城。",
           "backupIds": [
             "basel-art",
             "fribourg-oldtown"
@@ -572,7 +572,7 @@
             "gruyeres",
             "maison-cailler-broc"
           ],
-          "rainBackup": "本天天然就是完美雨雪备选日！西庸古堡、格吕耶尔奶酪工坊、凯雅百年巧克力工厂均为全室内暖气体验。",
+          "rainBackup": "本日自带超强室内抗雨基因：西庸城堡室内石厅 + 凯雅巧克力工厂无限试吃 + 格吕耶尔热奶酪火锅，雨雪无阻！",
           "backupIds": [
             "chillon",
             "maison-cailler-broc",
@@ -581,15 +581,16 @@
         },
         {
           "day": 4,
-          "hub": "伯尔尼（连住第4晚）",
+          "hub": "伯尔尼（连住第4晚 · 温泉湖景日/备选采尔马特）",
           "stops": [
-            "gornergrat",
-            "leukerbad"
-          ],
-          "rainBackup": "采尔马特起雾看不见马特洪峰时：直接把全天留给洛伊克巴德高山温泉（1h45m直达）+ 洛桑奥林匹克博物馆。",
-          "backupIds": [
             "leukerbad",
-            "lausanne-olympic"
+            "spiez-thun"
+          ],
+          "rainBackup": "下雪天泡洛伊克巴德露天雪崖温泉正中下怀；若不想泡温泉可换洛桑奥林匹克博物馆或巴塞尔。✨ 遇绝佳晴天也可将本日替换为【备选：采尔马特一日往返】。",
+          "backupIds": [
+            "gornergrat",
+            "lausanne-olympic",
+            "basel-art"
           ]
         },
         {
@@ -599,7 +600,7 @@
             "kapellbruecke",
             "rigi"
           ],
-          "rainBackup": "瑞吉山多云时：改逛琉森瑞士交通博物馆 + 冰川公园 + 罗森加特毕加索美术馆，傍晚直赴苏黎世。",
+          "rainBackup": "瑞吉山起雾时：留琉森逛瑞士交通博物馆 + 冰川公园岩石洞 + KKL 湖畔咖啡馆。",
           "backupIds": [
             "swiss-transport-museum",
             "lion-monument",
@@ -613,7 +614,7 @@
             "st-gallen",
             "rhine-falls-stein"
           ],
-          "rainBackup": "若大雪能见度差：专注圣加仑世界遗产巴洛克图书馆 + 温特图尔印象派美术馆，或巴德拉加兹塔米纳温泉。",
+          "rainBackup": "大雪大风时放弃莱茵瀑布室外栈道，专注圣加仑巴洛克修道院图书馆 + 温特图尔印象派美术馆或塔米纳温泉。",
           "backupIds": [
             "st-gallen",
             "winterthur-sammlung",
@@ -627,7 +628,7 @@
             "zurich-oldtown",
             "lindt-chocolate-home"
           ],
-          "rainBackup": "瑞士莲巧克力之家 + 苏黎世美术馆 + 老城室内书店与百货采购，全天候无压力。",
+          "rainBackup": "瑞士莲巧克力之家（全室内）+ 苏黎世美术馆 + 班霍夫大街收官采买。",
           "backupIds": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"
@@ -638,14 +639,14 @@
     {
       "id": "feb-classic-nonskier",
       "featured": true,
-      "badge": "选项三 · 经典不滑雪全景",
-      "name": "2月不滑雪经典全景7日（雪峰+温泉+法语湖堡）",
-      "stayPlan": "换宿较细但体验最饱满：琉森1晚 → 因特拉肯/格林德瓦2晚 → 采尔马特1晚 → 蒙特勒1晚 → 伯尔尼1晚 → 苏黎世1晚",
+      "badge": "选项三 · 德法语区全景4城",
+      "name": "2月德法双语区全景7日（琉森+少女峰+蒙特勒湖堡+苏黎世）",
+      "stayPlan": "精简至 4 城且 100% 覆盖万豪/希尔顿：琉森1晚（万丽）→ 格林德瓦/因特拉肯2晚（希尔顿SLH）→ 蒙特勒2晚（万豪傲途格湖景）→ 苏黎世2晚（万豪）",
       "days": 7,
-      "pace": "balanced",
+      "pace": "moderate",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "住进采尔马特看清晨马特洪峰日照金山，串联瑞吉山、少女峰、洛伊克巴德雪崖温泉、西庸水堡、格吕耶尔奶酪巧克力与双古都。",
+      "desc": "去掉采尔马特绕路后从6城搬家大幅精简为4城！坐黄金山口全景快车一路从雪国穿到温暖日内瓦湖区，连住蒙特勒2晚深度慢游西庸城堡、拉沃梯田、格吕耶尔奶酪与巧克力（采尔马特留作晴天可选）。",
       "spots": [
         "kapellbruecke",
         "lion-monument",
@@ -655,27 +656,27 @@
         "murren",
         "jungfraujoch",
         "grindelwald-first",
-        "zermatt-village",
-        "gornergrat",
-        "leukerbad",
         "montreux-promenade",
         "chillon",
+        "lavaux",
         "gruyeres",
         "maison-cailler-broc",
+        "vevey-chaplin",
         "bern-oldtown",
         "zurich-oldtown",
-        "lindt-chocolate-home"
+        "lindt-chocolate-home",
+        "zurich-kunsthaus-west"
       ],
       "daysPlan": [
         {
           "day": 1,
-          "hub": "琉森（1晚）",
+          "hub": "琉森（1晚 · 推荐万豪万丽）",
           "stops": [
             "kapellbruecke",
             "lion-monument",
             "rigi"
           ],
-          "rainBackup": "若落地日阴雨：取消瑞吉山登顶，改去琉森冰川公园岩石隧道 + 瑞士交通博物馆 + 湖畔热茶早休。",
+          "rainBackup": "落地若遇阴雨：把瑞吉山换为全室内瑞士交通博物馆 + 冰川公园 + 廊桥漫步。",
           "backupIds": [
             "swiss-transport-museum",
             "rosengart-kkl"
@@ -683,13 +684,13 @@
         },
         {
           "day": 2,
-          "hub": "因特拉肯 / 格林德瓦（连住2晚）",
+          "hub": "因特拉肯 / 格林德瓦（连住第1晚 · 推荐希尔顿SLH）",
           "stops": [
             "goldenpass",
             "lauterbrunnen",
             "murren"
           ],
-          "rainBackup": "黄金山口东段雨雪天坐暖气车厢同样绝美；若米伦大雾，改逛施皮茨城堡湖湾或雪中蓝湖秘林。",
+          "rainBackup": "山谷低云时：黄金山口暖气车厢照常极美，午后改逛图恩湖施皮茨城堡与雪中蓝湖。",
           "backupIds": [
             "spiez-thun",
             "blausee"
@@ -697,12 +698,12 @@
         },
         {
           "day": 3,
-          "hub": "因特拉肯 / 格林德瓦",
+          "hub": "因特拉肯 / 格林德瓦（连住第2晚）",
           "stops": [
             "jungfraujoch",
             "grindelwald-first"
           ],
-          "rainBackup": "少女峰如遇暴雪大雾：优先看雪朗峰/菲斯特摄像头；若全区浓雾则直接北上 52m 逛伯尔尼有顶拱廊。",
+          "rainBackup": "少女峰若白茫茫起雾：改去雪朗峰半山或下撤 50 分钟逛伯尔尼拱廊老城。",
           "backupIds": [
             "schilthorn",
             "bern-oldtown"
@@ -710,54 +711,55 @@
         },
         {
           "day": 4,
-          "hub": "采尔马特（1晚 · 次日看日照金山）",
+          "hub": "蒙特勒（连住第1晚 · 黄金山口直达 · 万豪傲途格）",
           "stops": [
-            "zermatt-village",
-            "gornergrat"
+            "montreux-promenade",
+            "chillon",
+            "lavaux"
           ],
-          "rainBackup": "采尔马特大雪时先逛马特洪峰沉浸博物馆 + 老村木屋喝热红酒烤奶酪，留到次日清晨放晴再冲戈尔内格拉特。",
+          "rainBackup": "日内瓦湖区冬季温和少雪；如遇阴雨专注西庸城堡室内石厅 + 蒙特勒湖畔咖啡馆。",
           "backupIds": [
-            "zermatt-village",
-            "leukerbad"
+            "chillon",
+            "vevey-chaplin",
+            "lausanne-olympic"
           ]
         },
         {
           "day": 5,
-          "hub": "蒙特勒（1晚 · 低海拔温暖湖区）",
+          "hub": "蒙特勒（连住第2晚 · 奶酪巧克力/温泉日）",
           "stops": [
-            "leukerbad",
-            "montreux-promenade"
+            "gruyeres",
+            "maison-cailler-broc",
+            "vevey-chaplin"
           ],
-          "rainBackup": "洛伊克巴德温泉越下雪越梦幻！若蒙特勒小雨，顺道逛沃韦卓别林世界或贝克斯恒温地下盐矿小火车。",
+          "rainBackup": "三站几乎全为室内美食与人文馆，雨雪天也 100% 玩爽！若想泡雪山温泉可换洛伊克巴德（1h20m）；✨ 超级晴天亦可临时远征【备选：采尔马特】。",
           "backupIds": [
-            "vevey-chaplin",
-            "bex-salt-mines"
+            "leukerbad",
+            "bex-salt-mines",
+            "gornergrat"
           ]
         },
         {
           "day": 6,
-          "hub": "伯尔尼（1晚）",
+          "hub": "苏黎世（连住第1晚 · 途经伯尔尼 · 万豪酒店）",
           "stops": [
-            "chillon",
-            "gruyeres",
-            "maison-cailler-broc"
+            "bern-oldtown",
+            "zurich-oldtown"
           ],
-          "rainBackup": "全线室内友好：西庸城堡 + 格吕耶尔演示奶酪坊 + 凯雅巧克力工厂，零惧恶劣天气。",
+          "rainBackup": "伯尔尼火车站寄存行李轻装逛 6 公里全有顶拱廊老城，下午直达苏黎世办理入住。",
           "backupIds": [
-            "chillon",
-            "maison-cailler-broc",
-            "fribourg-oldtown"
+            "bern-oldtown",
+            "zentrum-paul-klee"
           ]
         },
         {
           "day": 7,
-          "hub": "苏黎世（1晚 · 次日10分钟抵机场）",
+          "hub": "苏黎世（连住第2晚 · 次日10分钟抵机场）",
           "stops": [
-            "bern-oldtown",
-            "zurich-oldtown",
-            "lindt-chocolate-home"
+            "lindt-chocolate-home",
+            "zurich-kunsthaus-west"
           ],
-          "rainBackup": "伯尔尼拱廊与苏黎世瑞士莲巧克力之家+美术馆全天无压力衔接。",
+          "rainBackup": "全室内收官日：瑞士莲巧克力之家 + 苏黎世美术馆 + 班霍夫大街免税采买。",
           "backupIds": [
             "zurich-kunsthaus-west",
             "lindt-chocolate-home"
@@ -768,14 +770,14 @@
     {
       "id": "feb-snow-trains",
       "featured": true,
-      "badge": "选项四 · 铁道控极致省腿",
-      "name": "2月雪国三大传奇列车大环游（黄金山口+冰川+伯尔尼纳）",
-      "stayPlan": "琉森1晚 → 格林德瓦/因特拉肯2晚 → 采尔马特1晚 → 圣莫里茨2晚 → 苏黎世1晚（需提前锁2/8冰川快车订座）",
+      "badge": "选项四 · 三大观景列车4城",
+      "name": "2月雪国三大传奇列车7日（黄金山口+冰川精华段+伯尔尼纳）",
+      "stayPlan": "精简至 4 城且 100% 覆盖万豪/希尔顿：琉森1晚（万丽）→ 格林德瓦/因特拉肯2晚（希尔顿SLH）→ 圣莫里茨2晚（希尔顿SLH）→ 苏黎世2晚（万豪）",
       "days": 7,
-      "pace": "balanced",
+      "pace": "moderate",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "全程在暖气全景玻璃车厢中看遍阿尔卑斯冰雪奇观，最少走路、最大窗景密度；横跨圣莫里茨香槟湖谷与世界遗产伯尔尼纳冰川线。",
+      "desc": "不去采尔马特照样坐遍瑞士三大传奇列车！从安德马特上车切入冰川快车最精华东段（莱茵大峡谷+兰德瓦瑟高架桥）直抵圣莫里茨，串联黄金山口与世界遗产伯尔尼纳冰川线，全程暖气全景玻璃窗零苦行。",
       "spots": [
         "kapellbruecke",
         "rigi",
@@ -783,25 +785,26 @@
         "lauterbrunnen",
         "murren",
         "jungfraujoch",
-        "zermatt-village",
-        "gornergrat",
+        "spiez-thun",
         "glacier-express",
+        "landwasser",
         "st-moritz",
         "bernina-express",
         "diavolezza",
-        "landwasser",
+        "chur-oldtown",
+        "tamina-gorge-badragaz",
         "zurich-oldtown",
         "lindt-chocolate-home"
       ],
       "daysPlan": [
         {
           "day": 1,
-          "hub": "琉森（1晚）",
+          "hub": "琉森（1晚 · 推荐万豪万丽）",
           "stops": [
             "kapellbruecke",
             "rigi"
           ],
-          "rainBackup": "如遇阴雨取消登瑞吉山，改去琉森瑞士交通博物馆（铁道控天堂！）+ 冰川公园。",
+          "rainBackup": "瑞吉山起雾时改室内交通博物馆 + 廊桥狮子像，养精蓄锐准备明日全景列车。",
           "backupIds": [
             "swiss-transport-museum",
             "lion-monument"
@@ -809,13 +812,13 @@
         },
         {
           "day": 2,
-          "hub": "因特拉肯 / 格林德瓦（连住2晚）",
+          "hub": "因特拉肯 / 格林德瓦（连住第1晚 · 推荐希尔顿SLH）",
           "stops": [
             "goldenpass",
             "lauterbrunnen",
             "murren"
           ],
-          "rainBackup": "坐全景火车本身不怕雨雪；若米伦浓雾改去施皮茨古堡或因特拉肯老城温泉咖啡馆。",
+          "rainBackup": "黄金山口车厢内暖气充沛，雨雪看森林瀑布反而自带电影感；午后可改逛图恩湖城堡。",
           "backupIds": [
             "spiez-thun",
             "thun-oberhofen"
@@ -823,63 +826,66 @@
         },
         {
           "day": 3,
-          "hub": "因特拉肯 / 格林德瓦",
+          "hub": "因特拉肯 / 格林德瓦（连住第2晚）",
           "stops": [
-            "jungfraujoch"
+            "jungfraujoch",
+            "spiez-thun"
           ],
-          "rainBackup": "少女峰大雾时不要硬上，改去伯尔尼有顶拱廊老城 + 爱因斯坦博物馆（往返均直达）。",
+          "rainBackup": "少女峰大雾时切勿硬冲，下撤逛伯尔尼老城+保罗·克利艺术中心或雪中蓝湖。✨ 若遇大晴天想看马特洪峰亦可临时一日往返【备选：采尔马特】。",
           "backupIds": [
             "bern-oldtown",
-            "zentrum-paul-klee"
+            "blausee",
+            "gornergrat"
           ]
         },
         {
           "day": 4,
-          "hub": "采尔马特（1晚）",
-          "stops": [
-            "zermatt-village",
-            "gornergrat"
-          ],
-          "rainBackup": "马特洪峰被云遮挡时逛马特洪峰博物馆 + 老木屋烤奶酪，为次日 8 小时冰川快车蓄力。",
-          "backupIds": [
-            "zermatt-village"
-          ]
-        },
-        {
-          "day": 5,
-          "hub": "圣莫里茨（连住2晚）",
+          "hub": "圣莫里茨（连住第1晚 · 冰川快车精华东段 · 希尔顿SLH）",
           "stops": [
             "glacier-express",
+            "landwasser",
             "st-moritz"
           ],
-          "rainBackup": "冰川快车全天在温暖玻璃车厢内穿雪原享热餐！下大雪反而更有「雪国列车」大片既视感。",
+          "rainBackup": "从因特拉肯经布里格/安德马特衔接冰川快车最美东段（上阿尔卑山口→莱茵大峡谷→兰德瓦瑟石桥→圣莫里茨），无需绕去采尔马特！全天候暖气全景窗无惧风雪。",
           "backupIds": [
             "st-moritz",
             "chur-oldtown"
           ]
         },
         {
-          "day": 6,
-          "hub": "圣莫里茨",
+          "day": 5,
+          "hub": "圣莫里茨（连住第2晚 · 世界遗产伯尔尼纳冰川线）",
           "stops": [
             "bernina-express",
             "diavolezza"
           ],
-          "rainBackup": "若迪亚沃勒扎峰顶起雾：直接坐伯尔尼纳红火车一路向南翻山直降海拔 429m 的意大利提拉诺吃意面（南坡常放晴！）或去施库奥尔泡矿泉浴。",
+          "rainBackup": "伯尔尼纳快车是全瑞冬季抗天气能力最强的雪国体验；如魔女峰缆车大风停运，改泡施库奥尔矿泉浴场或西尔斯马车雪谷。",
           "backupIds": [
             "scuol-tarasp",
             "sils-valfex"
           ]
         },
         {
-          "day": 7,
-          "hub": "苏黎世（1晚 · 次日10分钟抵机场）",
+          "day": 6,
+          "hub": "苏黎世（连住第1晚 · 经库尔+地热温泉 · 万豪酒店）",
           "stops": [
-            "landwasser",
+            "chur-oldtown",
+            "tamina-gorge-badragaz"
+          ],
+          "rainBackup": "走世界遗产阿尔布拉铁路北返苏黎世，顺路逛瑞士最古老罗马小城库尔，再去巴德拉加兹塔米纳温泉泡个暖透身心的地热汤！",
+          "backupIds": [
+            "tamina-gorge-badragaz",
+            "st-gallen"
+          ]
+        },
+        {
+          "day": 7,
+          "hub": "苏黎世（连住第2晚 · 次日10分钟抵机场）",
+          "stops": [
             "zurich-oldtown",
             "lindt-chocolate-home"
           ],
-          "rainBackup": "经兰德瓦瑟石桥北上后，下午全部安排室内瑞士莲巧克力之家 + 苏黎世美术馆。",
+          "rainBackup": "瑞士莲巧克力之家（全室内）+ 苏黎世美术馆 + 班霍夫大街采买收官。",
           "backupIds": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"

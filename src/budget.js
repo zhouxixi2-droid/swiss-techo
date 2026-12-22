@@ -151,22 +151,26 @@
 
   function estimateHubCoords(hubStr, nodes, fallback) {
     if (!hubStr) return fallback;
+    const primaryHub = hubStr.split(/[（(]/)[0];
     const hubs = [
       ["苏黎世", 47.3779, 8.5402],
       ["因特拉肯", 46.6904, 7.8693],
       ["格林德瓦", 46.6242, 8.0414],
       ["劳特布龙嫩", 46.5935, 7.9091],
+      ["圣莫里茨", 46.4981, 9.8461],
       ["伯尔尼", 46.9489, 7.4391],
       ["琉森", 47.0502, 8.3102],
       ["采尔马特", 46.0244, 7.7478],
       ["蒙特勒", 46.4357, 6.9107],
       ["洛桑", 46.5168, 6.6291],
       ["日内瓦", 46.2102, 6.1424],
-      ["圣莫里茨", 46.4981, 9.8461],
       ["库尔", 46.8531, 9.5289],
       ["巴塞尔", 47.5474, 7.5896],
       ["卢加诺", 46.0056, 8.9470],
     ];
+    for (const [kw, la, ln] of hubs) {
+      if (primaryHub.includes(kw)) return { name: kw, lat: la, lng: ln };
+    }
     for (const [kw, la, ln] of hubs) {
       if (hubStr.includes(kw)) return { name: kw, lat: la, lng: ln };
     }
