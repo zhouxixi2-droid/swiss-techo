@@ -421,8 +421,10 @@
 
     loadPreset(preset) {
       const p = this.getActive();
+      p.presetId = preset.id || "";
       p.name = preset.name;
       p.stayPlan = preset.stayPlan || "";
+      p.transitTag = preset.transitTag || "";
       p.days = preset.days;
       p.pace = preset.pace || "balanced";
       p.mode = preset.mode || "transit";
@@ -435,6 +437,9 @@
           const rec = this._buildDayRecord(i + 1, validStops);
           if (d.hub) rec.hub = d.hub;
           if (d.rainBackup) rec.rainBackup = d.rainBackup;
+          if (d.timeSummary) rec.timeSummary = d.timeSummary;
+          if (d.costSummary) rec.costSummary = d.costSummary;
+          if (Array.isArray(d.legs)) rec.legs = d.legs;
           if (Array.isArray(d.backupIds)) {
             rec.backupIds = d.backupIds.filter((id) => !!this.getNode(id));
           }

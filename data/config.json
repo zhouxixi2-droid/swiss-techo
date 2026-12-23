@@ -383,6 +383,461 @@
   ],
   "presets": [
     {
+      "id": "feb-minimal-axis",
+      "featured": true,
+      "badge": "选项零 · 极简慢度假最推",
+      "name": "2月极简慢度假黄金中轴版（琉森2晚+格林德瓦3晚+苏黎世2晚）",
+      "stayPlan": "全程 100% 万豪/希尔顿且不走远路：琉森 2 晚（万豪万丽）→ 格林德瓦 3 晚（希尔顿 SLH Bergwelt 含艾格峰泡池）→ 苏黎世 2 晚（Zurich Marriott）",
+      "transitTag": "7天纯赶路仅 ~5h45m（3天几乎0赶路）+ 观景缆车/船/列车 ~6h25m",
+      "days": 7,
+      "pace": "relaxed",
+      "mode": "transit",
+      "gateway": "zurich",
+      "desc": "彻底告别赶车累！只深玩「苏黎世—琉森—格林德瓦」黄金中轴线，砍掉一切 1.5h+ 远途支线；住进格林德瓦下楼直接上雪山、回酒店泡正对艾格峰热汤池，每天睡到自然醒！",
+      "spots": [
+        "kapellbruecke",
+        "lion-monument",
+        "rigi",
+        "goldenpass",
+        "grindelwald-first",
+        "jungfraujoch",
+        "lauterbrunnen",
+        "murren",
+        "schilthorn",
+        "spiez-thun",
+        "zurich-oldtown",
+        "lindt-chocolate-home",
+        "zurich-kunsthaus-west"
+      ],
+      "daysPlan": [
+        {
+          "day": 1,
+          "hub": "琉森（连住第1晚 · 万豪万丽 Renaissance）",
+          "stops": [
+            "kapellbruecke",
+            "lion-monument"
+          ],
+          "timeSummary": "纯赶路 1h05m · 观景 0m",
+          "costSummary": "推荐半价卡：当日现场约 39 CHF/人（3人含吃住约 782 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世机场 ZRH",
+              "to": "琉森中央站",
+              "fromCoord": [
+                47.4504,
+                8.5619
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "IR70 直达火车",
+              "duration": "1h05m",
+              "kind": "transit",
+              "fare": "半价 17 CHF（通票免）",
+              "note": "下机站台直达免换乘，出站步行3分钟即达琉森万丽酒店"
+            },
+            {
+              "from": "琉森老城廊桥",
+              "to": "垂死狮子像/冰川公园",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "老城步行漫步",
+              "duration": "15m 步行",
+              "kind": "scenic",
+              "fare": "冰川公园 22 CHF（通票免）",
+              "note": "卡贝尔廊桥与狮子像均免费，倒时差轻松逛半天"
+            }
+          ],
+          "rainBackup": "落地若遇阴雨：冰川公园地下岩石隧道与镜子迷宫全室内，顺路逛 KKL 艺术馆与老城咖啡馆。",
+          "backupIds": [
+            "swiss-transport-museum",
+            "rosengart-kkl"
+          ]
+        },
+        {
+          "day": 2,
+          "hub": "琉森（连住第2晚 · 出门即码头零赶路）",
+          "stops": [
+            "rigi"
+          ],
+          "timeSummary": "纯赶路 0m · 观景船+齿轨 2h05m",
+          "costSummary": "当日现场约 60 CHF/人（半价卡联票；通票全免 0 CHF）",
+          "legs": [
+            {
+              "from": "琉森1号码头",
+              "to": "菲茨瑙 Vitznau",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                47.0096,
+                8.4835
+              ],
+              "mode": "琉森湖蒸汽游船",
+              "duration": "55m",
+              "kind": "scenic",
+              "fare": "含在瑞吉环线联票内",
+              "note": "就在火车站正对面登船，甲板/暖气舱看雪山湖景"
+            },
+            {
+              "from": "菲茨瑙",
+              "to": "瑞吉山顶 Rigi Kulm",
+              "fromCoord": [
+                47.0096,
+                8.4835
+              ],
+              "toCoord": [
+                47.0567,
+                8.4853
+              ],
+              "mode": "欧洲最早红线齿轨火车",
+              "duration": "35m",
+              "kind": "scenic",
+              "fare": "环线半价 60 CHF（通票 0）",
+              "note": "360° 俯瞰 13 座湖泊与阿尔卑斯群峰，不滑雪也能轻松漫步"
+            },
+            {
+              "from": "瑞吉山顶",
+              "to": "韦吉斯/戈尔道→琉森",
+              "fromCoord": [
+                47.0567,
+                8.4853
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "缆车/齿轨+湖船返琉森",
+              "duration": "1h15m",
+              "kind": "scenic",
+              "fare": "含在联票内",
+              "note": "下午回琉森湖畔慢喝咖啡、逛老城特色小店"
+            }
+          ],
+          "rainBackup": "瑞吉山若全天大雾：改逛瑞士交通博物馆（全室内超大）+ 罗森加特毕加索美术馆，下午湖畔热巧克力。",
+          "backupIds": [
+            "swiss-transport-museum",
+            "rosengart-kkl"
+          ]
+        },
+        {
+          "day": 3,
+          "hub": "格林德瓦（连住第1晚 · 希尔顿 SLH Bergwelt）",
+          "stops": [
+            "goldenpass",
+            "grindelwald-first"
+          ],
+          "timeSummary": "纯赶路 35m · 观景列车+吊厢 2h40m",
+          "costSummary": "当日现场约 71 CHF/人（黄金山口29 + 谷内6 + 菲斯特36）",
+          "legs": [
+            {
+              "from": "琉森",
+              "to": "因特拉肯东站",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                46.6904,
+                7.8693
+              ],
+              "mode": "黄金山口全景快车",
+              "duration": "1h50m",
+              "kind": "scenic",
+              "fare": "半价 29 CHF（通票免）",
+              "note": "坐右侧靠窗位！沿途龙疆湖、布里恩茨湖雪景如画"
+            },
+            {
+              "from": "因特拉肯东站",
+              "to": "格林德瓦镇",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.6242,
+                8.0414
+              ],
+              "mode": "BOB 登山火车",
+              "duration": "35m",
+              "kind": "transit",
+              "fare": "半价 6 CHF（通票免）",
+              "note": "站台同侧换乘，下车步行即入希尔顿 SLH Bergwelt 放行李"
+            },
+            {
+              "from": "格林德瓦主街",
+              "to": "菲斯特山 First",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6596,
+                8.0547
+              ],
+              "mode": "6人观景吊厢往返",
+              "duration": "25m×2",
+              "kind": "scenic",
+              "fare": "往返半价 36 CHF（通票同价）",
+              "note": "步行5分钟到缆车站！走免费悬崖天空步道直面艾格峰北壁"
+            }
+          ],
+          "rainBackup": "若午后起雾：直接留 Bergwelt 酒店泡正对艾格峰的室外恒温无边汤池，吃格林德瓦芝士火锅。",
+          "backupIds": [
+            "spiez-thun",
+            "blausee"
+          ]
+        },
+        {
+          "day": 4,
+          "hub": "格林德瓦（连住第2晚 · 下楼即上雪山）",
+          "stops": [
+            "jungfraujoch"
+          ],
+          "timeSummary": "纯赶路 5m · 艾格快线+齿轨 1h22m",
+          "costSummary": "当日现场约 115 CHF/人（少女峰往返半价115；通票165）",
+          "legs": [
+            {
+              "from": "格林德瓦镇",
+              "to": "格林德瓦终端站",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6242,
+                8.0414
+              ],
+              "mode": "一站小火车/酒店接驳",
+              "duration": "5m",
+              "kind": "transit",
+              "fare": "含在少女峰联票内",
+              "note": "住格林德瓦最大优势：省去因特拉肯往返 1 小时奔波！"
+            },
+            {
+              "from": "格林德瓦终端站",
+              "to": "少女峰·欧洲之巅",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.5475,
+                7.9851
+              ],
+              "mode": "艾格快线3S缆车(15m)+冰川齿轨(26m)",
+              "duration": "41m×2",
+              "kind": "scenic",
+              "fare": "往返半价 115 CHF（通票165）",
+              "note": "早起看摄像头晴天即刻登顶，逛冰宫/斯芬克斯观景台，下午回酒店泡温泉"
+            }
+          ],
+          "rainBackup": "少女峰山顶白茫茫起雾时切勿硬买高价票！与 D5 互换，或坐 20 分钟车去图恩湖 BEATUS 湖景温泉 / 伯尔尼拱廊老城。",
+          "backupIds": [
+            "bern-oldtown",
+            "spiez-thun"
+          ]
+        },
+        {
+          "day": 5,
+          "hub": "格林德瓦（连住第3晚 · 悬崖童话村日）",
+          "stops": [
+            "lauterbrunnen",
+            "murren",
+            "schilthorn"
+          ],
+          "timeSummary": "纯赶路 55m · 悬崖缆车/小火车 1h30m",
+          "costSummary": "当日现场约 87 CHF/人（短驳7 + 瀑布14 + 米伦12 + 雪朗峰54）",
+          "legs": [
+            {
+              "from": "格林德瓦",
+              "to": "劳特布龙嫩瀑布谷",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.5935,
+                7.9091
+              ],
+              "mode": "BOB 火车（经 Zweilütschinen 换乘）",
+              "duration": "28m×2",
+              "kind": "transit",
+              "fare": "往返半价 7 CHF（通票免）",
+              "note": "下车即见施陶河雪瀑；特吕默尔巴赫冰川瀑布门票约 14 CHF"
+            },
+            {
+              "from": "劳特布龙嫩",
+              "to": "米伦无车悬崖村",
+              "fromCoord": [
+                46.5935,
+                7.9091
+              ],
+              "toCoord": [
+                46.5594,
+                7.8926
+              ],
+              "mode": "BLM 缆车+悬崖小火车",
+              "duration": "22m×2",
+              "kind": "scenic",
+              "fare": "往返半价 12 CHF（通票免）",
+              "note": "全瑞最美无车悬崖村，平路漫步看雪墙三峰"
+            },
+            {
+              "from": "米伦",
+              "to": "雪朗峰 007 旋转餐厅",
+              "fromCoord": [
+                46.5594,
+                7.8926
+              ],
+              "toCoord": [
+                46.5572,
+                7.8351
+              ],
+              "mode": "高空观景缆车往返",
+              "duration": "25m×2",
+              "kind": "scenic",
+              "fare": "往返半价 54 CHF（通票同价）",
+              "note": "360° 玻璃旋转餐厅吃早午餐；若想更省钱只玩米伦也已绝美"
+            }
+          ],
+          "rainBackup": "山谷低云起雾时：去雪中蓝湖森林（45m）或下撤伯尔尼 6 公里全有顶拱廊老城逛吃。",
+          "backupIds": [
+            "blausee",
+            "bern-oldtown",
+            "gornergrat"
+          ]
+        },
+        {
+          "day": 6,
+          "hub": "苏黎世（连住第1晚 · Zurich Marriott）",
+          "stops": [
+            "spiez-thun",
+            "zurich-oldtown"
+          ],
+          "timeSummary": "纯赶路 2h40m · 顺路湖堡 0m",
+          "costSummary": "当日现场约 52 CHF/人（铁路半价38 + 施皮茨城堡14）",
+          "legs": [
+            {
+              "from": "格林德瓦",
+              "to": "施皮茨图恩湖",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6865,
+                7.6805
+              ],
+              "mode": "BOB+IC 火车（因特拉肯换1次）",
+              "duration": "55m",
+              "kind": "transit",
+              "fare": "半价 11 CHF（通票免）",
+              "note": "车站寄存行李，漫步瑞士最美湖湾与施皮茨古堡（门票14 CHF）"
+            },
+            {
+              "from": "施皮茨",
+              "to": "苏黎世中央站 HB",
+              "fromCoord": [
+                46.6865,
+                7.6805
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "IC8 直达火车",
+              "duration": "1h45m",
+              "kind": "transit",
+              "fare": "半价 27 CHF（通票免）",
+              "note": "直达苏黎世中央站，步行 6 分钟入 Zurich Marriott，傍晚逛利马特河老城"
+            }
+          ],
+          "rainBackup": "沿途如遇雨雪：直接从格林德瓦直达苏黎世，提前入住酒店逛苏黎世国家博物馆与班霍夫大街室内商场。",
+          "backupIds": [
+            "zurich-kunsthaus-west",
+            "lindt-chocolate-home"
+          ]
+        },
+        {
+          "day": 7,
+          "hub": "苏黎世（连住第2晚 · 次日10分钟抵机场）",
+          "stops": [
+            "lindt-chocolate-home",
+            "zurich-kunsthaus-west"
+          ],
+          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松收官",
+          "costSummary": "当日现场约 52 CHF/人（市内+机场11 + 瑞士莲17 + 美术馆24）",
+          "legs": [
+            {
+              "from": "苏黎世 HB",
+              "to": "瑞士莲巧克力之家 Kilchberg",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.3161,
+                8.5546
+              ],
+              "mode": "S8/S24 湖畔轻轨 + 步行",
+              "duration": "15m×2",
+              "kind": "transit",
+              "fare": "市内日票 7 CHF + 门票 17 CHF",
+              "note": "9米巧克力喷泉+无限品鉴！务必提前 2 周官网订时段票"
+            },
+            {
+              "from": "苏黎世老城",
+              "to": "苏黎世美术馆 & 班霍夫大街",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "电车/步行",
+              "duration": "10m",
+              "kind": "scenic",
+              "fare": "美术馆 24 CHF（通票免）",
+              "note": "顺手采购瑞士军刀、Läderach 手工巧克力与药妆伴手礼"
+            },
+            {
+              "from": "次日 苏黎世 HB",
+              "to": "苏黎世机场 ZRH",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.4504,
+                8.5619
+              ],
+              "mode": "SBB 机场快线直达",
+              "duration": "10m",
+              "kind": "transit",
+              "fare": "半价 4 CHF（通票免）",
+              "note": "MU256 13:50 起飞，10:30 从酒店从容出发即可（提醒：东航无免费托运）"
+            }
+          ],
+          "rainBackup": "本日 100% 全室内高颜值行程，雨雪零影响！",
+          "backupIds": [
+            "lindt-chocolate-home",
+            "zurich-kunsthaus-west"
+          ]
+        }
+      ]
+    },
+    {
       "id": "feb-2hotel-interlaken",
       "featured": true,
       "badge": "选项一 · 只住2酒店最推",
@@ -422,6 +877,61 @@
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
+          ],
+          "timeSummary": "纯赶路 2h50m · 湖畔短驳 25m",
+          "costSummary": "半价卡当日现场约 62 CHF/人（3人含吃住约 851 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世机场 ZRH",
+              "to": "因特拉肯东站",
+              "fromCoord": [
+                47.4504,
+                8.5619
+              ],
+              "toCoord": [
+                46.6904,
+                7.8693
+              ],
+              "mode": "IC 火车（经伯尔尼换1次）",
+              "duration": "2h05m",
+              "kind": "transit",
+              "fare": "半价 27 CHF",
+              "note": "落地后先去酒店寄放随身登机箱再轻装游湖"
+            },
+            {
+              "from": "因特拉肯东",
+              "to": "施皮茨城堡",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.6865,
+                7.6805
+              ],
+              "mode": "IC/R 火车",
+              "duration": "21m",
+              "kind": "transit",
+              "fare": "半价 4 CHF + 城堡 14 CHF",
+              "note": "图恩湖最美南岸城堡，冬季雪山倒影极清澈"
+            },
+            {
+              "from": "施皮茨",
+              "to": "图恩古城 & 奥伯霍芬水堡",
+              "fromCoord": [
+                46.6865,
+                7.6805
+              ],
+              "toCoord": [
+                46.7302,
+                7.6687
+              ],
+              "mode": "火车10m + 21路湖岸巴士14m",
+              "duration": "24m",
+              "kind": "scenic",
+              "fare": "半价 3 CHF + 城堡 14 CHF",
+              "note": "奥伯霍芬水中塔楼拍照绝美，结束后乘车 25m 回因特拉肯"
+            }
           ]
         },
         {
@@ -436,6 +946,61 @@
           "backupIds": [
             "leukerbad",
             "bern-oldtown"
+          ],
+          "timeSummary": "纯赶路 40m · 悬崖缆车/小火车 1h50m",
+          "costSummary": "半价卡当日现场约 87 CHF/人（3人含吃住约 926 CHF）",
+          "legs": [
+            {
+              "from": "因特拉肯东",
+              "to": "劳特布龙嫩瀑布谷",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.5935,
+                7.9091
+              ],
+              "mode": "BOB 登山火车",
+              "duration": "20m×2",
+              "kind": "transit",
+              "fare": "往返半价 7 CHF + 瀑布 14 CHF",
+              "note": "每半小时一班，进谷即见 72 条悬崖瀑布奇观"
+            },
+            {
+              "from": "劳特布龙嫩",
+              "to": "米伦无车悬崖村",
+              "fromCoord": [
+                46.5935,
+                7.9091
+              ],
+              "toCoord": [
+                46.5594,
+                7.8926
+              ],
+              "mode": "BLM 缆车+悬崖小火车",
+              "duration": "22m×2",
+              "kind": "scenic",
+              "fare": "往返半价 12 CHF（通票免）",
+              "note": "沿悬崖木屋主街漫步，几乎无陡坡，对不滑雪极友好"
+            },
+            {
+              "from": "米伦",
+              "to": "雪朗峰 007 旋转餐厅",
+              "fromCoord": [
+                46.5594,
+                7.8926
+              ],
+              "toCoord": [
+                46.5572,
+                7.8351
+              ],
+              "mode": "高空观景缆车往返",
+              "duration": "25m×2",
+              "kind": "scenic",
+              "fare": "往返半价 54 CHF（通票同价）",
+              "note": "360° 旋转餐厅喝热巧看三峰全景"
+            }
           ]
         },
         {
@@ -449,6 +1014,61 @@
           "backupIds": [
             "bern-oldtown",
             "swiss-transport-museum"
+          ],
+          "timeSummary": "纯赶路 1h03m · 艾格快线/齿轨/吊厢 2h12m",
+          "costSummary": "半价卡当日现场约 162 CHF/人（3人含吃住约 1,151 CHF）",
+          "legs": [
+            {
+              "from": "因特拉肯东",
+              "to": "格林德瓦终端站",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.6242,
+                8.0414
+              ],
+              "mode": "BOB 火车",
+              "duration": "30m×2",
+              "kind": "transit",
+              "fare": "往返半价 11 CHF",
+              "note": "早起先刷少女峰实时摄像头，晴天立刻出发！"
+            },
+            {
+              "from": "格林德瓦终端站",
+              "to": "少女峰·欧洲之巅",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.5475,
+                7.9851
+              ],
+              "mode": "艾格快线3S(15m)+冰川齿轨(26m)",
+              "duration": "41m×2",
+              "kind": "scenic",
+              "fare": "往返半价 115 CHF（比通票省50！）",
+              "note": "半价卡全程 5 折，比通票 75 折直接多省 50 CHF/人"
+            },
+            {
+              "from": "格林德瓦镇",
+              "to": "菲斯特山 First",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6596,
+                8.0547
+              ],
+              "mode": "6人观景吊厢往返",
+              "duration": "25m×2",
+              "kind": "scenic",
+              "fare": "往返半价 36 CHF",
+              "note": "下午顺路打卡免费悬崖天空步道"
+            }
           ]
         },
         {
@@ -463,6 +1083,61 @@
             "gornergrat",
             "chillon",
             "vevey-chaplin"
+          ],
+          "timeSummary": "纯赶路 3h25m（温泉日/晴天备选采尔马特）",
+          "costSummary": "半价卡当日现场约 68 CHF/人（3人含吃住约 869 CHF）",
+          "legs": [
+            {
+              "from": "因特拉肯东",
+              "to": "蓝湖自然公园 Blausee",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.5326,
+                7.665
+              ],
+              "mode": "火车经施皮茨+230路巴士",
+              "duration": "50m",
+              "kind": "transit",
+              "fare": "半价 8 CHF + 蓝湖门票 13 CHF",
+              "note": "冬雪覆满松林与蓝绿泉水，绕湖轻松走 40 分钟"
+            },
+            {
+              "from": "蓝湖",
+              "to": "洛伊克巴德雪崖温泉",
+              "fromCoord": [
+                46.5326,
+                7.665
+              ],
+              "toCoord": [
+                46.3806,
+                7.6285
+              ],
+              "mode": "巴士+勒奇山隧道火车+471巴士",
+              "duration": "1h10m",
+              "kind": "transit",
+              "fare": "半价 7 CHF + 温泉 32 CHF",
+              "note": "40℃ 露天高山温泉正对垂直雪壁，下雪泡汤封神"
+            },
+            {
+              "from": "洛伊克巴德",
+              "to": "因特拉肯东（回酒店）",
+              "fromCoord": [
+                46.3806,
+                7.6285
+              ],
+              "toCoord": [
+                46.6904,
+                7.8693
+              ],
+              "mode": "471巴士30m + 火车55m",
+              "duration": "1h25m",
+              "kind": "transit",
+              "fare": "半价 8 CHF",
+              "note": "✨ 若当天采尔马特万里无云，可把本日替换为采尔马特一日往返"
+            }
           ]
         },
         {
@@ -477,6 +1152,44 @@
           "backupIds": [
             "swiss-transport-museum",
             "rosengart-kkl"
+          ],
+          "timeSummary": "纯赶路 45m · 黄金山口全景列车 1h50m",
+          "costSummary": "半价卡当日现场约 63 CHF/人（3人含吃住约 854 CHF）",
+          "legs": [
+            {
+              "from": "因特拉肯东",
+              "to": "琉森（黄金山口全景快车）",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "Luzern-Interlaken Express",
+              "duration": "1h50m",
+              "kind": "scenic",
+              "fare": "半价 29 CHF（通票免）",
+              "note": "唯一换酒店日！在琉森站寄放随身箱，轻装逛廊桥+冰川公园(22F)"
+            },
+            {
+              "from": "琉森",
+              "to": "苏黎世中央站 HB",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "IR 直达火车",
+              "duration": "45m",
+              "kind": "transit",
+              "fare": "半价 12 CHF（通票免）",
+              "note": "每半小时一班直达，步行 6 分钟入住 Zurich Marriott"
+            }
           ]
         },
         {
@@ -490,6 +1203,44 @@
             "st-gallen",
             "tamina-gorge-badragaz",
             "einsiedeln-abbey"
+          ],
+          "timeSummary": "纯赶路 1h25m · 瑞吉山齿轨+湖船 1h15m",
+          "costSummary": "半价卡当日现场约 81 CHF/人（3人含吃住约 908 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世 HB",
+              "to": "阿尔特-戈尔道 Arth-Goldau",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.0493,
+                8.5495
+              ],
+              "mode": "IC/IR 直达火车",
+              "duration": "42m×2",
+              "kind": "transit",
+              "fare": "往返半价 21 CHF",
+              "note": "苏黎世出发登瑞吉山最快入口，免绕路"
+            },
+            {
+              "from": "阿尔特-戈尔道",
+              "to": "瑞吉山顶 Rigi Kulm",
+              "fromCoord": [
+                47.0493,
+                8.5495
+              ],
+              "toCoord": [
+                47.0567,
+                8.4853
+              ],
+              "mode": "百年红蓝登山齿轨+湖船环线",
+              "duration": "38m×2",
+              "kind": "scenic",
+              "fare": "环线联票半价 60 CHF（通票全免）",
+              "note": "大雾天可无缝改去圣加仑修道院图书馆（直达 1h02m）"
+            }
           ]
         },
         {
@@ -503,9 +1254,48 @@
           "backupIds": [
             "zurich-kunsthaus-west",
             "lindt-chocolate-home"
+          ],
+          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松日",
+          "costSummary": "半价卡当日现场约 38 CHF/人（3人含吃住约 779 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世 HB",
+              "to": "瑞士莲巧克力之家",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.3161,
+                8.5546
+              ],
+              "mode": "S8/S24 轻轨往返",
+              "duration": "15m×2",
+              "kind": "transit",
+              "fare": "市内票 7 CHF + 瑞士莲 17 + 馆 10",
+              "note": "老城漫步+瑞士莲巧克力喷泉畅吃+班霍夫大街收官买礼"
+            },
+            {
+              "from": "次日 苏黎世 HB",
+              "to": "苏黎世机场 ZRH",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.4504,
+                8.5619
+              ],
+              "mode": "机场快线直达",
+              "duration": "10m",
+              "kind": "transit",
+              "fare": "半价 4 CHF",
+              "note": "10 分钟直达航站楼，完美衔接 13:50 MU256"
+            }
           ]
         }
-      ]
+      ],
+      "transitTag": "7天总在途 18h20m（其中纯赶路 ~10h20m + 观景缆车/船/列车 ~8h00m）"
     },
     {
       "id": "feb-2hotel-bern",
@@ -548,6 +1338,44 @@
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
+          ],
+          "timeSummary": "纯赶路 1h25m · 100% 拱廊避雪",
+          "costSummary": "8天通票当日现场 0 CHF/人（3人含吃住约 665 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世机场 ZRH",
+              "to": "伯尔尼中央站",
+              "fromCoord": [
+                47.4504,
+                8.5619
+              ],
+              "toCoord": [
+                46.9489,
+                7.4391
+              ],
+              "mode": "IC8 直达火车",
+              "duration": "1h12m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "直达首都！门口9路电车直抵 Moxy Bern Expo"
+            },
+            {
+              "from": "伯尔尼老城",
+              "to": "保罗·克利艺术中心",
+              "fromCoord": [
+                46.9489,
+                7.4391
+              ],
+              "toCoord": [
+                46.9491,
+                7.4738
+              ],
+              "mode": "12路巴士往返",
+              "duration": "13m",
+              "kind": "scenic",
+              "fare": "通票交通+美术馆均 0 CHF",
+              "note": "6公里全有顶中世纪拱廊，下大雪也不湿身"
+            }
           ]
         },
         {
@@ -562,6 +1390,61 @@
           "backupIds": [
             "basel-art",
             "fribourg-oldtown"
+          ],
+          "timeSummary": "纯赶路 2h15m · 雪山齿轨缆车 2h00m",
+          "costSummary": "8天通票当日现场 179 CHF/人（3人含吃住约 1,202 CHF）",
+          "legs": [
+            {
+              "from": "伯尔尼",
+              "to": "因特拉肯东→劳特布龙嫩",
+              "fromCoord": [
+                46.9489,
+                7.4391
+              ],
+              "toCoord": [
+                46.5935,
+                7.9091
+              ],
+              "mode": "IC61(52m)+BOB(20m)",
+              "duration": "1h12m",
+              "kind": "transit",
+              "fare": "通票 0 CHF + 瀑布 14 CHF",
+              "note": "全瑞最稳铁路干线，每半小时直达少女峰门户"
+            },
+            {
+              "from": "劳特布龙嫩",
+              "to": "米伦悬崖村",
+              "fromCoord": [
+                46.5935,
+                7.9091
+              ],
+              "toCoord": [
+                46.5594,
+                7.8926
+              ],
+              "mode": "BLM 缆车+悬崖小火车",
+              "duration": "22m×2",
+              "kind": "scenic",
+              "fare": "通票 0 CHF（全免！）",
+              "note": "米伦上山与山谷线通票全免费"
+            },
+            {
+              "from": "劳特布龙嫩/格林德瓦",
+              "to": "少女峰·欧洲之巅 → 返伯尔尼",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.5475,
+                7.9851
+              ],
+              "mode": "齿轨/艾格快线 + 返程 IC61(52m)",
+              "duration": "2h15m",
+              "kind": "scenic",
+              "fare": "少女峰顶段通票折后 165 CHF",
+              "note": "返程直达伯尔尼酒店休息"
+            }
           ]
         },
         {
@@ -577,6 +1460,61 @@
             "chillon",
             "maison-cailler-broc",
             "vevey-chaplin"
+          ],
+          "timeSummary": "纯赶路 4h25m · 全程法语区美食城堡环线",
+          "costSummary": "8天通票当日现场 24 CHF/人（3人含吃住约 737 CHF）",
+          "legs": [
+            {
+              "from": "伯尔尼",
+              "to": "蒙特勒→西庸城堡",
+              "fromCoord": [
+                46.9489,
+                7.4391
+              ],
+              "toCoord": [
+                46.4142,
+                6.9275
+              ],
+              "mode": "IR 火车 + 201路湖滨巴士",
+              "duration": "1h45m",
+              "kind": "transit",
+              "fare": "通票火车+西庸城堡均 0 CHF",
+              "note": "日内瓦湖水上中世纪古堡，全室内不怕雨雪"
+            },
+            {
+              "from": "蒙特勒",
+              "to": "格吕耶尔奶酪小镇",
+              "fromCoord": [
+                46.4357,
+                6.9107
+              ],
+              "toCoord": [
+                46.5839,
+                7.0819
+              ],
+              "mode": "MOB 观景铁路",
+              "duration": "1h12m",
+              "kind": "scenic",
+              "fare": "通票古堡免 + 奶酪工坊 7 CHF",
+              "note": "正宗半融奶酪火锅原乡"
+            },
+            {
+              "from": "格吕耶尔",
+              "to": "布罗克凯雅工厂 → 返伯尔尼",
+              "fromCoord": [
+                46.5839,
+                7.0819
+              ],
+              "toCoord": [
+                46.6054,
+                7.1058
+              ],
+              "mode": "短驳12m + 返程火车1h15m",
+              "duration": "1h27m",
+              "kind": "transit",
+              "fare": "通票交通免 + 凯雅门票 17 CHF",
+              "note": "百年巧克力博物馆无限试吃，顺畅返抵伯尔尼"
+            }
           ]
         },
         {
@@ -591,6 +1529,44 @@
             "gornergrat",
             "lausanne-olympic",
             "basel-art"
+          ],
+          "timeSummary": "纯赶路 3h20m（雪崖温泉+图恩湖日）",
+          "costSummary": "8天通票当日现场 32 CHF/人（3人含吃住约 761 CHF）",
+          "legs": [
+            {
+              "from": "伯尔尼",
+              "to": "洛伊克巴德高山温泉",
+              "fromCoord": [
+                46.9489,
+                7.4391
+              ],
+              "toCoord": [
+                46.3806,
+                7.6285
+              ],
+              "mode": "IC 穿勒奇山隧道(1h08m)+471巴士(30m)",
+              "duration": "1h38m",
+              "kind": "transit",
+              "fare": "通票交通免 + 温泉门票 32 CHF",
+              "note": "阿尔卑斯最大地热温泉，雪中露天池超治愈"
+            },
+            {
+              "from": "洛伊克巴德",
+              "to": "施皮茨图恩湖 → 返伯尔尼",
+              "fromCoord": [
+                46.3806,
+                7.6285
+              ],
+              "toCoord": [
+                46.6865,
+                7.6805
+              ],
+              "mode": "巴士30m+火车40m+施皮茨返伯尔尼32m",
+              "duration": "1h42m",
+              "kind": "transit",
+              "fare": "通票交通+施皮茨城堡均 0 CHF",
+              "note": "✨ 若遇绝佳大晴天亦可把本日替换为采尔马特一日往返"
+            }
           ]
         },
         {
@@ -605,6 +1581,61 @@
             "swiss-transport-museum",
             "lion-monument",
             "rosengart-kkl"
+          ],
+          "timeSummary": "纯赶路 1h45m · 瑞吉山湖船齿轨 2h00m",
+          "costSummary": "8天通票当日现场 0 CHF/人（全天100%免费！）",
+          "legs": [
+            {
+              "from": "伯尔尼",
+              "to": "琉森（车站寄放登机箱）",
+              "fromCoord": [
+                46.9489,
+                7.4391
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "IR15 直达火车",
+              "duration": "1h00m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "唯一一次换酒店日，轻装在琉森玩一整天"
+            },
+            {
+              "from": "琉森码头",
+              "to": "瑞吉山环线（游船+红蓝齿轨）",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                47.0567,
+                8.4853
+              ],
+              "mode": "蒸汽游船55m + 登山齿轨70m",
+              "duration": "2h00m",
+              "kind": "scenic",
+              "fare": "通票 100% 全免 0 CHF！",
+              "note": "直接省下 120 CHF/人原价，通票最爽一日"
+            },
+            {
+              "from": "琉森/戈尔道",
+              "to": "苏黎世中央站 HB",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "IR 直达火车",
+              "duration": "45m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "入住 Zurich Marriott，无缝衔接后 3 晚"
+            }
           ]
         },
         {
@@ -619,6 +1650,61 @@
             "st-gallen",
             "winterthur-sammlung",
             "tamina-gorge-badragaz"
+          ],
+          "timeSummary": "纯赶路 3h05m（瑞东世界遗产+莱茵瀑布环线）",
+          "costSummary": "8天通票当日现场 20 CHF/人（3人含吃住约 725 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世 HB",
+              "to": "圣加仑修道院图书馆",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.4231,
+                9.37
+              ],
+              "mode": "IC1/IC5 直达火车",
+              "duration": "1h02m",
+              "kind": "transit",
+              "fare": "通票交通+世界遗产图书馆 0 CHF",
+              "note": "巴洛克木质图书馆天花板，全室内震撼"
+            },
+            {
+              "from": "圣加仑",
+              "to": "施泰因宝石小镇 → 莱茵瀑布",
+              "fromCoord": [
+                47.4231,
+                9.37
+              ],
+              "toCoord": [
+                47.6779,
+                8.6156
+              ],
+              "mode": "S1 沿博登湖58m + 火车22m",
+              "duration": "1h20m",
+              "kind": "scenic",
+              "fare": "通票交通免 + 观景台/小船 20 CHF",
+              "note": "中世纪壁画彩绘小镇 + 欧洲流量最大瀑布"
+            },
+            {
+              "from": "莱茵瀑布",
+              "to": "苏黎世 HB（回酒店）",
+              "fromCoord": [
+                47.6779,
+                8.6156
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "SBB 区域快车",
+              "duration": "43m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "轻松回苏黎世吃晚餐"
+            }
           ]
         },
         {
@@ -632,9 +1718,48 @@
           "backupIds": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"
+          ],
+          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松日",
+          "costSummary": "8天通票当日现场 17 CHF/人（3人含吃住约 716 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世 HB",
+              "to": "瑞士莲巧克力之家 & 老城",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.3161,
+                8.5546
+              ],
+              "mode": "轻轨往返 30m",
+              "duration": "30m",
+              "kind": "transit",
+              "fare": "交通+博物馆全免，仅瑞士莲 17 CHF",
+              "note": "班霍夫大街采买收官"
+            },
+            {
+              "from": "次日 苏黎世 HB",
+              "to": "苏黎世机场 ZRH",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.4504,
+                8.5619
+              ],
+              "mode": "机场快线直达",
+              "duration": "10m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "10 分钟直达航站楼"
+            }
           ]
         }
-      ]
+      ],
+      "transitTag": "7天总在途 20h55m（8天通票全包铁路，仅D2/D3往返略长，换宿仅1次且100%万豪）"
     },
     {
       "id": "feb-classic-nonskier",
@@ -680,6 +1805,44 @@
           "backupIds": [
             "swiss-transport-museum",
             "rosengart-kkl"
+          ],
+          "timeSummary": "纯赶路 1h05m · 瑞吉山湖船齿轨 2h00m",
+          "costSummary": "半价卡当日现场约 99 CHF/人（换通票则当日 0 CHF！）",
+          "legs": [
+            {
+              "from": "苏黎世机场 ZRH",
+              "to": "琉森（宿万豪万丽）",
+              "fromCoord": [
+                47.4504,
+                8.5619
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "IR70 直达火车",
+              "duration": "1h05m",
+              "kind": "transit",
+              "fare": "半价 17 CHF（通票免）",
+              "note": "出站步行 3 分钟存包入住，逛廊桥与冰川公园(22F)"
+            },
+            {
+              "from": "琉森码头",
+              "to": "瑞吉山金色环线",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                47.0567,
+                8.4853
+              ],
+              "mode": "蒸汽游船 + 红蓝登山齿轨",
+              "duration": "2h00m",
+              "kind": "scenic",
+              "fare": "环线半价 60 CHF（通票 0）",
+              "note": "琉森出门即码头，零通勤直上山峦皇后"
+            }
           ]
         },
         {
@@ -694,6 +1857,44 @@
           "backupIds": [
             "spiez-thun",
             "blausee"
+          ],
+          "timeSummary": "纯赶路 40m · 黄金山口+悬崖缆车 2h40m",
+          "costSummary": "半价卡当日现场约 60 CHF/人（3人含吃住约 845 CHF）",
+          "legs": [
+            {
+              "from": "琉森",
+              "to": "因特拉肯东（黄金山口东段）",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                46.6904,
+                7.8693
+              ],
+              "mode": "Luzern-Interlaken Express",
+              "duration": "1h50m",
+              "kind": "scenic",
+              "fare": "半价 29 CHF（通票免）",
+              "note": "全程 2 小时湖泊雪峰大片，坐右侧车窗最佳"
+            },
+            {
+              "from": "因特拉肯东",
+              "to": "劳特布龙嫩 → 米伦 → 格林德瓦",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.5594,
+                7.8926
+              ],
+              "mode": "BOB + 悬崖缆车小火车",
+              "duration": "1h30m",
+              "kind": "scenic",
+              "fare": "短驳5 + 瀑布14 + 米伦12 CHF",
+              "note": "住进格林德瓦希尔顿 SLH Bergwelt 泡雪山热池"
+            }
           ]
         },
         {
@@ -707,6 +1908,44 @@
           "backupIds": [
             "schilthorn",
             "bern-oldtown"
+          ],
+          "timeSummary": "纯赶路 30m · 艾格快线/齿轨/吊厢 2h45m",
+          "costSummary": "半价卡当日现场约 162 CHF/人（3人含吃住约 1,151 CHF）",
+          "legs": [
+            {
+              "from": "格林德瓦",
+              "to": "少女峰·欧洲之巅",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.5475,
+                7.9851
+              ],
+              "mode": "艾格快线3S + 冰川齿轨往返",
+              "duration": "1h22m",
+              "kind": "scenic",
+              "fare": "往返半价 115 CHF（通票165）",
+              "note": "从格林德瓦登顶最省时间！"
+            },
+            {
+              "from": "格林德瓦镇",
+              "to": "菲斯特山 First",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6596,
+                8.0547
+              ],
+              "mode": "6人观景吊厢往返 + 谷内短驳",
+              "duration": "1h20m",
+              "kind": "scenic",
+              "fare": "往返半价 36 CHF + 短驳 11 CHF",
+              "note": "悬崖天空步道直面艾格峰"
+            }
           ]
         },
         {
@@ -722,6 +1961,44 @@
             "chillon",
             "vevey-chaplin",
             "lausanne-olympic"
+          ],
+          "timeSummary": "纯赶路 30m · 黄金山口直达全景列车 3h15m",
+          "costSummary": "半价卡当日现场约 43 CHF/人（3人含吃住约 794 CHF）",
+          "legs": [
+            {
+              "from": "因特拉肯东",
+              "to": "蒙特勒（黄金山口尊享直达 GPX）",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.4357,
+                6.9107
+              ],
+              "mode": "GoldenPass Express 变轨直达列车",
+              "duration": "3h15m",
+              "kind": "scenic",
+              "fare": "半价 28 CHF（通票免）",
+              "note": "免换乘穿过雪国山口直抵温暖日内瓦湖！出站即万豪傲途格湖景酒店"
+            },
+            {
+              "from": "蒙特勒",
+              "to": "西庸城堡 & 拉沃葡萄园梯田",
+              "fromCoord": [
+                46.4357,
+                6.9107
+              ],
+              "toCoord": [
+                46.4142,
+                6.9275
+              ],
+              "mode": "201路湖岸巴士12m + S5 15m",
+              "duration": "30m",
+              "kind": "transit",
+              "fare": "酒店送交通卡免费 + 西庸城堡 15 CHF",
+              "note": "蒙特勒酒店自带 Riviera 卡，湖区公交全免！"
+            }
           ]
         },
         {
@@ -737,6 +2014,61 @@
             "leukerbad",
             "bex-salt-mines",
             "gornergrat"
+          ],
+          "timeSummary": "纯赶路 2h40m（全室内奶酪巧克力+卓别林日）",
+          "costSummary": "半价卡当日现场约 79 CHF/人（3人含吃住约 902 CHF）",
+          "legs": [
+            {
+              "from": "蒙特勒",
+              "to": "格吕耶尔中世纪奶酪小镇",
+              "fromCoord": [
+                46.4357,
+                6.9107
+              ],
+              "toCoord": [
+                46.5839,
+                7.0819
+              ],
+              "mode": "MOB 观景线",
+              "duration": "1h12m",
+              "kind": "scenic",
+              "fare": "半价 7 CHF + 古堡奶酪 19 CHF",
+              "note": "童话山顶石城吃地道格吕耶尔奶酪火锅"
+            },
+            {
+              "from": "格吕耶尔",
+              "to": "布罗克凯雅百年巧克力工厂",
+              "fromCoord": [
+                46.5839,
+                7.0819
+              ],
+              "toCoord": [
+                46.6054,
+                7.1058
+              ],
+              "mode": "短驳小火车",
+              "duration": "12m",
+              "kind": "transit",
+              "fare": "凯雅工厂门票含畅吃 17 CHF",
+              "note": "室内暖气足、试吃超爽，雨雪天照样玩翻"
+            },
+            {
+              "from": "布罗克",
+              "to": "沃韦卓别林世界 → 蒙特勒",
+              "fromCoord": [
+                46.6054,
+                7.1058
+              ],
+              "toCoord": [
+                46.4628,
+                6.8419
+              ],
+              "mode": "火车1h + 212巴士16m",
+              "duration": "1h16m",
+              "kind": "transit",
+              "fare": "半价 7 CHF + 卓别林 29 CHF",
+              "note": "傍晚回蒙特勒万豪傲途格阳台看日内瓦湖夜景"
+            }
           ]
         },
         {
@@ -750,6 +2082,44 @@
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
+          ],
+          "timeSummary": "纯赶路 2h35m（顺路首都伯尔尼半日游）",
+          "costSummary": "半价卡当日现场约 72 CHF/人（3人含吃住约 881 CHF）",
+          "legs": [
+            {
+              "from": "蒙特勒",
+              "to": "伯尔尼（车站存包逛6km拱廊）",
+              "fromCoord": [
+                46.4357,
+                6.9107
+              ],
+              "toCoord": [
+                46.9489,
+                7.4391
+              ],
+              "mode": "IR/IC 火车",
+              "duration": "1h38m",
+              "kind": "transit",
+              "fare": "半价 30 CHF + 伯尔尼馆 10 CHF",
+              "note": "世界遗产老城吃午饭看大钟楼"
+            },
+            {
+              "from": "伯尔尼",
+              "to": "苏黎世中央站 HB",
+              "fromCoord": [
+                46.9489,
+                7.4391
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "IC 直达火车",
+              "duration": "56m",
+              "kind": "transit",
+              "fare": "半价 22 CHF + 苏黎世老城 10 CHF",
+              "note": "入住 Zurich Marriott，夜游利马特河"
+            }
           ]
         },
         {
@@ -763,9 +2133,48 @@
           "backupIds": [
             "zurich-kunsthaus-west",
             "lindt-chocolate-home"
+          ],
+          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内收官日",
+          "costSummary": "半价卡当日现场约 52 CHF/人（3人含吃住约 821 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世 HB",
+              "to": "瑞士莲巧克力之家 & 美术馆",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.3161,
+                8.5546
+              ],
+              "mode": "轻轨往返 30m",
+              "duration": "30m",
+              "kind": "transit",
+              "fare": "市内 7 + 瑞士莲 17 + 美术馆 24 CHF",
+              "note": "全室内轻松逛吃采购伴手礼"
+            },
+            {
+              "from": "次日 苏黎世 HB",
+              "to": "苏黎世机场 ZRH",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.4504,
+                8.5619
+              ],
+              "mode": "机场快线直达",
+              "duration": "10m",
+              "kind": "transit",
+              "fare": "半价 4 CHF",
+              "note": "10 分钟直达机场返程"
+            }
           ]
         }
-      ]
+      ],
+      "transitTag": "7天总在途 19h20m（顺时针大环线不走回头路 · 4城100%万豪/希尔顿）"
     },
     {
       "id": "feb-snow-trains",
@@ -808,6 +2217,44 @@
           "backupIds": [
             "swiss-transport-museum",
             "lion-monument"
+          ],
+          "timeSummary": "纯赶路 1h05m · 瑞吉山湖船齿轨 2h00m",
+          "costSummary": "8天通票当日现场 0 CHF/人（全天100%免费！）",
+          "legs": [
+            {
+              "from": "苏黎世机场 ZRH",
+              "to": "琉森（宿万豪万丽）",
+              "fromCoord": [
+                47.4504,
+                8.5619
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "IR70 直达火车",
+              "duration": "1h05m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "下机直达湖畔，廊桥轻逛"
+            },
+            {
+              "from": "琉森码头",
+              "to": "瑞吉山金色环线",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                47.0567,
+                8.4853
+              ],
+              "mode": "蒸汽游船 + 红蓝登山齿轨",
+              "duration": "2h00m",
+              "kind": "scenic",
+              "fare": "通票 100% 全免 0 CHF！",
+              "note": "直接赚回首日票价"
+            }
           ]
         },
         {
@@ -822,6 +2269,44 @@
           "backupIds": [
             "spiez-thun",
             "thun-oberhofen"
+          ],
+          "timeSummary": "纯赶路 35m · 黄金山口+悬崖缆车 2h45m",
+          "costSummary": "8天通票当日现场 14 CHF/人（3人含吃住约 707 CHF）",
+          "legs": [
+            {
+              "from": "琉森",
+              "to": "因特拉肯东（① 黄金山口快车）",
+              "fromCoord": [
+                47.0502,
+                8.3102
+              ],
+              "toCoord": [
+                46.6904,
+                7.8693
+              ],
+              "mode": "Luzern-Interlaken Express",
+              "duration": "1h50m",
+              "kind": "scenic",
+              "fare": "通票 0 CHF（免订座）",
+              "note": "三大传奇列车第一弹！"
+            },
+            {
+              "from": "因特拉肯东",
+              "to": "劳特布龙嫩 → 米伦 → 格林德瓦",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.5594,
+                7.8926
+              ],
+              "mode": "BOB + 悬崖缆车",
+              "duration": "1h30m",
+              "kind": "scenic",
+              "fare": "交通全免，仅瀑布门票 14 CHF",
+              "note": "入住格林德瓦希尔顿 SLH Bergwelt"
+            }
           ]
         },
         {
@@ -836,6 +2321,44 @@
             "bern-oldtown",
             "blausee",
             "gornergrat"
+          ],
+          "timeSummary": "纯赶路 55m · 艾格快线+少女峰齿轨 2h20m",
+          "costSummary": "8天通票当日现场 165 CHF/人（3人含吃住约 1,160 CHF）",
+          "legs": [
+            {
+              "from": "格林德瓦",
+              "to": "少女峰·欧洲之巅",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.5475,
+                7.9851
+              ],
+              "mode": "艾格快线3S + 冰川齿轨往返",
+              "duration": "1h50m",
+              "kind": "scenic",
+              "fare": "通票折后 165 CHF",
+              "note": "早起晴天登顶欧洲之巅"
+            },
+            {
+              "from": "因特拉肯东",
+              "to": "施皮茨图恩湖",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.6865,
+                7.6805
+              ],
+              "mode": "火车往返",
+              "duration": "42m",
+              "kind": "transit",
+              "fare": "通票火车+城堡均 0 CHF",
+              "note": "午后顺游瑞士最美图恩湖湾"
+            }
           ]
         },
         {
@@ -850,6 +2373,44 @@
           "backupIds": [
             "st-moritz",
             "chur-oldtown"
+          ],
+          "timeSummary": "纯赶路 1h05m · 冰川快车精华东段 4h15m",
+          "costSummary": "8天通票当日现场 49 CHF/人（仅冰川订座费！）",
+          "legs": [
+            {
+              "from": "因特拉肯东",
+              "to": "布里格 Brig（经施皮茨）",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.3193,
+                7.9881
+              ],
+              "mode": "IC 隧道快车",
+              "duration": "1h05m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "完全无需绕去采尔马特，高效切入冰川快车！"
+            },
+            {
+              "from": "布里格 → 安德马特",
+              "to": "莱茵大峡谷 → 兰德瓦瑟桥 → 圣莫里茨",
+              "fromCoord": [
+                46.6365,
+                8.5944
+              ],
+              "toCoord": [
+                46.4981,
+                9.8461
+              ],
+              "mode": "② 冰川快车全景车厢（PE）",
+              "duration": "4h15m",
+              "kind": "scenic",
+              "fare": "车票 0 CHF + 强制订座 49 CHF",
+              "note": "冰川快车精华都在东段！可提前预订车上三道式热午餐，出站步行2分钟入 Grace SLH"
+            }
           ]
         },
         {
@@ -863,6 +2424,44 @@
           "backupIds": [
             "scuol-tarasp",
             "sils-valfex"
+          ],
+          "timeSummary": "纯赶路 0m · 世界遗产伯尔尼纳+魔女峰 3h00m",
+          "costSummary": "8天通票当日现场 55 CHF/人（坐普通红车厢仅 23 CHF！）",
+          "legs": [
+            {
+              "from": "圣莫里茨",
+              "to": "迪亚沃勒扎魔女峰冰川台",
+              "fromCoord": [
+                46.4981,
+                9.8461
+              ],
+              "toCoord": [
+                46.4126,
+                9.9652
+              ],
+              "mode": "伯尔尼纳线火车30m + 缆车10m",
+              "duration": "40m×2",
+              "kind": "scenic",
+              "fare": "火车 0 CHF + 缆车半价 23 CHF",
+              "note": "近距离直面 4049m 伯尔尼纳雪峰与莫尔特拉奇大冰川"
+            },
+            {
+              "from": "圣莫里茨",
+              "to": "伯尔尼纳山口 / Alp Grüm 冰川线",
+              "fromCoord": [
+                46.4981,
+                9.8461
+              ],
+              "toCoord": [
+                46.4095,
+                10.0195
+              ],
+              "mode": "③ 伯尔尼纳快车全景窗往返",
+              "duration": "2h00m",
+              "kind": "scenic",
+              "fare": "车票 0 + 订座 32 CHF（区间车 0）",
+              "note": "世界文化遗产铁路！冬季翻越 2253m 雪墙山口震撼度全瑞第一"
+            }
           ]
         },
         {
@@ -876,6 +2475,61 @@
           "backupIds": [
             "tamina-gorge-badragaz",
             "st-gallen"
+          ],
+          "timeSummary": "纯赶路 1h20m · 世界遗产阿尔布拉线 2h00m",
+          "costSummary": "8天通票当日现场 42 CHF/人（3人含吃住约 791 CHF）",
+          "legs": [
+            {
+              "from": "圣莫里茨",
+              "to": "库尔五千年罗马古城",
+              "fromCoord": [
+                46.4981,
+                9.8461
+              ],
+              "toCoord": [
+                46.8531,
+                9.5289
+              ],
+              "mode": "阿尔布拉世界遗产螺旋隧道线",
+              "duration": "2h00m",
+              "kind": "scenic",
+              "fare": "通票 0 CHF（免）",
+              "note": "二次穿行兰德瓦瑟石桥，库尔老城吃午饭"
+            },
+            {
+              "from": "库尔",
+              "to": "巴德拉加兹塔米纳地热温泉",
+              "fromCoord": [
+                46.8531,
+                9.5289
+              ],
+              "toCoord": [
+                47.0031,
+                9.503
+              ],
+              "mode": "火车 15m",
+              "duration": "15m",
+              "kind": "transit",
+              "fare": "通票交通免 + 温泉门票 42 CHF",
+              "note": "36.5℃ 天然地热温泉洗去旅途疲惫"
+            },
+            {
+              "from": "巴德拉加兹",
+              "to": "苏黎世中央站 HB",
+              "fromCoord": [
+                47.0031,
+                9.503
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "IC3 直达火车",
+              "duration": "1h05m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "直达苏黎世入住 Zurich Marriott"
+            }
           ]
         },
         {
@@ -889,9 +2543,48 @@
           "backupIds": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"
+          ],
+          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松日",
+          "costSummary": "8天通票当日现场 17 CHF/人（3人含吃住约 716 CHF）",
+          "legs": [
+            {
+              "from": "苏黎世 HB",
+              "to": "瑞士莲巧克力之家 & 老城",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.3161,
+                8.5546
+              ],
+              "mode": "轻轨往返 30m",
+              "duration": "30m",
+              "kind": "transit",
+              "fare": "交通免 + 瑞士莲 17 CHF",
+              "note": "老城闲逛+班霍夫大街收官采购"
+            },
+            {
+              "from": "次日 苏黎世 HB",
+              "to": "苏黎世机场 ZRH",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.4504,
+                8.5619
+              ],
+              "mode": "机场快线直达",
+              "duration": "10m",
+              "kind": "transit",
+              "fare": "通票 0 CHF（免）",
+              "note": "10 分钟直达航站楼"
+            }
           ]
         }
-      ]
+      ],
+      "transitTag": "7天总在途 22h00m（其中 12h+ 是三大世界遗产观景列车！暖气玻璃窗零苦行）"
     },
     {
       "id": "classic-7d",

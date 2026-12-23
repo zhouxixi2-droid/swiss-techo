@@ -2270,3 +2270,221 @@ button { cursor: pointer; }
   }
   .toast { bottom: 74px; }
 }
+
+/* ---------- Leg-by-Leg Segment Breakdown & 5-Route Comparison ---------- */
+.preset-transit-pill {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--paper-2);
+  color: var(--alpine);
+  border: 1px solid var(--line);
+}
+.compare-5-wrap {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-card);
+  overflow: hidden;
+}
+.compare-5-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.compare-5-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.compare-5-table th,
+.compare-5-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.compare-5-table th {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--paper);
+}
+.compare-5-table tbody tr {
+  cursor: pointer;
+  transition: background 0.14s;
+}
+.compare-5-table tbody tr:hover {
+  background: var(--paper-hover);
+}
+.compare-5-table tbody tr.is-active {
+  background: var(--seal-soft);
+}
+.compare-5-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.day-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 13px;
+  background: var(--paper-2);
+  border-bottom: 1px dashed var(--line);
+  font-size: 12px;
+}
+.day-summary-bar .ds-time {
+  font-weight: 600;
+  color: var(--alpine);
+}
+.day-summary-bar .ds-cost {
+  font-weight: 600;
+  color: var(--seal);
+}
+
+.legs-block {
+  padding: 10px 13px 12px;
+  background: var(--paper);
+  border-top: 1px dashed var(--line);
+}
+.legs-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.leg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.leg-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper-card);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.leg-row:hover {
+  border-color: var(--alpine);
+}
+.leg-row.active-leg {
+  border-color: var(--seal);
+  background: var(--paper-hover);
+  box-shadow: 0 0 0 2px var(--seal-soft);
+}
+.leg-main {
+  min-width: 0;
+  flex: 1;
+}
+.leg-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.leg-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.leg-kind {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.leg-kind.transit {
+  background: rgba(47, 96, 125, 0.13);
+  color: var(--alpine);
+}
+.leg-kind.scenic {
+  background: rgba(61, 107, 86, 0.14);
+  color: var(--spruce);
+}
+.leg-route-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+.leg-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.leg-meta-row .lm-dur {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--alpine);
+}
+.leg-meta-row .lm-fare {
+  font-weight: 600;
+  color: var(--seal);
+}
+.leg-note {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.leg-map-btn {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.leg-map-btn:hover,
+.leg-row.active-leg .leg-map-btn {
+  background: var(--seal);
+  color: #fff;
+  border-color: var(--seal);
+}
+@media (max-width: 640px) {
+  .leg-row {
+    flex-direction: column;
+  }
+  .leg-map-btn {
+    align-self: flex-start;
+  }
+}

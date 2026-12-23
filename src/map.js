@@ -541,12 +541,68 @@
           for (const [lat, lng] of rt.coords) {
             const [x, y] = this.project(lat, lng);
             ctx.beginPath();
-            ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+            ctx.arc(x, y, 3.6, 0, Math.PI * 2);
             ctx.fillStyle = "#fff";
             ctx.fill();
             ctx.strokeStyle = rt.color || "#b64336";
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = 1.8;
             ctx.stroke();
+          }
+
+          // Directional arrowhead at midpoint when requested
+          if (rt.arrow && rt.coords.length >= 2) {
+            const p0 = this.project(rt.coords[0][0], rt.coords[0][1]);
+            const p1 = this.project(rt.coords[rt.coords.length - 1][0], rt.coords[rt.coords.length - 1][1]);
+            const dx = p1[0] - p0[0];
+            const dy = p1[1] - p0[1];
+            const dist = Math.hypot(dx, dy);
+            if (dist > 28) {
+              const mx = (p0[0] + p1[0]) / 2;
+              const my = (p0[1] + p1[1]) / 2;
+              const ang = Math.atan2(dy, dx);
+              ctx.save();
+              ctx.translate(mx, my);
+              ctx.rotate(ang);
+              ctx.beginPath();
+              ctx.moveTo(7, 0);
+              ctx.lineTo(-5, -5.2);
+              ctx.lineTo(-5, 5.2);
+              ctx.closePath();
+              ctx.fillStyle = rt.color || "#b64336";
+              ctx.fill();
+              ctx.strokeStyle = "#fff";
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          // Floating route pill label (duration / mode / fare)
+          if (rt.label && rt.coords.length >= 2) {
+            const midIdx = Math.floor(rt.coords.length / 2);
+            const pa = this.project(rt.coords[Math.max(0, midIdx - 1)][0], rt.coords[Math.max(0, midIdx - 1)][1]);
+            const pb = this.project(rt.coords[midIdx][0], rt.coords[midIdx][1]);
+            const lx = (pa[0] + pb[0]) / 2;
+            const ly = (pa[1] + pb[1]) / 2 - (rt.labelOffsetY || 16);
+            ctx.save();
+            ctx.font = "600 11px -apple-system, 'PingFang SC', sans-serif";
+            const tw = ctx.measureText(rt.label).width;
+            const bw = tw + 14;
+            const bh = 20;
+            const bx = lx - bw / 2;
+            const by = ly - bh / 2;
+            ctx.fillStyle = "rgba(255, 253, 248, 0.96)";
+            ctx.strokeStyle = rt.color || "#b64336";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 9) : ctx.rect(bx, by, bw, bh);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#1f2937";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(rt.label, lx, ly + 0.5);
+            ctx.restore();
           }
         }
       }

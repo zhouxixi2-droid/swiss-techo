@@ -51,6 +51,7 @@
   let filterState = { tags: [], month: 0, region: "" };
   let shopFilter = { city: "", cat: "全部" };
   let stayFilter = { city: "", group: "全部", tier: "全部" };
+  let focusedLeg = null; // { day: number, idx: number, leg: object }
   let budgetOpts = {
     adults: 3,
     kids: 0,
@@ -1427,25 +1428,98 @@
     const featuredPresets = CFG.presets.filter((pr) => pr.featured);
     const otherPresets = CFG.presets.filter((pr) => !pr.featured);
 
+    const matchedPreset =
+      CFG.presets.find((pr) => (p.presetId && pr.id === p.presetId) || pr.name === p.name) || null;
+    if (matchedPreset && Array.isArray(matchedPreset.daysPlan) && p.schedule.length) {
+      p.schedule.forEach((d) => {
+        const pd = matchedPreset.daysPlan.find((x) => x.day === d.day);
+        if (pd) {
+          if (!d.legs && Array.isArray(pd.legs)) d.legs = pd.legs;
+          if (!d.timeSummary && pd.timeSummary) d.timeSummary = pd.timeSummary;
+          if (!d.costSummary && pd.costSummary) d.costSummary = pd.costSummary;
+        }
+      });
+    }
+
+    const compareRowsHtml = featuredPresets
+      .map((pr) => {
+        const isAct = p.name === pr.name || p.presetId === pr.id;
+        let passText = "—";
+        let totalText = "—";
+        if (global.SwissBudget) {
+          const simPlan = {
+            id: pr.id,
+            name: pr.name,
+            days: pr.days,
+            gateway: pr.gateway || "zurich",
+            schedule: (pr.daysPlan || []).map((d) => ({ day: d.day, hub: d.hub, stops: d.stops })),
+            saved: pr.spots || [],
+          };
+          const sb = global.SwissBudget.computeTripBudget({
+            plan: simPlan,
+            cfg: CFG,
+            getNode: (id) => NODES.get(id),
+            ...budgetOpts,
+            selectedPass: "",
+          });
+          passText =
+            sb.bestStrategy === "stp"
+              ? `8天通票 ${Math.round(sb.stpTotalPerAdult)} F/人`
+              : `半价卡 ${Math.round(sb.hfTotalPerAdult)} F/人`;
+          totalText = `${Math.round(sb.grandTotalChf).toLocaleString()} F (¥${Math.round(
+            sb.grandTotalChf * sb.fxRate
+          ).toLocaleString()})`;
+        }
+        return `
+          <tr class="${isAct ? "is-active" : ""}" data-load-preset="${pr.id}">
+            <td><strong>${esc(pr.badge || pr.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(pr.name.replace(/^2月/, ""))}</div></td>
+            <td>${esc(pr.transitTag || "7天舒适节奏")}</td>
+            <td style="white-space:nowrap">${passText}</td>
+            <td style="white-space:nowrap;font-weight:700">${totalText}</td>
+          </tr>
+        `;
+      })
+      .join("");
+
     const featuredHtml = featuredPresets.length
       ? `
       <div class="section-head" style="margin-top:8px">
-        <h2>★ 2月不滑雪首刷定制方案（4 选 1 一键切换）</h2>
+        <h2>★ 2月不滑雪首刷定制方案（${featuredPresets.length} 选 1 一键切换 · 含极简慢度假版）</h2>
         <small><button type="button" class="link-btn" data-nav="winter-rain-backups">☁ 查看雨雪/大雾全境备选表 →</button></small>
       </div>
       <div class="preset-strip featured-grid">
         ${featuredPresets
           .map(
             (pr) => `
-          <button type="button" class="preset-card featured-preset${p.name === pr.name ? " active" : ""}" data-load-preset="${pr.id}">
+          <button type="button" class="preset-card featured-preset${p.name === pr.name || p.presetId === pr.id ? " active" : ""}" data-load-preset="${pr.id}">
             <span class="preset-badge">${esc(pr.badge || "2月定制")}</span>
             <strong>${esc(pr.name)}</strong>
             ${pr.stayPlan ? `<div class="preset-stay">🏨 ${esc(pr.stayPlan)}</div>` : ""}
+            ${pr.transitTag ? `<div class="preset-transit-pill">⏱ ${esc(pr.transitTag)}</div>` : ""}
             <p>${esc(pr.desc)}</p>
           </button>
         `
           )
           .join("")}
+      </div>
+      <div class="compare-5-wrap" data-noswipe="1">
+        <div class="compare-5-head">
+          <span>📊 5 套 2 月方案车程拆解与预算一眼对比（点击任意行一键切换）</span>
+          <small style="font-weight:400;color:var(--muted)">按当前 ${budgetOpts.adults} 成人 / ${budgetOpts.hotelRooms} 间房实时核算</small>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="compare-5-table">
+            <thead>
+              <tr>
+                <th>方案选项</th>
+                <th>⏱ 纯赶路 vs 观景时长拆解</th>
+                <th>🏆 推荐铁路卡</th>
+                <th>💰 全员预估（含住吃）</th>
+              </tr>
+            </thead>
+            <tbody>${compareRowsHtml}</tbody>
+          </table>
+        </div>
       </div>
     `
       : "";
@@ -1532,6 +1606,60 @@
                </div>`
             : "";
 
+          const daySummaryBar =
+            d.timeSummary || d.costSummary
+              ? `<div class="day-summary-bar">
+                   ${d.timeSummary ? `<span class="ds-time">⏱ ${esc(d.timeSummary)}</span>` : ""}
+                   ${d.costSummary ? `<span class="ds-cost">💰 ${esc(d.costSummary)}</span>` : ""}
+                 </div>`
+              : "";
+
+          const legsHtml =
+            Array.isArray(d.legs) && d.legs.length
+              ? `<div class="legs-block">
+                   <div class="legs-block-head">
+                     <span>🚉 DAY ${d.day} 逐段车程、换乘与花费明细（共 ${d.legs.length} 段）</span>
+                     <span style="display:inline-flex;gap:8px;align-items:center">
+                       ${
+                         focusedLeg && focusedLeg.day === d.day
+                           ? `<button type="button" class="link-btn" data-clear-leg="1">✕ 取消单段高亮</button>`
+                           : ""
+                       }
+                       <button type="button" class="link-btn" data-select-day="${d.day}">🗺 左图看本日全部 ${d.legs.length} 段</button>
+                     </span>
+                   </div>
+                   <div class="leg-list">
+                     ${d.legs
+                       .map((lg, lIdx) => {
+                         const isLegAct = focusedLeg && focusedLeg.day === d.day && focusedLeg.idx === lIdx;
+                         const kCls = lg.kind === "scenic" ? "scenic" : "transit";
+                         const kLbl = lg.kind === "scenic" ? "✨ 观景体验" : "🚆 纯赶路";
+                         return `
+                           <div class="leg-row${isLegAct ? " active-leg" : ""}">
+                             <div class="leg-main">
+                               <div class="leg-top">
+                                 <span class="leg-num">${lIdx + 1}</span>
+                                 <span class="leg-kind ${kCls}">${kLbl}</span>
+                                 <span class="leg-route-title">${esc(lg.from)} → ${esc(lg.to)}</span>
+                               </div>
+                               <div class="leg-meta-row">
+                                 <span>🚊 ${esc(lg.mode)}</span>
+                                 <span class="lm-dur">⏱ ${esc(lg.duration)}</span>
+                                 <span class="lm-fare">🎫 ${esc(lg.fare)}</span>
+                               </div>
+                               ${lg.note ? `<div class="leg-note">${esc(lg.note)}</div>` : ""}
+                             </div>
+                             <button type="button" class="leg-map-btn" data-focus-leg="${d.day}:${lIdx}">
+                               ${isLegAct ? "✓ 已在左图标出" : "⌖ 地图标出本段"}
+                             </button>
+                           </div>
+                         `;
+                       })
+                       .join("")}
+                   </div>
+                 </div>`
+              : "";
+
           return `
             <div class="day-card${isSel ? " active-day" : ""}">
               <div class="day-head" data-select-day="${d.day}" title="点击在左侧地图仅高亮这一天的路线">
@@ -1540,12 +1668,12 @@
                   <strong>建议落脚：${esc(d.hub)}</strong>
                 </div>
                 <div class="day-meta">
-                  游玩 ${global.SwissUtils.formatMin(stats.visitMin)} · 交通约 ${global.SwissUtils.formatMin(
-            stats.transitMin
-          )} · ${isSel ? "地图单日聚焦中" : "点此地图聚焦"}
+                  ${d.timeSummary ? esc(d.timeSummary) : `游玩 ${global.SwissUtils.formatMin(stats.visitMin)} · 交通约 ${global.SwissUtils.formatMin(stats.transitMin)}`} · ${isSel ? "地图单日聚焦中" : "点此地图聚焦"}
                 </div>
               </div>
+              ${daySummaryBar}
               <div class="day-stops">${stopsHtml}</div>
+              ${legsHtml}
               ${rainBox}
             </div>
           `;
@@ -1669,6 +1797,90 @@
         ? [{ day: 1, stops: p.saved }]
         : [];
       const dayPalette = ["#b64336", "#2f607d", "#3d6b56", "#b87433", "#7c5a85", "#2e6a6e", "#9e3b33"];
+
+      // Hydrate legs from preset if needed for map sync
+      const mp = CFG.presets.find((pr) => (p.presetId && pr.id === p.presetId) || pr.name === p.name);
+      if (mp && Array.isArray(mp.daysPlan)) {
+        schedule.forEach((d) => {
+          const pd = mp.daysPlan.find((x) => x.day === d.day);
+          if (pd && !d.legs && Array.isArray(pd.legs)) d.legs = pd.legs;
+        });
+      }
+
+      // Single-leg map focus mode (when user clicks "⌖ 地图标出本段")
+      if (focusedLeg && focusedLeg.leg && focusedLeg.leg.fromCoord && focusedLeg.leg.toCoord) {
+        const lg = focusedLeg.leg;
+        const isScenic = lg.kind === "scenic";
+        const col = isScenic ? "#1f7a55" : "#b64336";
+        const routes = [];
+        const markers = [];
+
+        // Show other legs of same day subtly in background
+        const dayObj = schedule.find((d) => d.day === focusedLeg.day);
+        if (dayObj && Array.isArray(dayObj.legs)) {
+          dayObj.legs.forEach((other, oIdx) => {
+            if (oIdx === focusedLeg.idx || !other.fromCoord || !other.toCoord) return;
+            routes.push({
+              id: `bg-leg-${oIdx}`,
+              coords: [other.fromCoord, other.toCoord],
+              color: "#6b7280",
+              active: false,
+              dashed: true,
+            });
+          });
+        }
+
+        // Focused leg with directional arrow & duration/mode/fare pill
+        routes.push({
+          id: `focus-leg-${focusedLeg.day}-${focusedLeg.idx}`,
+          coords: [lg.fromCoord, lg.toCoord],
+          color: col,
+          active: true,
+          dashed: isScenic,
+          arrow: true,
+          label: `D${focusedLeg.day}第${focusedLeg.idx + 1}段 · ${lg.duration} · ${lg.mode}`,
+          labelOffsetY: 18,
+        });
+
+        markers.push(
+          {
+            id: `leg-from-${focusedLeg.day}-${focusedLeg.idx}`,
+            name: `起点：${lg.from}`,
+            shortName: `起·${lg.from}`,
+            sub: `${lg.mode} · ${lg.duration} · ${lg.fare}`,
+            lat: lg.fromCoord[0],
+            lng: lg.fromCoord[1],
+            color: col,
+            num: "起",
+            active: true,
+            saved: true,
+          },
+          {
+            id: `leg-to-${focusedLeg.day}-${focusedLeg.idx}`,
+            name: `终点：${lg.to}`,
+            shortName: `终·${lg.to}`,
+            sub: lg.note || `${lg.duration} · ${lg.fare}`,
+            lat: lg.toCoord[0],
+            lng: lg.toCoord[1],
+            color: col,
+            num: "终",
+            active: true,
+            saved: true,
+          }
+        );
+
+        map.setData({ markers, routes });
+        if (
+          Math.abs(lg.fromCoord[0] - lg.toCoord[0]) < 0.01 &&
+          Math.abs(lg.fromCoord[1] - lg.toCoord[1]) < 0.01
+        ) {
+          map.flyTo(lg.fromCoord[0], lg.fromCoord[1], 13.0, true);
+        } else {
+          map.fitPoints([lg.fromCoord, lg.toCoord], 90, 12.2, true);
+        }
+        return;
+      }
+
       const activeDays = p.selectedDay ? schedule.filter((d) => d.day === p.selectedDay) : schedule;
       const markers = [];
       const routes = [];
@@ -1676,6 +1888,53 @@
 
       activeDays.forEach((d) => {
         const col = dayPalette[(d.day - 1) % dayPalette.length];
+
+        // When focusing a single day that has structured legs, draw every individual leg with label & arrow!
+        if (p.selectedDay && Array.isArray(d.legs) && d.legs.length) {
+          d.legs.forEach((lg, lIdx) => {
+            if (!lg.fromCoord || !lg.toCoord) return;
+            const lCol = lg.kind === "scenic" ? "#1f7a55" : "#2f607d";
+            routes.push({
+              id: `d${d.day}-leg-${lIdx}`,
+              coords: [lg.fromCoord, lg.toCoord],
+              color: lCol,
+              active: true,
+              dashed: lg.kind === "scenic",
+              arrow: true,
+              label: `①②③④⑤`[lIdx] + ` ${lg.duration}`,
+              labelOffsetY: lIdx % 2 === 0 ? 15 : -15,
+            });
+            fitPts.push(lg.fromCoord, lg.toCoord);
+            markers.push({
+              id: `d${d.day}-lp-${lIdx}-a`,
+              name: `${lg.from} → ${lg.to}`,
+              shortName: `${lIdx + 1}·${lg.from.slice(0, 6)}`,
+              sub: `${lg.mode} · ${lg.duration} · ${lg.fare}`,
+              lat: lg.fromCoord[0],
+              lng: lg.fromCoord[1],
+              color: lCol,
+              num: lIdx + 1,
+              active: true,
+              saved: true,
+            });
+            if (lIdx === d.legs.length - 1) {
+              markers.push({
+                id: `d${d.day}-lp-${lIdx}-b`,
+                name: lg.to,
+                shortName: `终·${lg.to.slice(0, 6)}`,
+                sub: lg.note || lg.fare,
+                lat: lg.toCoord[0],
+                lng: lg.toCoord[1],
+                color: lCol,
+                num: "终",
+                active: true,
+                saved: true,
+              });
+            }
+          });
+          return;
+        }
+
         const coords = [];
         d.stops.forEach((id, idx) => {
           const n = NODES.get(id);
@@ -1702,7 +1961,7 @@
       });
 
       map.setData({ markers, routes });
-      if (fitPts.length) map.fitPoints(fitPts, 64, 11.4, true);
+      if (fitPts.length) map.fitPoints(fitPts, 68, 11.6, true);
       else map.flyTo(CFG.defaultCenter[0], CFG.defaultCenter[1], CFG.defaultZoom, true);
       return;
     }
@@ -2613,6 +2872,7 @@
       // Planner actions
       const switchPlan = e.target.closest("[data-switch-plan]");
       if (switchPlan) {
+        focusedLeg = null;
         planner.switchPlan(switchPlan.dataset.switchPlan);
         navigate("plan", { skipHash: true });
         return;
@@ -2645,6 +2905,7 @@
       if (presetBtn) {
         const pr = CFG.presets.find((x) => x.id === presetBtn.dataset.loadPreset);
         if (pr) {
+          focusedLeg = null;
           planner.loadPreset(pr);
           showToast(`已载入并排程：${pr.name}`);
           navigate("plan", { skipHash: true });
@@ -2657,14 +2918,47 @@
           showToast("请先收藏至少 1 个地点，或载入下方官方预设路线");
           return;
         }
+        focusedLeg = null;
         planner.autoSchedule(true);
         showToast("已按瑞士地理聚类与最短路径重排多日行程");
         navigate("plan", { skipHash: true });
         return;
       }
 
+      const focusLegBtn = e.target.closest("[data-focus-leg]");
+      if (focusLegBtn) {
+        const [dNum, lIdx] = focusLegBtn.dataset.focusLeg.split(":").map(Number);
+        if (focusedLeg && focusedLeg.day === dNum && focusedLeg.idx === lIdx) {
+          focusedLeg = null;
+        } else {
+          const activeP = planner.getActive();
+          const dayObj = (activeP.schedule || []).find((x) => x.day === dNum);
+          let lg = dayObj && Array.isArray(dayObj.legs) ? dayObj.legs[lIdx] : null;
+          if (!lg) {
+            const mp = CFG.presets.find(
+              (pr) => (activeP.presetId && pr.id === activeP.presetId) || pr.name === activeP.name
+            );
+            const pd = mp && mp.daysPlan ? mp.daysPlan.find((x) => x.day === dNum) : null;
+            lg = pd && Array.isArray(pd.legs) ? pd.legs[lIdx] : null;
+          }
+          if (lg) {
+            focusedLeg = { day: dNum, idx: lIdx, leg: lg };
+            showToast(`左图已标出 D${dNum} 第${lIdx + 1}段：${lg.from} → ${lg.to}（${lg.duration}）`);
+          }
+        }
+        navigate("plan", { skipHash: true });
+        return;
+      }
+
+      if (e.target.closest("[data-clear-leg]")) {
+        focusedLeg = null;
+        navigate("plan", { skipHash: true });
+        return;
+      }
+
       const selDay = e.target.closest("[data-select-day]");
       if (selDay) {
+        focusedLeg = null;
         planner.setSelectedDay(Number(selDay.dataset.selectDay));
         navigate("plan", { skipHash: true });
         return;
@@ -2930,6 +3224,14 @@
                 return;
               }
             }
+          }
+          if (id && (id.startsWith("leg-") || /^d\d+-lp-/.test(id))) {
+            const m = (map.markers || []).find((x) => x.id === id);
+            if (m) {
+              map.flyTo(m.lat, m.lng, 12.6, true);
+              showToast(`${m.name}${m.sub ? " · " + m.sub : ""}`);
+            }
+            return;
           }
           navigate(id);
         },
