@@ -135,9 +135,221 @@
           "url": "https://fr.deltapark.ch/packages/package-3-fur-2",
           "terms": "另有冬季套餐双人房2晚CHF 1,082起，含半膳及Stockhorn项目，不能与3住2付叠加，也不自动覆盖第4晚。"
         }
+      },
+      {
+        "id": "htl-thun-spedition",
+        "name": "Hotel Spedition Thun",
+        "group": "Local",
+        "brand": "Design Hotels成员 · Bonvoy待遇另核",
+        "area": "Gewerbestrasse 4 · Thun市区，非Spiez；站至酒店步行请查导航",
+        "lat": null,
+        "lng": null,
+        "priceChf": null,
+        "pointsHint": "Design Hotels Community Deal · 登录查询",
+        "priceStatus": "优惠入口已核；2027-02指定日期两房/三成人报价待查",
+        "occupancyNote": "官网双人房19㎡，Junior Suite21㎡且部分需走楼梯；不以套房名称保证三成人。优先查双人房＋单人房，或书面确认成人加床。",
+        "why": "历史仓储建筑改造的城市精品酒店，开放式厨房和木梁设计；作为Thun住宿替换候选，偏设计与餐饮，不作为湖景泳池SPA酒店。",
+        "tips": "酒店有客房与公寓两个预订入口；核对是否同一建筑、早餐和入住手续。Design Hotels成员身份已核，尚未确认Bonvoy参与及本优惠的白金待遇，不预设升级或早餐。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "Design Hotels成员、Thun地址及官网房型核实；Bonvoy参与和指定日期房价未确认",
+          "url": "https://www.designhotels.com/8865/"
+        },
+        "priceEstimate": {
+          "lowChf": 180,
+          "highChf": 320,
+          "checkedAt": "2026-12-30",
+          "kind": "manual-planning",
+          "unit": "room-night",
+          "reference": "官网及Design Hotels页面未给可核的固定CHF起价；180–320为人工规划预留，不是平台观测价格或折后报价。",
+          "url": "https://speditionthun.ch/hotel",
+          "terms": "优惠比例、适用房型、早餐、预付与取消条件以登录后所选日期的Community Deal房价条款为准；不再把折扣乘到已打折价格上。"
+        },
+        "offers": [
+          {
+            "title": "Design Hotels · Community Deal",
+            "text": "Design Hotels瑞士目录已在Spedition卡片标注Community Deal。登录Community后查2/4–2/7或2/4–2/8，选择“Design Hotels - Community Deal”房价。全站“最高50%”不代表本酒店或本次日期有五折；具体折扣/有效期/库存未确认。",
+            "url": "https://www.designhotels.com/destination-guides/switzerland/"
+          },
+          {
+            "title": "Community优惠规则",
+            "text": "官网说明折扣已含在最终显示价格中；各酒店有独立条件且视库存。注册Community含订阅新闻邮件，是否加入由你决定；本网站不代注册。",
+            "url": "https://www.designhotels.com/deals/"
+          }
+        ]
       }
     ],
-    "restaurants": []
+    "restaurants": [
+      {
+        "id": "eat-spiez-krone",
+        "name": "Restaurant Krone Spiez",
+        "area": "Spiez · Seestrasse 28",
+        "tier": "地道正餐",
+        "priceChf": null,
+        "priceEstimate": {
+          "lowChf": 35,
+          "highChf": 55,
+          "scope": "人均一餐；Café为咖啡/简餐，均不含高价酒水",
+          "kind": "manual-planning"
+        },
+        "dishes": "Cordon Bleu、奶酪Fondue；午间日餐按当天菜单",
+        "why": "适合第一次尝试瑞士家常菜，放在抵达日或湖区休息日。",
+        "hours": "周一至六11:30–15:00、17:30–22:30；周日及假日11:30–20:30。餐厅营业时段不保证厨房全程接单。",
+        "tips": "官网写明Fondue全年提供；信用卡CHF20起，不收Amex。三人周末晚餐建议订位。",
+        "lat": null,
+        "lng": null,
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网地址/菜系/营业提示已核；预算区间为人工预留，二月临时休假另核",
+          "url": "https://www.krone-spiez.ch/restaurant-krone-spiez/"
+        }
+      },
+      {
+        "id": "eat-spiez-riviera",
+        "name": "Riviera by Elio",
+        "area": "Spiez · Seestrasse 67 · 湖湾码头旁",
+        "tier": "地道正餐",
+        "priceChf": null,
+        "priceEstimate": {
+          "lowChf": 35,
+          "highChf": 60,
+          "scope": "人均一餐；Café为咖啡/简餐，均不含高价酒水",
+          "kind": "manual-planning"
+        },
+        "dishes": "Pizza、Pasta、季节鱼类（按当天菜单）",
+        "why": "进山回来想吃意面或披萨的湖湾备选；二月以内用餐为主。",
+        "hours": "10月至3月每天10:00–23:00；厨房11:30–21:30，13:30–17:30只供应下午小菜单。",
+        "tips": "下午到店不要默认可点完整正餐；周末提前订室内座。",
+        "lat": null,
+        "lng": null,
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网地址/菜系/营业提示已核；预算区间为人工预留，二月临时休假另核",
+          "url": "https://riviera-spiez.ch/menue/"
+        }
+      },
+      {
+        "id": "eat-spiez-eden-belle",
+        "name": "Restaurant Belle Epoque · Eden",
+        "area": "Spiez · Seestrasse 58 · Eden酒店内",
+        "tier": "景观/名店",
+        "priceChf": null,
+        "priceEstimate": {
+          "lowChf": 75,
+          "highChf": 120,
+          "scope": "人均一餐；Café为咖啡/简餐，均不含高价酒水",
+          "kind": "manual-planning"
+        },
+        "dishes": "精致季节菜或套餐，按当天菜单选择",
+        "why": "留一晚在酒店认真吃饭的选项；雨雪时可减少另找餐厅的步行。",
+        "hours": "午餐12:00–14:00、最后点单13:45；晚餐18:30–22:00、最后点单21:00。官网要求预约。",
+        "tips": "官网目前标湖畔露台与Veranda关闭；二月不承诺露台用餐。若房价含晚餐，先核是否已包含，避免重复花费。",
+        "lat": 46.6894739791,
+        "lng": 7.679818316,
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网地址/菜系/营业提示已核；预算区间为人工预留，二月临时休假另核",
+          "url": "https://www.eden-spiez.ch/en/restaurants-bars"
+        }
+      },
+      {
+        "id": "eat-spiez-bellevue-cafe",
+        "name": "la belle vue Café",
+        "area": "Spiez · Seestrasse 36",
+        "tier": "高性价比",
+        "priceChf": null,
+        "priceEstimate": {
+          "lowChf": 15,
+          "highChf": 30,
+          "scope": "人均一餐；Café为咖啡/简餐，均不含高价酒水",
+          "kind": "manual-planning"
+        },
+        "dishes": "咖啡、蛋糕、早餐或Brunch（以当日供应为准）",
+        "why": "作为湖区慢游或下雨时的咖啡休息点；不是晚餐备选。",
+        "hours": "周一至六08:00–15:30；周日仅上午营业，具体收档时间须询问。",
+        "tips": "官网周日团体Brunch需7人起，不能据此给3人承诺周日Brunch；普通早餐/咖啡另问。",
+        "lat": null,
+        "lng": null,
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网地址/菜系/营业提示已核；预算区间为人工预留，二月临时休假另核",
+          "url": "https://www.labellevuespiez.ch/oeffnungszeiten-cafe"
+        }
+      },
+      {
+        "id": "eat-thun-spedition",
+        "name": "Restaurant Spedition",
+        "area": "Thun · Gewerbestrasse 4",
+        "tier": "景观/名店",
+        "priceChf": null,
+        "priceEstimate": {
+          "lowChf": 55,
+          "highChf": 90,
+          "scope": "人均一餐；Café为咖啡/简餐，均不含高价酒水",
+          "kind": "manual-planning"
+        },
+        "dishes": "熟成牛肉、鱼或素食；当季菜单为准",
+        "why": "开放厨房与历史仓储空间，适合Thun老城日的较正式晚餐。",
+        "hours": "官网顶部列周二至六07:00–23:00、晚餐菜单17:30起；周一午餐11:30–14:00、周日Brunch10:30–14:00；周日/周一晚餐关闭。",
+        "tips": "2026-10菜单例：220g熟成牛排CHF56、日汤12；并非2027二月保证价。官网下部旧文称每日晚餐，与顶部冲突，按较严格顶部时段，预约时再核。2/7与2/8晚餐选别家。",
+        "lat": null,
+        "lng": null,
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网地址/菜系/营业提示已核；预算区间为人工预留，二月临时休假另核",
+          "url": "https://speditionthun.ch/restaurant"
+        }
+      },
+      {
+        "id": "eat-thun-waisenhaus",
+        "name": "Ristorante Waisenhaus",
+        "area": "Thun · Bälliz 61 · 阿勒河水闸旁",
+        "tier": "地道正餐",
+        "priceChf": null,
+        "priceEstimate": {
+          "lowChf": 40,
+          "highChf": 65,
+          "scope": "人均一餐；Café为咖啡/简餐，均不含高价酒水",
+          "kind": "manual-planning"
+        },
+        "dishes": "手工Pasta、蒜香虾或意式牛肉料理",
+        "why": "Thun老城散步后吃意大利菜；可作为Spedition周日晚餐替代，订位再确认。",
+        "hours": "周一至六热食11:30–14:00及17:30–21:30（周三/六早段菜单另核）；周日热食列11:30–21:00。",
+        "tips": "冬天优先订室内，不以河岸露台为保证；关门与厨房末单时间不同。",
+        "lat": null,
+        "lng": null,
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网地址/菜系/营业提示已核；预算区间为人工预留，二月临时休假另核",
+          "url": "https://bindella.ch/restaurants/waisenhaus"
+        }
+      },
+      {
+        "id": "eat-thun-dampfschiff",
+        "name": "Restaurant Dampfschiff",
+        "area": "Thun · Hofstettenstrasse 20 · 河畔",
+        "tier": "地道正餐",
+        "priceChf": null,
+        "priceEstimate": {
+          "lowChf": 45,
+          "highChf": 75,
+          "scope": "人均一餐；Café为咖啡/简餐，均不含高价酒水",
+          "kind": "manual-planning"
+        },
+        "dishes": "当日季节主菜；按新团队菜单挑选",
+        "why": "历史河畔餐厅，适合Thun步行日顺路用餐。",
+        "hours": "官网2026年11月换新团队重开；常规时段排版需临行/预约时再次核实，不沿用旧团队时间。",
+        "tips": "现查有餐厅和订位入口，但二月休假未确认。不要专程从Spiez跨城只为吃这家。",
+        "lat": null,
+        "lng": null,
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网地址/菜系/营业提示已核；预算区间为人工预留，二月临时休假另核",
+          "url": "https://www.dampfschiff-thun.ch/"
+        }
+      }
+    ],
+    "diningNote": "Spiez留作住宿地晚餐：Krone吃瑞士家常、Riviera吃意式、Eden安排正式一餐，la belle vue只做早午咖啡。Thun老城日再选Spedition/Waisenhaus/Dampfschiff，不每天往返两个城市吃饭。周日2/7、周一2/8 Spedition不排晚餐，优先询问Krone、Riviera或Waisenhaus。山区日留足回湖区车程，订位不要早于可确认返程。预算区间是每餐人工预留，不会自动叠加到全程餐饮预算；早餐/半膳若已含在房价里需相应调低预算。"
   },
   {
     "id": "zurich",

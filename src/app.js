@@ -668,6 +668,7 @@
             ${h.priceEstimate ? `<span class="price-tag">人工预算区间见下方</span>` : h.priceChf ? `<span class="price-tag">预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）</span>` : `<span class="price-tag">指定日期三成人/两房待报价</span>`}
             ${h.pointsHint ? `<span class="pts-tag" style="margin-top:0">${esc(h.pointsHint)}</span>` : ""}
           </div>
+          ${(h.offers||[]).map(o=>`<div class="hotel-prices"><strong>${esc(o.title)}</strong><p>${esc(o.text)}</p><a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">查优惠与条件 ↗</a></div>`).join("")}
           ${renderHotelPrices(h)}
           <p class="shop-why" style="margin-top:7px">${esc(h.why)}</p>
           <p class="hotel-verification">${esc(h.occupancyNote || "三成人入住须按可售房型和酒店书面确认，不以会员升级作为保证。")}</p>
@@ -685,7 +686,7 @@
   }
 
   function renderRestaurantCard(r, cityLabel) {
-    const coordUrl = `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`;
+    const coordUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+(r.area||"Switzerland"))}`;
     return `
       <article class="shop-card" data-hover-pin="${r.id}">
         <div>
@@ -694,15 +695,18 @@
               <h4 class="shop-name">${esc(r.name)}</h4>
               <div class="shop-area">${cityLabel ? esc(cityLabel) + " · " : ""}${esc(r.area || "")}</div>
             </div>
-            <span class="price-tag">人均 ~${r.priceChf || 40} CHF</span>
+            <span class="price-tag">${r.priceEstimate?`人均预算 CHF ${r.priceEstimate.lowChf}–${r.priceEstimate.highChf}`:`人均 ~${r.priceChf || 40} CHF`}</span>
           </div>
-          <div class="shop-must" style="margin-top:7px"><strong>必点招牌（${esc(r.tier)}）：</strong>${esc(r.dishes)}</div>
+          <div class="shop-must" style="margin-top:7px"><strong>点菜参考（${esc(r.tier)}）：</strong>${esc(r.dishes)}</div>
           <p class="shop-why" style="margin-top:7px">${esc(r.why)}</p>
+          ${r.priceEstimate?`<p class="hotel-verification">人工规划预留，非菜单报价；${esc(r.priceEstimate.scope)}。</p>`:""}
+          ${r.hours?`<p class="hotel-verification"><strong>营业与厨房：</strong>${esc(r.hours)}</p>`:""}
+          ${r.verification?`<small>${esc(r.verification.status)} · ${esc(r.verification.checkedAt)} <a href="${esc(r.verification.url)}" target="_blank" rel="noopener noreferrer">官网菜单 / 订位 ↗</a></small>`:""}
         </div>
         <div class="shop-foot">
           <span>${esc(r.tips || "")}</span>
           <span style="display:inline-flex;gap:6px;flex-shrink:0">
-            <button type="button" class="link-btn" data-fly-shop="${r.lat},${r.lng},${esc(r.name)}">⌖ 地图</button>
+            ${Number.isFinite(r.lat)&&Number.isFinite(r.lng)?`<button type="button" class="link-btn" data-fly-shop="${r.lat},${r.lng},${esc(r.name)}">⌖ 地图</button>`:""}
             <a class="link-btn" href="${esc(coordUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📍 导航</a>
           </span>
         </div>
@@ -714,8 +718,8 @@
     const groups = matchStaysForNode(node);
     if (!groups.length) return "";
     const first = groups[0];
-    const hotels = groups.flatMap((g) => (g.hotels || []).map((h) => ({ ...h, _city: g.city }))).slice(0, 4);
-    const rests = groups.flatMap((g) => (g.restaurants || []).map((r) => ({ ...r, _city: g.city }))).slice(0, 4);
+    const hotels = groups.flatMap((g) => (g.hotels || []).map((h) => ({ ...h, _city: g.city }))).slice(0, 7);
+    const rests = groups.flatMap((g) => (g.restaurants || []).map((r) => ({ ...r, _city: g.city }))).slice(0, 7);
     const cityTitle = groups.map((g) => g.city).join(" / ");
     return `
       <section class="shops-block">
@@ -782,6 +786,7 @@
               <small><button type="button" class="link-btn" data-nav="plan">去算住宿餐饮总预算 →</button></small>
             </div>
             ${cg.chainNote ? `<div class="shops-area-tip"><strong>万豪 / 希尔顿选房贴士：</strong>${esc(cg.chainNote)}</div>` : ""}
+            ${cg.diningNote ? `<div class="shops-area-tip"><strong>湖区吃饭怎么选：</strong>${esc(cg.diningNote)}</div>` : ""}
             ${hs.length ? `<div class="filter-group-title">🏨 精选酒店（${hs.length} 家）</div><div class="shops-grid" style="margin-bottom:14px">${hs.map((h) => renderHotelCard(h, "")).join("")}</div>` : ""}
             ${rs.length ? `<div class="filter-group-title">🍽 精选餐厅（${rs.length} 家）</div><div class="shops-grid">${rs.map((r) => renderRestaurantCard(r, "")).join("")}</div>` : ""}
           </section>
@@ -823,7 +828,7 @@
   }
   function renderLakeBaseReview() {
     const r=CFG.planOptions?.lakeBaseReview;if(!r)return "";
-    return `<section class="review-box"><h2>${esc(r.title)}</h2><p>${esc(r.recommendation)}</p><p>${esc(r.tradeoff)}</p><button type="button" class="btn" data-nav="stays/thun-spiez">比较Thun / Spiez四家酒店</button><details><summary>站距、三成人与冬季限制</summary><ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><ul>${r.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join('')}</ul></details></section>`;
+    return `<section class="review-box"><h2>${esc(r.title)}</h2><p>${esc(r.recommendation)}</p><p>${esc(r.tradeoff)}</p><button type="button" class="btn" data-nav="stays/thun-spiez">比较Thun / Spiez酒店与餐厅</button><details><summary>站距、三成人与冬季限制</summary><ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><ul>${r.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join('')}</ul></details></section>`;
   }
   function renderTripOptions(plan, rows) {
     const refs=CFG.routeFamilies.map(f=>familyPreset(f,plan));
@@ -2062,12 +2067,13 @@
         }
         for (const r of cg.restaurants || []) {
           if (stayFilter.tier !== "全部" && r.tier !== stayFilter.tier) continue;
+          if(!Number.isFinite(r.lat)||!Number.isFinite(r.lng))continue;
           fitPts.push([r.lat, r.lng]);
           markers.push({
             id: r.id,
             name: r.name,
             shortName: r.name.split("（")[0].slice(0, 9),
-            sub: `${cg.city} · ${r.tier} · 人均~${r.priceChf} CHF`,
+            sub: `${cg.city} · ${r.tier} · ${r.priceEstimate?`人均预算${r.priceEstimate.lowChf}–${r.priceEstimate.highChf}`:`人均~${r.priceChf}`} CHF`,
             lat: r.lat,
             lng: r.lng,
             color: "#b87433",
@@ -2535,7 +2541,7 @@
             score: r.name.toLowerCase().includes(query) ? 2 : 1,
             nav: `stays/${cg.id}`,
             title: r.name,
-            sub: `${cg.city} · 人均~${r.priceChf} CHF · ${r.dishes}`,
+            sub: `${cg.city} · ${r.priceEstimate?`人均预算${r.priceEstimate.lowChf}–${r.priceEstimate.highChf}`:`人均~${r.priceChf}`} CHF · ${r.dishes}`,
             kind: "餐厅",
           });
         }
@@ -3289,7 +3295,7 @@
             for (const cg of STAYS_DINING) {
               const found = [...(cg.hotels || []), ...(cg.restaurants || [])].find((x) => x.id === id);
               if (found) {
-                map.flyTo(found.lat, found.lng, 15.0, true);
+                if(Number.isFinite(found.lat)&&Number.isFinite(found.lng))map.flyTo(found.lat, found.lng, 15.0, true);
                 showToast(`${found.name} · ${found.priceChf?`预算参考 ${found.priceChf} CHF`:'指定日期待报价'}`);
                 return;
               }

@@ -28547,14 +28547,15 @@
     ],
     "lakeBaseReview": {
       "title": "先选湖区酒店，再选路线",
-      "recommendation": "我倾向先比较Spiez的Eden与Belvédère：更接近你想换酒店的湖景/SPA方向。Thun的Aare更偏城市与车站便利。Deltapark在Gwatt，属于额外接驳的酒店度假分支；不是Thun站边。",
+      "recommendation": "我倾向先比较Spiez的Eden与Belvédère：更接近你想换酒店的湖景/SPA方向。Thun的Aare更偏城市与车站便利。Deltapark在Gwatt，属于额外接驳的酒店度假分支；不是Thun站边。 Thun增加Spedition：Design Hotels成员及Community Deal入口已核；和Aare一起比较城市精品体验，具体Bonvoy待遇另核。",
       "tradeoff": "住宿升级不等于交通升级：Spiez/Thun去少女峰地区都要多一段到因特拉肯的往返。下方分支已经加这段铁路；Thun默认站边酒店，Deltapark的公交和步行另补。所有普通铁路金额、通勤时长为规划预留，非已核2027具体车次或实时报价。",
       "notes": [
         "Spiez站到Eden官网约8分钟、Belvédère约10分钟；回站有坡，酒店接站需提前预约。",
         "Eden部分房间开放浴室，三成人注意私密性；官网儿童加床条款不是第三成人入住保证。",
         "Deltapark的Deltaverde Thai餐厅2027-01-03至02-12休业；室外池部分喷嘴当前受限，临行核设施。",
         "不照搬酒店套餐推荐的Niesen冬季登山：Niesenbahn官方冬休至2027-04-23。",
-        "改选Thun/Spiez后，原有万豪/希尔顿偏好按实际酒店参与情况另查，不在预算中预设权益。"
+        "改选Thun/Spiez后，原有万豪/希尔顿偏好按实际酒店参与情况另查，不在预算中预设权益。",
+        "Spedition在Thun，不是Spiez；19㎡双人房、21㎡Junior Suite不保证3成人，先查双人＋单人或获准成人加床。Community Deal具体折扣和指定日期库存未确认。"
       ],
       "sources": [
         {
@@ -28592,6 +28593,10 @@
         {
           "title": "卓别林2027开放时间",
           "url": "https://www.chaplinsworld.com/practical-information"
+        },
+        {
+          "title": "Spedition · Design Hotels官方页",
+          "url": "https://www.designhotels.com/8865/"
         }
       ]
     }
