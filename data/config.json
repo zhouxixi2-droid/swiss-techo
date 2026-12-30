@@ -28779,5 +28779,8 @@
       ],
       "defaultPresetId": "feb-lake-riviera-spiez-first-castle"
     }
-  ]
+  ],
+  "hotelRates": {
+    "endpoint": ""
+  }
 }

@@ -20,8 +20,8 @@
         "group": "Local",
         "brand": "独立渠道候选 · 不预设会员权益",
         "priceChf": null,
-        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
-        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "pointsHint": "人工预算区间 · 按两间房保守预留 · 不自动计会员优惠",
+        "priceStatus": "公开起价已核对；区间为人工预算预留，非2027-02指定日期报价",
         "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
         "id": "htl-spiez-eden",
         "name": "Hotel Eden Spiez",
@@ -34,14 +34,24 @@
           "checkedAt": "2026-12-30",
           "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
           "url": "https://www.eden-spiez.ch/en/getting-there"
+        },
+        "priceEstimate": {
+          "lowChf": 280,
+          "highChf": 450,
+          "checkedAt": "2026-12-30",
+          "kind": "manual-planning",
+          "unit": "room-night",
+          "reference": "瑞士旅游局列双人房含VAT CHF 279/间/晚起；并非指定日期可售房价。",
+          "url": "https://www.myswitzerland.com/en-ch/accommodations/hotel-eden-spiez/",
+          "terms": "基础房、景观及取消条件会改变价格；早餐与SPA按实际房价确认。"
         }
       },
       {
         "group": "Local",
         "brand": "独立渠道候选 · 不预设会员权益",
         "priceChf": null,
-        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
-        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "pointsHint": "人工预算区间 · 按两间房保守预留 · 不自动计会员优惠",
+        "priceStatus": "公开起价已核对；区间为人工预算预留，非2027-02指定日期报价",
         "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
         "id": "htl-spiez-belvedere",
         "name": "Belvédère Strandhotel Spiez",
@@ -54,14 +64,24 @@
           "checkedAt": "2026-12-30",
           "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
           "url": "https://en.belvedere-spiez.ch/ueber-uns/kontakt"
+        },
+        "priceEstimate": {
+          "lowChf": 400,
+          "highChf": 600,
+          "checkedAt": "2026-12-30",
+          "kind": "manual-planning",
+          "unit": "room-night",
+          "reference": "官网冬季套餐 CHF 800/2晚起，折合400/晚；有效期2026-10-01至2027-03-31。起价入住人数未明确，不能作为3成人报价。",
+          "url": "https://en.belvedere-spiez.ch/packages/wintertraum",
+          "terms": "套餐含早餐、抵达日晚餐及按摩券等；额外晚只含早餐，不可直接按套餐均价续住。"
         }
       },
       {
         "group": "Local",
         "brand": "独立渠道候选 · 不预设会员权益",
         "priceChf": null,
-        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
-        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "pointsHint": "人工预算区间 · 按两间房保守预留 · 不自动计会员优惠",
+        "priceStatus": "公开起价已核对；区间为人工预算预留，非2027-02指定日期报价",
         "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
         "id": "htl-thun-aare",
         "name": "Hotel Aare Thun",
@@ -74,14 +94,24 @@
           "checkedAt": "2026-12-30",
           "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
           "url": "https://www.hotelaarethun.ch/en/contact-arrival/"
+        },
+        "priceEstimate": {
+          "lowChf": 260,
+          "highChf": 380,
+          "checkedAt": "2026-12-30",
+          "kind": "manual-planning",
+          "unit": "room-night",
+          "reference": "瑞士旅游局列双人房含VAT CHF 259/间/晚起；并非指定日期可售房价。",
+          "url": "https://www.myswitzerland.com/en-ch/accommodations/hotel-freienhof/",
+          "terms": "早餐、河景及可取消房价需另核；单人入住第二间的价格可能不同。"
         }
       },
       {
         "group": "Local",
         "brand": "独立渠道候选 · 不预设会员权益",
         "priceChf": null,
-        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
-        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "pointsHint": "人工预算区间 · 按两间房保守预留 · 不自动计会员优惠",
+        "priceStatus": "公开起价已核对；区间为人工预算预留，非2027-02指定日期报价",
         "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
         "id": "htl-thun-deltapark",
         "name": "Deltapark Vitalresort",
@@ -94,6 +124,16 @@
           "checkedAt": "2026-12-30",
           "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
           "url": "https://www.deltapark.ch/ueber-uns/kontakt-anreise"
+        },
+        "priceEstimate": {
+          "lowChf": 300,
+          "highChf": 550,
+          "checkedAt": "2026-12-30",
+          "kind": "manual-planning",
+          "unit": "room-night",
+          "reference": "官网3住2付：双人房3晚 CHF 704起（约235/晚），1–3月每天可抵达，含早餐与SPA，须有套餐库存。",
+          "url": "https://fr.deltapark.ch/packages/package-3-fur-2",
+          "terms": "另有冬季套餐双人房2晚CHF 1,082起，含半膳及Stockhorn项目，不能与3住2付叠加，也不自动覆盖第4晚。"
         }
       }
     ],

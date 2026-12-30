@@ -2555,3 +2555,13 @@ button { cursor: pointer; }
 .route-branch-controls label { display:grid; gap:6px; font-size:1rem; font-weight:600; }
 .route-branch-controls select { width:100%; min-width:0; min-height:44px; padding:9px 12px; font-size:1rem; border:1px solid var(--line-strong); border-radius:8px; background:var(--paper-card); color:var(--ink); }
 .branch-summary { padding:10px; background:var(--spruce-soft); border-radius:8px; }
+
+/* Hotel rate references and occupancy-aware outbound searches. */
+.hotel-prices{margin-top:12px;padding:12px;border:1px solid var(--line,#d7d7ce);border-radius:10px;background:var(--paper,#faf8f1);font-size:13px}
+.hotel-prices p{margin:8px 0;line-height:1.65;overflow-wrap:anywhere}
+.hotel-prices details{margin:8px 0}
+.hotel-price-controls,.hotel-price-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.hotel-price-controls label{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 145px}
+.hotel-price-controls select{max-width:100%;width:100%;padding:7px;border-radius:6px;font:inherit;color:inherit;background:var(--paper,#faf8f1)}
+.hotel-price-actions .link-btn{white-space:normal;text-align:left}
+.hotel-rate-status{white-space:pre-line}

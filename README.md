@@ -79,3 +79,7 @@ node tests/regression.cjs
 ```
 
 当前60项回归覆盖所有组合、酒店上限、交通接驳、分支门票及v2往返。复核记录和官方来源见 [review/REVIEW_20261230.md](review/REVIEW_20261230.md)。
+
+### 湖区酒店价格与实时接口
+
+四家新增酒店已补2026-12-30核对的公开起价及独立人工预算区间，可切换2/4入住的3晚/4晚、三成人两房/一房并跳转Booking查询。区间非指定日期可售报价，不自动套用单房价、不自动改全程均价。实时查价前端已预留，当前**未接通**；所需供应商授权、后端、契约和密钥处理见 [integrations/HOTEL_RATES.md](integrations/HOTEL_RATES.md)。补充验证：`node tests/hotel-rates.cjs`。

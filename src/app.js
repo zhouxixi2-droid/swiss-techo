@@ -613,6 +613,39 @@
     return [];
   }
 
+  function renderHotelPrices(h) {
+    const p=h.priceEstimate;if(!p)return "";
+    const R=global.SwissHotelRates,q=R.query(h.id);
+    let ready=false;try{ready=!!R.endpoint(CFG.hotelRates?.endpoint);}catch(_){}
+    return `<section class="hotel-prices" data-hotel-prices="${esc(h.id)}" aria-label="${esc(h.name)}房价参考">
+      <strong>人工预算：CHF ${p.lowChf}–${p.highChf} / 间 / 晚</strong>
+      <p>用于2027年2月行程预留，非查询到的可售报价；单人住第二间也按同区间保守计算。城市税、第三人及餐食差价另核。</p>
+      <details><summary>公开价格基准 · 核对于 ${esc(p.checkedAt)}</summary><p>${esc(p.reference)}</p><p>${esc(p.terms)}</p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">查看公开价格来源 ↗</a></details>
+      <div class="hotel-price-controls"><label>湖区住宿 <select data-hotel-nights><option value="3">2/4–2/7 · 3晚</option><option value="4">2/4–2/8 · 4晚</option></select></label>
+      <label>3位成人 <select data-hotel-rooms><option value="2">2间房（2＋1人）</option><option value="1">1间房（须准住3成人）</option></select></label></div>
+      <p data-hotel-estimate>${esc(R.estimate(h,3,2))}</p>
+      <div class="hotel-price-actions"><a data-hotel-booking class="link-btn" href="${esc(R.bookingUrl(h.name,q))}" target="_blank" rel="noopener noreferrer">去 Booking 查所选日期 ↗</a>
+      ${ready?'<button type="button" class="link-btn" data-hotel-live>查询实时价</button>':'<span>站内实时价：尚未接通</span>'}</div>
+      <p class="hotel-rate-status" data-hotel-result role="status" aria-live="polite">平台链接已带日期、3成人和房间数；进入后确认分房、房型、税费与取消条款。参考价不会自动改写全程住宿均价。</p>
+    </section>`;
+  }
+
+  function hotelPriceSelection(box){
+    return global.SwissHotelRates.query(box.dataset.hotelPrices,Number($('[data-hotel-nights]',box).value),Number($('[data-hotel-rooms]',box).value));
+  }
+
+  async function loadHotelRate(button){
+    const box=button.closest('[data-hotel-prices]'),out=$('[data-hotel-result]',box),q=hotelPriceSelection(box);
+    const ticket=Symbol();box._rateTicket=ticket;button.disabled=true;out.textContent='正在查询所选日期与实际人数…';
+    try{
+      const r=await global.SwissHotelRates.request(CFG.hotelRates?.endpoint,q);
+      if(box._rateTicket!==ticket)return;
+      const tax={included:'含已列税费',excluded:'另付税费',unknown:'税费未确认'}[r.taxStatus];
+      out.textContent=`${r.status==='live'?'即时查询':'缓存报价'} · ${r.source} · 全部${q.occupancies.length}间房／全程 CHF ${r.totalChf.toFixed(2)}（${tax}）\n${r.roomDescription} · ${r.mealPlan}\n${r.cancellation} · ${r.taxes}\n查询于 ${new Date(r.queriedAt).toLocaleString('zh-CN')}；有效至 ${new Date(r.expiresAt).toLocaleString('zh-CN')}。最终以平台复核为准。`;
+    }catch(_){if(box._rateTicket===ticket)out.textContent='本次未取得有效报价。请到 Booking 或酒店官网查询；人工预算仍可参考。';}
+    finally{if(box._rateTicket===ticket)button.disabled=false;}
+  }
+
   function renderHotelCard(h, cityLabel) {
     const bCls =
       h.group === "Marriott"
@@ -632,9 +665,10 @@
             <span class="brand-pill ${bCls}">${esc(h.brand || h.group)}</span>
           </div>
           <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
-            ${h.priceChf ? `<span class="price-tag">预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）</span>` : `<span class="price-tag">指定日期三成人/两房待报价</span>`}
+            ${h.priceEstimate ? `<span class="price-tag">人工预算区间见下方</span>` : h.priceChf ? `<span class="price-tag">预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）</span>` : `<span class="price-tag">指定日期三成人/两房待报价</span>`}
             ${h.pointsHint ? `<span class="pts-tag" style="margin-top:0">${esc(h.pointsHint)}</span>` : ""}
           </div>
+          ${renderHotelPrices(h)}
           <p class="shop-why" style="margin-top:7px">${esc(h.why)}</p>
           <p class="hotel-verification">${esc(h.occupancyNote || "三成人入住须按可售房型和酒店书面确认，不以会员升级作为保证。")}</p>
           ${h.verification ? `<small>${esc(h.verification.status)} · ${esc(h.verification.checkedAt || "")} ${h.verification.url ? `<a href="${esc(h.verification.url)}" target="_blank" rel="noopener noreferrer">查官方来源</a>` : ""}</small>` : ""}
@@ -758,7 +792,7 @@
     return `
       <div class="eyebrow">HOTELS & DINING · 万豪/希尔顿酒店与美食指南</div>
       <h1 class="page-title">全瑞 ${STAYS_DINING.length} 城酒店与餐饮候选</h1>
-      <p class="page-sub">品牌参与情况与具体房型分开核验。价格均为旧版预算参考，未取得2027年2月三成人实时可售报价；积分数也不是保证兑换价。以各卡片官方来源、实际日期和入住人数查询为准。</p>
+      <p class="page-sub">品牌参与情况与具体房型分开核验。Thun/Spiez新增酒店已补公开价格基准与人工预算区间；其他酒店保留旧版预算参考。均未取得2027年2月三成人实时可售报价，积分数也不是保证兑换价。以各卡片官方来源、实际日期和入住人数查询为准。</p>
 
       <div class="filter-group">
         <div class="filter-group-title">按城市 / 度假区筛选</div>
@@ -2728,6 +2762,8 @@
 
     // Delegated clicks
     document.addEventListener("click", (e) => {
+      const rateButton=e.target.closest('[data-hotel-live]');
+      if(rateButton){loadHotelRate(rateButton);return;}
       if (!e.target.closest("#searchWrap")) $("#searchResults").hidden = true;
       if (!e.target.closest("#termPopover") && !e.target.closest(".term-link")) {
         closeTermPopover();
@@ -3033,6 +3069,16 @@
 
     // Planner Settings
     document.addEventListener("change", (e) => {
+      if(e.target.matches('[data-hotel-nights],[data-hotel-rooms]')){
+        const box=e.target.closest('[data-hotel-prices]'),q=hotelPriceSelection(box);
+        const h=STAYS_DINING.flatMap(c=>c.hotels||[]).find(h=>h.id===q.hotelId);
+        if(!h)return;
+        box._rateTicket=Symbol();
+        $('[data-hotel-estimate]',box).textContent=global.SwissHotelRates.estimate(h,Number($('[data-hotel-nights]',box).value),q.occupancies.length);
+        $('[data-hotel-booking]',box).href=global.SwissHotelRates.bookingUrl(h.name,q);
+        $('[data-hotel-result]',box).textContent='已更新日期和人数，请重新查询。进入平台后确认2＋1分房或三成人同房许可。';
+        const b=$('[data-hotel-live]',box);if(b)b.disabled=false;return;
+      }
       if(e.target.dataset.familyOption){
         const family=CFG.routeFamilies.find(f=>f.id===e.target.dataset.familyOption);
         const card=e.target.closest('[data-route-family]');

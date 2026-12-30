@@ -224,7 +224,7 @@ def build():
 
     template = (ROOT / "index.html").read_text(encoding="utf-8")
     css = (SRC_DIR / "styles.css").read_text(encoding="utf-8")
-    js_files = ["map.js", "minimap.js", "planner.js", "budget.js", "app.js"]
+    js_files = ["map.js", "minimap.js", "planner.js", "budget.js", "hotel-rates.js", "app.js"]
     js_bundle = "\n\n".join(
         f"/* --- {name} --- */\n" + (SRC_DIR / name).read_text(encoding="utf-8")
         for name in js_files
@@ -250,7 +250,7 @@ def build():
     )
     out = out.replace("<!-- BUILD:DATA -->", embedded_script)
     out = out.replace(
-        '<!-- BUILD:JS -->\n  <script src="src/map.js"></script>\n  <script src="src/minimap.js"></script>\n  <script src="src/planner.js"></script>\n  <script src="src/budget.js"></script>\n  <script src="src/app.js"></script>',
+        '<!-- BUILD:JS -->\n  <script src="src/map.js"></script>\n  <script src="src/minimap.js"></script>\n  <script src="src/planner.js"></script>\n  <script src="src/budget.js"></script>\n  <script src="src/hotel-rates.js"></script>\n  <script src="src/app.js"></script>',
         f"<script>\n{js_bundle}\n</script>",
     )
 
