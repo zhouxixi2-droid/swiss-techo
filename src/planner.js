@@ -341,7 +341,7 @@
                 // Only restore canonical legs when stops still match; edited days need new transport pricing.
                 const canonical=preset.daysPlan && preset.daysPlan[j];
                 if (canonical && JSON.stringify(stops)===JSON.stringify(canonical.stops)) {
-                  for (const key of ["legs","transport","optionalStops","attractionOverrides","reservations","date","rainBackup","backupIds","timeSummary","trainVariant"]) {
+                  for (const key of ["legs","transport","optionalStops","attractionOverrides","reservations","date","rainBackup","backupIds","timeSummary","trainVariant","title","scenery","timeline","walk"]) {
                     if (canonical[key] != null) rec[key]=JSON.parse(JSON.stringify(canonical[key]));
                   }
                 }
@@ -472,7 +472,7 @@
           if (d.rainBackup) rec.rainBackup = d.rainBackup;
           if (d.timeSummary) rec.timeSummary = d.timeSummary;
           if (d.costSummary) rec.costSummary = d.costSummary;
-          for (const key of ["legs","transport","optionalStops","attractionOverrides","reservations","date","trainVariant"]) {
+          for (const key of ["legs","transport","optionalStops","attractionOverrides","reservations","date","trainVariant","title","scenery","timeline","walk"]) {
             if (d[key] != null) rec[key]=JSON.parse(JSON.stringify(d[key]));
           }
           if (Array.isArray(d.backupIds)) {

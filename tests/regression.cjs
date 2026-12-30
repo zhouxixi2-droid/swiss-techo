@@ -112,4 +112,24 @@ test('v2 custom share uses stable IDs and retains an empty final day',()=>{
  const hash=planner.encodeShareHash();assert.ok(hash.includes('kapellbruecke'));
  const decoded=planner.decodeShareHash(hash);assert.equal(decoded.schedule.length,2);assert.equal(decoded.schedule[1].stops.length,0);assert.equal(decoded.endDate,p.endDate);
 });
+test('restored references keep five featured plans and restore guidance through storage and v2 shares',()=>{
+ assert.equal(cfg.presets.filter(p=>p.featured).length,5);
+ const refs=cfg.presets.filter(p=>p.reference);assert.equal(refs.length,4);
+ for(const pr of refs){
+  storage=null;const planner=create();planner.loadPreset(pr);
+  const active=planner.getActive();assert.equal(active.schedule[3].title,pr.daysPlan[3].title);
+  const reloaded=create();assert.equal(reloaded.getActive().schedule[3].timeline.length,pr.daysPlan[3].timeline.length);
+  const decoded=reloaded.decodeShareHash(reloaded.encodeShareHash());assert.equal(decoded.presetId,pr.id);
+  assert.equal(decoded.schedule[7].stops.length,0);assert.equal(compute(decoded).grandTotalChf,compute(active).grandTotalChf);
+ }
+});
+test('town-only reference visits exclude composite museum and cable-car fees; GPX reservation stays separate',()=>{
+ const find=id=>cfg.presets.find(p=>p.id===id);
+ const b=compute({...find('feb-reference-riviera'),schedule:find('feb-reference-riviera').daysPlan});
+ assert.equal(b.attractionItems.find(x=>x.id==='vevey-chaplin').full,0);
+ assert.equal(b.attractionItems.find(x=>x.id==='wengen-mannlichen').full,0);
+ const gpx=b.attractionItems.find(x=>x.id==='goldenpass');assert.equal(gpx.full,20);assert.equal(gpx.hf,20);assert.equal(gpx.stp,20);
+ const l=compute({...find('feb-reference-lausanne'),schedule:find('feb-reference-lausanne').daysPlan});
+ assert.equal(l.attractionItems.find(x=>x.id==='lausanne-olympic').full,0);
+});
 console.log(`${passed} regression checks passed.`);

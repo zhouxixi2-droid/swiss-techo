@@ -783,6 +783,39 @@
     return `<section class="review-box winter-review"><h2>2027年2月：已复核与待决定</h2><p>${esc(r.intro)}</p><p><strong>我的取舍：</strong>${esc(r.recommendation)}</p><p>${esc(r.carnival)}</p><p>${esc(r.weather)}</p><details><summary>格林德瓦避周末候选与官方核验来源（${esc(r.date)}）</summary><p>${esc(r.weekend)}</p>${candidate ? `<button type="button" class="btn" data-load-preset="${candidate.id}">载入平日格林德瓦候选</button>`:""}<ul>${r.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("")}</ul></details></section>`;
   }
 
+  function renderReferencePlans(plan, rows) {
+    const refs=CFG.presets.filter(pr=>pr.reference);
+    const meta=CFG.referencePlans;
+    if (!meta || !refs.length) return "";
+    return `<section class="reference-plans" aria-labelledby="referencePlansTitle">
+      <h2 id="referencePlansTitle">之前讨论的参考方案</h2>
+      <p>${esc(meta.intro)}</p>
+      <p class="budget-scope">保留我们原来讨论的3＋2＋2晚节奏，和下方五套方案分别比较。以下三地版本均换酒店2次；已编辑的当前方案如需保留，请先点“+ 新建方案”再载入。</p>
+      <div class="reference-grid">${refs.map(pr=>{
+        const info=pr.referenceInfo || {};
+        const hotels=(info.hotelIds||[]).map(id=>meta.hotels.find(h=>h.id===id)).filter(Boolean);
+        return `<article class="reference-card${plan.presetId===pr.id?' active':''}">
+          <h3>${esc(pr.name)}</h3><p>${esc(pr.desc)}</p>
+          <p class="preset-stay">${esc(pr.stayPlan)}</p>
+          <p><strong>能看到：</strong>${(info.scenes||[]).map(esc).join('；')}。</p>
+          <p class="reference-condition">${esc(info.warning||'')}</p>
+          <details><summary>看逐日安排、替换玩法与酒店参考</summary>
+            <ol class="reference-preview">${pr.daysPlan.map(d=>`<li><strong>${esc(d.date)} · ${esc(d.title||d.hub)}</strong><span>${esc(d.scenery||'')}</span></li>`).join('')}</ol>
+            ${(info.focuses||[]).map(f=>`<p><strong>${esc(f.label)}：</strong>${esc(f.scenery)} ${esc(f.gate)}</p>`).join('')}
+            ${hotels.length?`<div class="reference-hotel-snapshots"><strong>2026-12-22酒店查询快照（历史参考）</strong><p>以下是当时3成人一间适用房型、两晚合计；与预算默认2间房不可直接比较。当前房态、加床、早餐、取消条款和会员价须重新查询，不自动套入本页预算。</p>${hotels.map(h=>`<p><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a> · ${esc(h.dates)} · 当时${esc(h.price)}<br>${esc(h.basis)}<br>${esc(h.location)}</p>`).join('')}</div>`:''}
+            <p class="budget-scope">${esc(info.origin||'')} 酒店未预订；本页不会将历史取消期限视为新订单条款。</p>
+          </details>
+          <button type="button" class="btn reference-load" data-load-preset="${esc(pr.id)}">载入此参考方案</button>
+        </article>`;
+      }).join('')}</div>
+      <details class="reference-comparison"><summary>比较这四套参考方案的预算</summary>
+        <p>使用当前${budgetOpts.adults}成人 / ${budgetOpts.hotelRooms}间房、相同酒店均价和餐饮参数；不代表酒店已报价。普通铁路为逐段预算预留。</p>
+        <div class="compare-5-wrap" data-noswipe="1"><div class="reference-table-scroll"><table class="compare-5-table"><thead><tr><th>参考方案</th><th>住宿与移动</th><th>铁路卡比较</th><th>全员预估（含住吃）</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+      </details>
+      <details><summary>更早含采尔马特的路线，保留作历史对照</summary><p>${esc(meta.earlyZermatt)}</p><button type="button" class="link-btn" data-nav="zermatt-village">查看采尔马特景点与冬季条件</button></details>
+    </section>`;
+  }
+
   /* ---------- Live Trip Budget Calculator Panel (Inside #plan) ---------- */
   function renderBudgetPanel(plan) {
     if (!global.SwissBudget) return "";
@@ -1451,7 +1484,7 @@
     const legacyNotice = matchedPreset && p.presetRevision !== matchedPreset.revision
       ? `<div class="review-box"><strong>这是已保存的旧版方案，已保留你的选择。</strong>旧版日期/交通账本未自动覆盖；点击下方同名预设可载入本次修正版。当前不把旧几何票价当作准确预算。</div>` : "";
 
-    const compareRowsHtml = featuredPresets
+    const renderCompareRows = presets => presets
       .map((pr) => {
         const isAct = p.name === pr.name || p.presetId === pr.id;
         let passText = "—";
@@ -1482,7 +1515,7 @@
         }
         return `
           <tr class="${isAct ? "is-active" : ""}" data-load-preset="${pr.id}">
-            <td><strong>${esc(pr.badge || pr.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(pr.name.replace(/^2月/, ""))}</div></td>
+            <td><strong>${esc(pr.badge || pr.name)}</strong>${pr.badge ? `<div style="font-size:11px;color:var(--muted)">${esc(pr.name.replace(/^2月/, ""))}</div>` : ""}</td>
             <td>${esc(pr.transitTag || "7天舒适节奏")}</td>
             <td style="white-space:nowrap">${passText}</td>
             <td style="white-space:nowrap;font-weight:700">${totalText}</td>
@@ -1491,9 +1524,13 @@
       })
       .join("");
 
+    const compareRowsHtml=renderCompareRows(featuredPresets);
+    const referenceHtml=renderReferencePlans(p,renderCompareRows(CFG.presets.filter(pr=>pr.reference)));
+
     const featuredHtml = featuredPresets.length
       ? `
       ${renderWinterReview()}
+      ${referenceHtml}
       ${legacyNotice}
       <div class="section-head" style="margin-top:8px">
         <h2>★ 2月不滑雪首刷定制方案（${featuredPresets.length} 选 1 一键切换 · 含极简慢度假版）</h2>
@@ -1683,6 +1720,9 @@
                   ${d.timeSummary ? esc(d.timeSummary) : `游玩 ${global.SwissUtils.formatMin(stats.visitMin)} · 交通约 ${global.SwissUtils.formatMin(stats.transitMin)}`} · ${isSel ? "地图单日聚焦中" : "点此地图聚焦"}
                 </div>
               </div>
+              ${d.title ? `<h3 class="day-reference-title">${esc(d.title)}</h3>` : ""}
+              ${d.scenery ? `<p class="day-reference-scenery"><strong>今天看什么：</strong>${esc(d.scenery)}</p>` : ""}
+              ${d.timeline?.length ? `<details class="day-reference-detail"><summary>建议时段与现场走法</summary><ol>${d.timeline.map(t=>`<li><strong>${esc(t.time)}</strong> ${esc(t.text)}</li>`).join('')}</ol>${d.walk?`<p>步行参考：${esc(d.walk)}</p>`:""}<p class="budget-scope">以上为规划时段，不是已预订车次或景点场次；以当天开放、交通及体力调整。</p></details>`:""}
               ${daySummaryBar}
               <div class="day-stops">${stopsHtml}</div>
               ${legsHtml}

@@ -2528,3 +2528,25 @@ button { cursor: pointer; }
   #mapLeaf { scroll-margin-top: 120px; }
   .day-num { white-space: normal; min-width: 82px; line-height: 1.5; }
 }
+
+/* Restored earlier travel versions; their budgets use the current shared inputs. */
+.reference-plans { margin: 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.reference-plans > h2 { margin-top: 0; }
+.reference-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.reference-card { min-width:0; padding:18px; border:1px solid var(--line); border-radius:12px; }
+.reference-card.active { border-color:var(--spruce); }
+.reference-card h3 { margin:0 0 12px; font-size:1.12rem; }
+.reference-card p,.reference-plans details { font-size:1rem; line-height:1.65; }
+.reference-condition { padding-left:12px; border-left:3px solid var(--spruce); }
+.reference-preview { padding-left:22px; }
+.reference-preview li { margin:12px 0; }
+.reference-preview span { display:block; }
+.reference-load { min-height:44px; margin-top:16px; }
+.reference-hotel-snapshots { padding-top:12px; border-top:1px solid var(--line); }
+.reference-plans summary,.day-reference-detail summary { cursor:pointer; padding:12px 0; }
+.reference-table-scroll { overflow-x:auto; }
+.reference-comparison { margin-top:18px; }
+.day-reference-title,.day-reference-scenery,.day-reference-detail { margin:16px 18px; }
+.day-reference-detail li { margin:10px 0; line-height:1.65; }
+.day-reference-scenery { line-height:1.7; }
+@media(max-width:700px) { .reference-grid { grid-template-columns:1fr; } .reference-plans { padding:14px; } .reference-card { padding:14px; } }
