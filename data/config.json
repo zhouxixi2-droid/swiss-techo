@@ -385,10 +385,10 @@
     {
       "id": "feb-minimal-axis",
       "featured": true,
-      "badge": "选项零 · 原中轴线（供比较）",
-      "name": "2月极简慢度假黄金中轴版（琉森2晚+格林德瓦3晚+苏黎世2晚）",
+      "badge": "慢度假中轴",
+      "name": "琉森2晚＋格林德瓦3晚＋苏黎世2晚",
       "stayPlan": "琉森2晚（2/4–6）→ 格林德瓦3晚（2/6–9）→ 苏黎世2晚（2/9–11）；品牌合作与三成人可售房型分开核验。",
-      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "transitTag": "按3家酒店规划 · 3段住宿 · 换酒店2次",
       "days": 8,
       "pace": "relaxed",
       "mode": "transit",
@@ -969,13 +969,46 @@
       "startDate": "2027-02-04",
       "endDate": "2027-02-11",
       "nights": 7,
-      "revision": 2
+      "revision": 2,
+      "staySegments": [
+        {
+          "hotelKey": "lucerne",
+          "base": "琉森",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-06",
+          "nights": 2
+        },
+        {
+          "hotelKey": "grindelwald",
+          "base": "格林德瓦",
+          "checkIn": "2027-02-06",
+          "checkOut": "2027-02-09",
+          "nights": 3
+        },
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-09",
+          "checkOut": "2027-02-11",
+          "nights": 2
+        }
+      ],
+      "hotelCount": 3,
+      "hotelChanges": 2,
+      "hotelRule": "每个住宿地连住同一家酒店；实际物业与三成人房型待选择。",
+      "overviewInfo": {
+        "scenes": [
+          "卢塞恩廊桥与湖岸、瑞吉的湖群和层叠山脊",
+          "布吕尼希线沿途山湖、First雪山近景、少女峰冰川",
+          "劳特布龙嫩谷地与米伦村庄、苏黎世老城"
+        ]
+      }
     },
     {
       "id": "feb-2hotel-interlaken",
       "featured": true,
-      "badge": "选项一 · 只住2酒店最推",
-      "name": "2月两酒店版（因特拉肯4晚＋苏黎世3晚）",
+      "badge": "两酒店 · 因特拉肯",
+      "name": "因特拉肯4晚＋苏黎世3晚",
       "stayPlan": "因特拉肯4晚（2/4–8）→ 苏黎世3晚（2/8–11）。若改住Bergwelt，必须按格林德瓦另算每天接驳，不能沿用本版时长。",
       "days": 8,
       "pace": "relaxed",
@@ -1461,17 +1494,43 @@
           "backupIds": []
         }
       ],
-      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "transitTag": "按2家酒店规划 · 2段住宿 · 换酒店1次",
       "startDate": "2027-02-04",
       "endDate": "2027-02-11",
       "nights": 7,
-      "revision": 2
+      "revision": 2,
+      "staySegments": [
+        {
+          "hotelKey": "interlaken",
+          "base": "因特拉肯",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-08",
+          "nights": 4
+        },
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-08",
+          "checkOut": "2027-02-11",
+          "nights": 3
+        }
+      ],
+      "hotelCount": 2,
+      "hotelChanges": 1,
+      "hotelRule": "每个住宿地连住同一家酒店；实际物业与三成人房型待选择。",
+      "overviewInfo": {
+        "scenes": [
+          "因特拉肯周边湖湾、劳特布龙嫩与米伦村庄",
+          "一个核心雪山日，蓝湖或温泉作整日替换",
+          "景观列车到卢塞恩、苏黎世城市体验"
+        ]
+      }
     },
     {
       "id": "feb-2hotel-bern",
       "featured": true,
-      "badge": "选项二 · 全程万豪2酒店",
-      "name": "2月双城中心只住2酒店版（伯尔尼4晚+苏黎世3晚）",
+      "badge": "两酒店 · 伯尔尼",
+      "name": "伯尔尼4晚＋苏黎世3晚",
       "stayPlan": "仅换1次酒店，可比较两家Bonvoy参与酒店：伯尔尼（Moxy Bern Expo）连住 4 晚（2/4–2/8）→ 苏黎世（Zurich Marriott）连住 3 晚（2/8–2/11）",
       "days": 8,
       "pace": "relaxed",
@@ -1963,1062 +2022,37 @@
           "backupIds": []
         }
       ],
-      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "transitTag": "按2家酒店规划 · 2段住宿 · 换酒店1次",
       "startDate": "2027-02-04",
       "endDate": "2027-02-11",
       "nights": 7,
-      "revision": 2
-    },
-    {
-      "id": "feb-classic-nonskier",
-      "featured": true,
-      "badge": "选项三 · 德法语区全景4城",
-      "name": "2月德法双语区全景8天7晚（琉森+少女峰+蒙特勒湖堡+苏黎世）",
-      "stayPlan": "4个住宿地，部分品牌候选：琉森1晚（万丽）→ 因特拉肯2晚（独立酒店；若改格林德瓦需重算接驳）→ 蒙特勒2晚（万豪傲途格湖景）→ 苏黎世2晚（万豪）",
-      "days": 8,
-      "pace": "moderate",
-      "mode": "transit",
-      "gateway": "zurich",
-      "desc": "景观更多，但4个住宿地、3次换酒店。落地只逛城，少女峰与First二选一；蒙特勒用城堡/湖岸和沃韦补充法语区体验。",
-      "spots": [
-        "kapellbruecke",
-        "lion-monument",
-        "goldenpass",
-        "lauterbrunnen",
-        "jungfraujoch",
-        "montreux-promenade",
-        "chillon",
-        "vevey-chaplin",
-        "bern-oldtown",
-        "zurich-oldtown",
-        "lindt-chocolate-home",
-        "zurich-kunsthaus-west"
-      ],
-      "daysPlan": [
+      "revision": 2,
+      "staySegments": [
         {
-          "day": 1,
-          "hub": "琉森（1晚 · 推荐万豪万丽）",
-          "stops": [
-            "kapellbruecke",
-            "lion-monument"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "swiss-transport-museum",
-            "rosengart-kkl"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "苏黎世机场 ZRH",
-              "to": "琉森（宿万豪万丽）",
-              "fromCoord": [
-                47.4504,
-                8.5619
-              ],
-              "toCoord": [
-                47.0502,
-                8.3102
-              ],
-              "mode": "IR70 直达火车",
-              "duration": "1h05m",
-              "kind": "transit",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            }
-          ],
-          "date": "2027-02-04",
-          "optionalStops": [
-            "rigi"
-          ],
-          "transport": [
-            {
-              "label": "ZRH → 琉森预算",
-              "full": 34,
-              "hf": 17.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            }
-          ]
+          "hotelKey": "bern",
+          "base": "伯尔尼",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-08",
+          "nights": 4
         },
         {
-          "day": 2,
-          "hub": "因特拉肯（第1晚）",
-          "stops": [
-            "goldenpass",
-            "lauterbrunnen"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "spiez-thun",
-            "blausee"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "Luzern",
-              "to": "Interlaken Ost",
-              "fromCoord": [
-                47.0502,
-                8.3102
-              ],
-              "toCoord": [
-                46.6904,
-                7.8693
-              ],
-              "mode": "Luzern–Interlaken Express",
-              "duration": "约1h50m",
-              "kind": "scenic",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            },
-            {
-              "from": "Interlaken Ost",
-              "to": "Lauterbrunnen",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
-                46.5935,
-                7.9091
-              ],
-              "mode": "铁路/公交（规划参考）",
-              "duration": "约20–25m×2",
-              "kind": "transit",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            }
-          ],
-          "date": "2027-02-05",
-          "optionalStops": [
-            "murren"
-          ],
-          "transport": [
-            {
-              "label": "琉森 → 因特拉肯东",
-              "full": 58,
-              "hf": 29.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            },
-            {
-              "label": "因特拉肯东 ↔ 劳特布龙嫩",
-              "full": 16.4,
-              "hf": 8.2,
-              "stp": 0,
-              "status": "verified",
-              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
-              "supersaverEligible": false,
-              "hasFirstClass": false
-            }
-          ]
-        },
-        {
-          "day": 3,
-          "hub": "因特拉肯（第2晚）",
-          "stops": [
-            "jungfraujoch"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "schilthorn",
-            "bern-oldtown"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "Interlaken Ost",
-              "to": "Grindelwald Terminal",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
-                46.6242,
-                8.034
-              ],
-              "mode": "铁路/公交（规划参考）",
-              "duration": "约30m×2",
-              "kind": "transit",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            },
-            {
-              "from": "Grindelwald Terminal",
-              "to": "Jungfraujoch",
-              "fromCoord": [
-                46.6242,
-                8.034
-              ],
-              "toCoord": [
-                46.5475,
-                7.9851
-              ],
-              "mode": "Eiger Express＋Jungfrau铁路",
-              "duration": "约45–60m×2（含换乘估算）",
-              "kind": "scenic",
-              "fare": "201.60 / HFC100.80；STP按25%规则估151.20，实际以线路报价为准",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            }
-          ],
-          "date": "2027-02-06",
-          "optionalStops": [
-            "grindelwald-first"
-          ],
-          "transport": [
-            {
-              "label": "因特拉肯东 ↔ Grindelwald Terminal",
-              "full": 23.2,
-              "hf": 11.6,
-              "stp": 0,
-              "status": "verified",
-              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
-              "supersaverEligible": false,
-              "hasFirstClass": false
-            }
-          ]
-        },
-        {
-          "day": 4,
-          "hub": "蒙特勒（连住第1晚 · 黄金山口直达 · 万豪傲途格）",
-          "stops": [
-            "montreux-promenade",
-            "chillon"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "chillon",
-            "vevey-chaplin",
-            "lausanne-olympic"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "因特拉肯东",
-              "to": "蒙特勒（黄金山口尊享直达 GPX）",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
-                46.4357,
-                6.9107
-              ],
-              "mode": "GoldenPass Express 变轨直达列车",
-              "duration": "3h15m",
-              "kind": "scenic",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            },
-            {
-              "from": "蒙特勒",
-              "to": "西庸城堡 & 拉沃葡萄园梯田",
-              "fromCoord": [
-                46.4357,
-                6.9107
-              ],
-              "toCoord": [
-                46.4142,
-                6.9275
-              ],
-              "mode": "201路湖岸巴士12m + S5 15m",
-              "duration": "30m",
-              "kind": "transit",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            }
-          ],
-          "date": "2027-02-07",
-          "optionalStops": [
-            "lavaux"
-          ],
-          "transport": [
-            {
-              "label": "因特拉肯东 → 蒙特勒（GoldenPass Express）预算",
-              "full": 65,
-              "hf": 32.5,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            },
-            {
-              "label": "蒙特勒 ↔ 西庸城堡公交",
-              "full": 8,
-              "hf": 4.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": false,
-              "hasFirstClass": true
-            }
-          ],
-          "trainVariant": "GoldenPass Express（与琉森—因特拉肯东列车不同）"
-        },
-        {
-          "day": 5,
-          "hub": "蒙特勒（连住第2晚 · 奶酪巧克力/温泉日）",
-          "stops": [
-            "vevey-chaplin"
-          ],
-          "rainBackup": "2/8周一：不以常规周一闭馆的奥林匹克博物馆兜底。卓别林世界须先确认冬季营业/检修；格吕耶尔＋凯雅作为另一整日替换，不能再加卓别林。",
-          "backupIds": [
-            "bex-salt-mines"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "Montreux",
-              "to": "Vevey",
-              "fromCoord": [
-                46.4357,
-                6.9107
-              ],
-              "toCoord": [
-                46.4628,
-                6.8435
-              ],
-              "mode": "铁路/公交（规划参考）",
-              "duration": "约10–20m×2",
-              "kind": "transit",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            },
-            {
-              "from": "Vevey",
-              "to": "Chaplin’s World",
-              "fromCoord": [
-                46.4628,
-                6.8435
-              ],
-              "toCoord": [
-                46.4757,
-                6.8516
-              ],
-              "mode": "铁路/公交（规划参考）",
-              "duration": "约20–30m×2（公交＋步行）",
-              "kind": "transit",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            }
-          ],
-          "date": "2027-02-08",
-          "optionalStops": [
-            "gruyeres",
-            "maison-cailler-broc"
-          ],
-          "transport": [
-            {
-              "label": "蒙特勒 ↔ 沃韦预算",
-              "full": 12,
-              "hf": 6.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            },
-            {
-              "label": "沃韦 ↔ Chaplin’s World公交",
-              "full": 8,
-              "hf": 4.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": false,
-              "hasFirstClass": true
-            }
-          ]
-        },
-        {
-          "day": 6,
-          "hub": "苏黎世（连住第1晚 · 途经伯尔尼 · 万豪酒店）",
-          "stops": [
-            "bern-oldtown",
-            "zurich-oldtown"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "bern-oldtown",
-            "zentrum-paul-klee"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "蒙特勒",
-              "to": "伯尔尼（车站存包逛6km拱廊）",
-              "fromCoord": [
-                46.4357,
-                6.9107
-              ],
-              "toCoord": [
-                46.9489,
-                7.4391
-              ],
-              "mode": "IR/IC 火车",
-              "duration": "1h38m",
-              "kind": "transit",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            },
-            {
-              "from": "伯尔尼",
-              "to": "苏黎世中央站 HB",
-              "fromCoord": [
-                46.9489,
-                7.4391
-              ],
-              "toCoord": [
-                47.3779,
-                8.5402
-              ],
-              "mode": "IC 直达火车",
-              "duration": "56m",
-              "kind": "transit",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            }
-          ],
-          "date": "2027-02-09",
-          "transport": [
-            {
-              "label": "蒙特勒 → 伯尔尼预算",
-              "full": 60,
-              "hf": 30.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            },
-            {
-              "label": "伯尔尼 → 苏黎世预算",
-              "full": 55,
-              "hf": 27.5,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            }
-          ]
-        },
-        {
-          "day": 7,
-          "hub": "苏黎世（连住第2晚 · 返程前一晚）",
-          "stops": [
-            "lindt-chocolate-home",
-            "zurich-kunsthaus-west"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "zurich-kunsthaus-west",
-            "lindt-chocolate-home"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "苏黎世 HB",
-              "to": "瑞士莲巧克力之家 & 美术馆",
-              "fromCoord": [
-                47.3779,
-                8.5402
-              ],
-              "toCoord": [
-                47.3161,
-                8.5546
-              ],
-              "mode": "轻轨往返 30m",
-              "duration": "30m",
-              "kind": "transit",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            }
-          ],
-          "date": "2027-02-10",
-          "transport": [
-            {
-              "label": "苏黎世 ↔ Kilchberg预算",
-              "full": 14,
-              "hf": 7.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": false,
-              "hasFirstClass": true
-            }
-          ]
-        },
-        {
-          "day": 8,
-          "hub": "返程（不住宿）",
-          "stops": [],
-          "transport": [
-            {
-              "label": "苏黎世HB → ZRH 单程",
-              "full": 8,
-              "hf": 4.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            }
-          ],
-          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
-          "optionalStops": [],
-          "legs": [
-            {
-              "from": "苏黎世",
-              "to": "苏黎世机场",
-              "fromCoord": [
-                47.3779,
-                8.5402
-              ],
-              "toCoord": [
-                47.4504,
-                8.5619
-              ],
-              "mode": "SBB机场列车",
-              "duration": "约10–15m",
-              "kind": "transit",
-              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
-              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
-            }
-          ],
-          "date": "2027-02-11",
-          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
-          "backupIds": []
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-08",
+          "checkOut": "2027-02-11",
+          "nights": 3
         }
       ],
-      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
-      "startDate": "2027-02-04",
-      "endDate": "2027-02-11",
-      "nights": 7,
-      "revision": 2
-    },
-    {
-      "id": "feb-snow-trains",
-      "featured": true,
-      "badge": "选项四 · 长途观景铁路4城",
-      "name": "2月雪国三条景观铁路线8天7晚（Brünig＋冰川快车＋伯尔尼纳区域列车）",
-      "stayPlan": "4个住宿地，部分品牌候选：琉森1晚（万丽）→ 因特拉肯2晚（独立酒店；若改格林德瓦需重算接驳）→ 圣莫里茨2晚（希尔顿SLH）→ 苏黎世2晚（万豪）",
-      "days": 8,
-      "pace": "moderate",
-      "mode": "transit",
-      "gateway": "zurich",
-      "desc": "长距离铁路主题，移动与换乘最多，适合把车窗风景作为旅行核心。不能把冰川快车在车上约6小时写成4h15m，也不适合每天自然醒。",
-      "spots": [
-        "kapellbruecke",
-        "lion-monument",
-        "goldenpass",
-        "lauterbrunnen",
-        "jungfraujoch",
-        "glacier-express",
-        "st-moritz",
-        "bernina-express",
-        "chur-oldtown",
-        "zurich-oldtown",
-        "lindt-chocolate-home"
-      ],
-      "daysPlan": [
-        {
-          "day": 1,
-          "hub": "琉森（1晚 · 推荐万豪万丽）",
-          "stops": [
-            "kapellbruecke",
-            "lion-monument"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "swiss-transport-museum",
-            "lion-monument"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "苏黎世机场 ZRH",
-              "to": "琉森（宿万豪万丽）",
-              "fromCoord": [
-                47.4504,
-                8.5619
-              ],
-              "toCoord": [
-                47.0502,
-                8.3102
-              ],
-              "mode": "IR70 直达火车",
-              "duration": "1h05m",
-              "kind": "transit",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            }
-          ],
-          "date": "2027-02-04",
-          "optionalStops": [
-            "rigi"
-          ],
-          "transport": [
-            {
-              "label": "ZRH → 琉森预算",
-              "full": 34,
-              "hf": 17.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            }
-          ]
-        },
-        {
-          "day": 2,
-          "hub": "因特拉肯（第1晚）",
-          "stops": [
-            "goldenpass",
-            "lauterbrunnen"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "spiez-thun",
-            "thun-oberhofen"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "Luzern",
-              "to": "Interlaken Ost",
-              "fromCoord": [
-                47.0502,
-                8.3102
-              ],
-              "toCoord": [
-                46.6904,
-                7.8693
-              ],
-              "mode": "Luzern–Interlaken Express",
-              "duration": "约1h50m",
-              "kind": "scenic",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            },
-            {
-              "from": "Interlaken Ost",
-              "to": "Lauterbrunnen",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
-                46.5935,
-                7.9091
-              ],
-              "mode": "铁路/公交（规划参考）",
-              "duration": "约20–25m×2",
-              "kind": "transit",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            }
-          ],
-          "date": "2027-02-05",
-          "optionalStops": [
-            "murren"
-          ],
-          "transport": [
-            {
-              "label": "琉森 → 因特拉肯东",
-              "full": 58,
-              "hf": 29.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            },
-            {
-              "label": "因特拉肯东 ↔ 劳特布龙嫩",
-              "full": 16.4,
-              "hf": 8.2,
-              "stp": 0,
-              "status": "verified",
-              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
-              "supersaverEligible": false,
-              "hasFirstClass": false
-            }
-          ]
-        },
-        {
-          "day": 3,
-          "hub": "因特拉肯（第2晚）",
-          "stops": [
-            "jungfraujoch"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "bern-oldtown",
-            "blausee"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "Interlaken Ost",
-              "to": "Grindelwald Terminal",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
-                46.6242,
-                8.034
-              ],
-              "mode": "铁路/公交（规划参考）",
-              "duration": "约30m×2",
-              "kind": "transit",
-              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            },
-            {
-              "from": "Grindelwald Terminal",
-              "to": "Jungfraujoch",
-              "fromCoord": [
-                46.6242,
-                8.034
-              ],
-              "toCoord": [
-                46.5475,
-                7.9851
-              ],
-              "mode": "Eiger Express＋Jungfrau铁路",
-              "duration": "约45–60m×2（含换乘估算）",
-              "kind": "scenic",
-              "fare": "201.60 / HFC100.80；STP按25%规则估151.20，实际以线路报价为准",
-              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
-            }
-          ],
-          "date": "2027-02-06",
-          "optionalStops": [
-            "grindelwald-first"
-          ],
-          "transport": [
-            {
-              "label": "因特拉肯东 ↔ Grindelwald Terminal",
-              "full": 23.2,
-              "hf": 11.6,
-              "stp": 0,
-              "status": "verified",
-              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
-              "supersaverEligible": false,
-              "hasFirstClass": false
-            }
-          ]
-        },
-        {
-          "day": 4,
-          "hub": "圣莫里茨（第1晚 · 长途铁路日）",
-          "stops": [
-            "glacier-express",
-            "st-moritz"
-          ],
-          "rainBackup": "已订全景座位通常不可任意当天改；天气差可按运营条款改同线区域列车（无强制54CHF）或整段重排，不保证原订座退款。",
-          "backupIds": [
-            "st-moritz",
-            "chur-oldtown"
-          ],
-          "timeSummary": "Brig–St.Moritz 6h22m；加因特拉肯接驳和站内余量，约8小时级移动日",
-          "legs": [
-            {
-              "from": "因特拉肯",
-              "to": "布里格",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
-                46.316,
-                7.989
-              ],
-              "mode": "铁路",
-              "duration": "约1h15m–1h40m",
-              "kind": "transit",
-              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
-              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
-            },
-            {
-              "from": "布里格",
-              "to": "圣莫里茨",
-              "fromCoord": [
-                46.316,
-                7.989
-              ],
-              "toCoord": [
-                46.4981,
-                9.8461
-              ],
-              "mode": "Glacier Express PE902",
-              "duration": "6h22m",
-              "kind": "scenic",
-              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
-              "note": "2027冬季官方表：Brig 10:14 → St.Moritz 16:36；PE920 09:14→15:36也在2/7运行。接驳至少留30分钟，未完成接驳车次验证前不可购买紧凑联程。"
-            }
-          ],
-          "date": "2027-02-07",
-          "transport": [
-            {
-              "label": "因特拉肯东 → 布里格接驳预算",
-              "full": 45,
-              "hf": 22.5,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            },
-            {
-              "label": "冰川快车 Brig → St. Moritz车票",
-              "full": 125,
-              "hf": 62.5,
-              "stp": 0,
-              "status": "verified",
-              "source": "https://glacierexpress.ch/en/price",
-              "supersaverEligible": false,
-              "hasFirstClass": true,
-              "firstFull": 214,
-              "firstHf": 107.0
-            }
-          ],
-          "reservations": {
-            "glacier-express": 54
-          },
-          "optionalStops": [
-            "landwasser"
-          ]
-        },
-        {
-          "day": 5,
-          "hub": "圣莫里茨（连住第2晚 · 世界遗产伯尔尼纳冰川线）",
-          "stops": [
-            "bernina-express"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "sils-valfex"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "圣莫里茨",
-              "to": "Alp Grüm",
-              "fromCoord": [
-                46.4981,
-                9.8461
-              ],
-              "toCoord": [
-                46.3745,
-                10.031
-              ],
-              "mode": "RhB区域列车",
-              "duration": "约1h15m×2",
-              "kind": "scenic",
-              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
-              "note": "本版不默认全程到Tirano，也不默认全景车厢。2/8周一先查冬季开行日；如改Bernina Express需按具体区间另加订座。"
-            }
-          ],
-          "date": "2027-02-08",
-          "optionalStops": [
-            "diavolezza"
-          ],
-          "transport": [
-            {
-              "label": "St.Moritz ↔ Alp Grüm同线区域列车往返预算",
-              "full": 50,
-              "hf": 25.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": false,
-              "hasFirstClass": true
-            }
-          ],
-          "reservations": {
-            "bernina-express": 0
-          }
-        },
-        {
-          "day": 6,
-          "hub": "苏黎世（连住第1晚 · 经库尔+地热温泉 · 万豪酒店）",
-          "stops": [
-            "chur-oldtown"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "tamina-gorge-badragaz",
-            "st-gallen"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "圣莫里茨",
-              "to": "库尔",
-              "fromCoord": [
-                46.4981,
-                9.8461
-              ],
-              "toCoord": [
-                46.8531,
-                9.5289
-              ],
-              "mode": "铁路",
-              "duration": "约2h–2h20m",
-              "kind": "transit",
-              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
-              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
-            },
-            {
-              "from": "库尔",
-              "to": "苏黎世",
-              "fromCoord": [
-                46.8531,
-                9.5289
-              ],
-              "toCoord": [
-                47.3779,
-                8.5402
-              ],
-              "mode": "铁路",
-              "duration": "约1h15m–1h30m",
-              "kind": "transit",
-              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
-              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
-            }
-          ],
-          "date": "2027-02-09",
-          "optionalStops": [
-            "tamina-gorge-badragaz"
-          ],
-          "transport": [
-            {
-              "label": "St.Moritz → Chur预算",
-              "full": 46,
-              "hf": 23.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            },
-            {
-              "label": "Chur → 苏黎世预算",
-              "full": 42,
-              "hf": 21.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            }
-          ]
-        },
-        {
-          "day": 7,
-          "hub": "苏黎世（连住第2晚 · 返程前一晚）",
-          "stops": [
-            "zurich-oldtown",
-            "lindt-chocolate-home"
-          ],
-          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
-          "backupIds": [
-            "lindt-chocolate-home",
-            "zurich-kunsthaus-west"
-          ],
-          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
-          "legs": [
-            {
-              "from": "苏黎世 HB",
-              "to": "瑞士莲巧克力之家 & 老城",
-              "fromCoord": [
-                47.3779,
-                8.5402
-              ],
-              "toCoord": [
-                47.3161,
-                8.5546
-              ],
-              "mode": "轻轨往返 30m",
-              "duration": "30m",
-              "kind": "transit",
-              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
-              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
-            }
-          ],
-          "date": "2027-02-10",
-          "transport": [
-            {
-              "label": "苏黎世 ↔ Kilchberg预算",
-              "full": 14,
-              "hf": 7.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": false,
-              "hasFirstClass": true
-            }
-          ]
-        },
-        {
-          "day": 8,
-          "hub": "返程（不住宿）",
-          "stops": [],
-          "transport": [
-            {
-              "label": "苏黎世HB → ZRH 单程",
-              "full": 8,
-              "hf": 4.0,
-              "stp": 0,
-              "status": "estimate",
-              "source": "https://www.sbb.ch/en",
-              "supersaverEligible": true,
-              "hasFirstClass": true
-            }
-          ],
-          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
-          "optionalStops": [],
-          "legs": [
-            {
-              "from": "苏黎世",
-              "to": "苏黎世机场",
-              "fromCoord": [
-                47.3779,
-                8.5402
-              ],
-              "toCoord": [
-                47.4504,
-                8.5619
-              ],
-              "mode": "SBB机场列车",
-              "duration": "约10–15m",
-              "kind": "transit",
-              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
-              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
-            }
-          ],
-          "date": "2027-02-11",
-          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
-          "backupIds": []
-        }
-      ],
-      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
-      "startDate": "2027-02-04",
-      "endDate": "2027-02-11",
-      "nights": 7,
-      "revision": 2
+      "hotelCount": 2,
+      "hotelChanges": 1,
+      "hotelRule": "每个住宿地连住同一家酒店；实际物业与三成人房型待选择。",
+      "overviewInfo": {
+        "scenes": [
+          "伯尔尼住宿基地，日游瀑布谷与米伦",
+          "蒙特勒西庸城堡与湖岸",
+          "卢塞恩老城、圣加仑及苏黎世"
+        ]
+      }
     },
     {
       "id": "classic-7d",
@@ -3145,11 +2179,11 @@
     },
     {
       "id": "feb-weekday-axis",
-      "featured": false,
-      "badge": "待选优化 · 格林德瓦平日3晚",
-      "name": "避峰候选：苏黎世3晚＋格林德瓦3晚＋苏黎世1晚",
-      "stayPlan": "2/4–7 苏黎世3晚 → 2/7–10 格林德瓦3晚 → 2/10–11 苏黎世1晚；可回同一家苏黎世酒店，但共3个住宿段。",
-      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "featured": true,
+      "badge": "平日格林德瓦",
+      "name": "苏黎世3晚＋格林德瓦3晚＋苏黎世1晚",
+      "stayPlan": "2/4–7 苏黎世3晚 → 2/7–10 格林德瓦3晚 → 2/10–11 苏黎世1晚；可回同一家苏黎世酒店，但共3个住宿段。 苏黎世前后返住同一家酒店。",
+      "transitTag": "按2家酒店规划 · 3段住宿 · 换酒店2次",
       "days": 8,
       "pace": "relaxed",
       "mode": "transit",
@@ -3636,13 +2670,45 @@
       "startDate": "2027-02-04",
       "endDate": "2027-02-11",
       "nights": 7,
-      "revision": 2
+      "revision": 2,
+      "staySegments": [
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-07",
+          "nights": 3
+        },
+        {
+          "hotelKey": "grindelwald",
+          "base": "格林德瓦",
+          "checkIn": "2027-02-07",
+          "checkOut": "2027-02-10",
+          "nights": 3
+        },
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-10",
+          "checkOut": "2027-02-11",
+          "nights": 1
+        }
+      ],
+      "hotelCount": 2,
+      "hotelChanges": 2,
+      "hotelRule": "苏黎世前后两段须回同一家酒店，才按2家酒店计；转场2次，不是只搬一次。",
+      "overviewInfo": {
+        "scenes": [
+          "苏黎世基地日游卢塞恩，晴天可瑞吉",
+          "平日连住格林德瓦，First、少女峰与山村按天气换日",
+          "返程前一晚回苏黎世，前后入住同一家酒店"
+        ]
+      }
     },
     {
       "id": "feb-reference-bern",
-      "name": "之前方案A · 因特拉肯＋伯尔尼慢游",
-      "reference": true,
-      "featured": false,
+      "name": "因特拉肯3晚＋伯尔尼2晚＋苏黎世2晚",
+      "featured": true,
       "revision": 1,
       "days": 8,
       "nights": 7,
@@ -3652,8 +2718,8 @@
       "mode": "transit",
       "gateway": "zurich",
       "stayPlan": "2/4–7因特拉肯3晚 → 2/7–9伯尔尼2晚 → 2/9–11苏黎世2晚",
-      "transitTag": "8个日期 / 7晚 · 3个住宿地 · 2次换酒店",
-      "desc": "原版基准：First、劳特布龙嫩/温根、图恩、伯尔尼老城；2/10从苏黎世日游卢塞恩。和现有“伯尔尼4晚”版住宿节奏不同。",
+      "transitTag": "按3家酒店规划 · 3段住宿 · 换酒店2次",
+      "desc": "慢游路线：First、劳特布龙嫩/温根、图恩、伯尔尼老城；2/10从苏黎世日游卢塞恩。和现有“伯尔尼4晚”版住宿节奏不同。",
       "referenceInfo": {
         "origin": "由2026-12-13原手册及2026-12-22旧网站方案迁入；保留原住宿日序，交通预算与冬季限制按本次复核更新。",
         "warning": "周一历史与爱因斯坦博物馆、克利中心闭馆；用自然历史博物馆14:00后或拱廊替换。",
@@ -4290,13 +3356,39 @@
         "bern-oldtown",
         "zurich-oldtown",
         "kapellbruecke"
-      ]
+      ],
+      "badge": "伯尔尼慢游",
+      "staySegments": [
+        {
+          "hotelKey": "interlaken",
+          "base": "因特拉肯",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-07",
+          "nights": 3
+        },
+        {
+          "hotelKey": "bern",
+          "base": "伯尔尼",
+          "checkIn": "2027-02-07",
+          "checkOut": "2027-02-09",
+          "nights": 2
+        },
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-09",
+          "checkOut": "2027-02-11",
+          "nights": 2
+        }
+      ],
+      "hotelCount": 3,
+      "hotelChanges": 2,
+      "hotelRule": "每个住宿地连住同一家酒店；实际物业与三成人房型待选择。"
     },
     {
       "id": "feb-reference-lucerne",
-      "name": "之前方案B · 卢塞恩住宿深度游",
-      "reference": true,
-      "featured": false,
+      "name": "因特拉肯3晚＋卢塞恩2晚＋苏黎世2晚",
+      "featured": true,
       "revision": 1,
       "days": 8,
       "nights": 7,
@@ -4306,7 +3398,7 @@
       "mode": "transit",
       "gateway": "zurich",
       "stayPlan": "2/4–7因特拉肯3晚 → 2/7–9卢塞恩2晚 → 2/9–11苏黎世2晚",
-      "transitTag": "8个日期 / 7晚 · 3个住宿地 · 2次换酒店",
+      "transitTag": "按3家酒店规划 · 3段住宿 · 换酒店2次",
       "desc": "把原来伯尔尼两晚换成卢塞恩两晚：布吕尼希景观线转场；完整一天只选瑞吉、交通博物馆、狂欢节或皮拉图斯。2/10留苏黎世，不重复往返。",
       "referenceInfo": {
         "origin": "由2026-12-13原手册及2026-12-22旧网站方案迁入；保留原住宿日序，交通预算与冬季限制按本次复核更新。",
@@ -4957,13 +4049,39 @@
         "kapellbruecke",
         "rigi",
         "zurich-oldtown"
-      ]
+      ],
+      "badge": "卢塞恩深度",
+      "staySegments": [
+        {
+          "hotelKey": "interlaken",
+          "base": "因特拉肯",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-07",
+          "nights": 3
+        },
+        {
+          "hotelKey": "lucerne",
+          "base": "卢塞恩",
+          "checkIn": "2027-02-07",
+          "checkOut": "2027-02-09",
+          "nights": 2
+        },
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-09",
+          "checkOut": "2027-02-11",
+          "nights": 2
+        }
+      ],
+      "hotelCount": 3,
+      "hotelChanges": 2,
+      "hotelRule": "每个住宿地连住同一家酒店；实际物业与三成人房型待选择。"
     },
     {
       "id": "feb-reference-riviera",
-      "name": "之前方案C · 日内瓦湖区深度游",
-      "reference": true,
-      "featured": false,
+      "name": "因特拉肯3晚＋蒙特勒2晚＋苏黎世2晚",
+      "featured": true,
       "revision": 1,
       "days": 8,
       "nights": 7,
@@ -4973,7 +4091,7 @@
       "mode": "transit",
       "gateway": "zurich",
       "stayPlan": "2/4–7因特拉肯3晚 → 2/7–9蒙特勒2晚 → 2/9–11苏黎世2晚",
-      "transitTag": "8个日期 / 7晚 · 3个住宿地 · 2次换酒店",
+      "transitTag": "按3家酒店规划 · 3段住宿 · 换酒店2次",
       "desc": "沿GoldenPass Express到蒙特勒，完整一天以西庸城堡和沃韦为核心。洛桑/拉沃与卓别林是整日替换，不全部叠加。可比较沃韦酒店，改基地须加接驳。",
       "referenceInfo": {
         "origin": "由2026-12-13原手册及2026-12-22旧网站方案迁入；保留原住宿日序，交通预算与冬季限制按本次复核更新。",
@@ -5679,13 +4797,39 @@
         "vevey-chaplin",
         "zurich-oldtown",
         "kapellbruecke"
-      ]
+      ],
+      "badge": "日内瓦湖区深度",
+      "staySegments": [
+        {
+          "hotelKey": "interlaken",
+          "base": "因特拉肯",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-07",
+          "nights": 3
+        },
+        {
+          "hotelKey": "montreux",
+          "base": "蒙特勒",
+          "checkIn": "2027-02-07",
+          "checkOut": "2027-02-09",
+          "nights": 2
+        },
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-09",
+          "checkOut": "2027-02-11",
+          "nights": 2
+        }
+      ],
+      "hotelCount": 3,
+      "hotelChanges": 2,
+      "hotelRule": "每个住宿地连住同一家酒店；实际物业与三成人房型待选择。"
     },
     {
       "id": "feb-reference-lausanne",
-      "name": "之前方案D · 湖区替换：洛桑浅游",
-      "reference": true,
-      "featured": false,
+      "name": "因特拉肯3晚＋蒙特勒2晚＋苏黎世2晚",
+      "featured": true,
       "revision": 1,
       "days": 8,
       "nights": 7,
@@ -5695,8 +4839,8 @@
       "mode": "transit",
       "gateway": "zurich",
       "stayPlan": "2/4–7因特拉肯3晚 → 2/7–9蒙特勒2晚 → 2/9–11苏黎世2晚",
-      "transitTag": "8个日期 / 7晚 · 3个住宿地 · 2次换酒店",
-      "desc": "原湖区深度版的洛桑分支独立列出方便比较：住宿仍以蒙特勒两晚计，2/8用洛桑老城＋Ouchy替换城堡/沃韦。晴朗无冰时才以一个拉沃村短停替换较长湖岸停留。",
+      "transitTag": "按3家酒店规划 · 3段住宿 · 换酒店2次",
+      "desc": "湖区路线的洛桑分支：住宿仍以蒙特勒两晚计，2/8用洛桑老城＋Ouchy替换城堡/沃韦。晴朗无冰时才以一个拉沃村短停替换较长湖岸停留。",
       "referenceInfo": {
         "origin": "由2026-12-13原手册及2026-12-22旧网站方案迁入；保留原住宿日序，交通预算与冬季限制按本次复核更新。",
         "warning": "2/8周一奥林匹克博物馆闭馆，只安排老城与Ouchy；拉沃是好天气短线，不是雨天徒步。若改住Château d’Ouchy或Modern Times，须重算基地接驳。",
@@ -6406,7 +5550,34 @@
         "lausanne-olympic",
         "zurich-oldtown",
         "kapellbruecke"
-      ]
+      ],
+      "badge": "洛桑浅游分支",
+      "staySegments": [
+        {
+          "hotelKey": "interlaken",
+          "base": "因特拉肯",
+          "checkIn": "2027-02-04",
+          "checkOut": "2027-02-07",
+          "nights": 3
+        },
+        {
+          "hotelKey": "montreux",
+          "base": "蒙特勒",
+          "checkIn": "2027-02-07",
+          "checkOut": "2027-02-09",
+          "nights": 2
+        },
+        {
+          "hotelKey": "zurich",
+          "base": "苏黎世",
+          "checkIn": "2027-02-09",
+          "checkOut": "2027-02-11",
+          "nights": 2
+        }
+      ],
+      "hotelCount": 3,
+      "hotelChanges": 2,
+      "hotelRule": "每个住宿地连住同一家酒店；实际物业与三成人房型待选择。"
     }
   ],
   "geo": {
@@ -7146,15 +6317,16 @@
     "adults": 3,
     "arrive": "ZRH 06:55",
     "depart": "ZRH 13:50",
-    "baggage": "按所持电子票核验托运与手提额度；当前按登机箱规划，不将东航所有票价概括为无托运。"
+    "baggage": "按所持电子票核验托运与手提额度；当前按登机箱规划，不将东航所有票价概括为无托运。",
+    "maxHotels": 3
   },
   "review": {
     "date": "2026-12-30",
     "revision": 2,
-    "intro": "8个出行日期、7晚；所有方案补独立返程日。常规铁路为逐段预算预留，非实时车票报价；酒店按间/晚参考，非指定日期三成人报价。",
+    "intro": "8个出行日期、7晚；所有候选已合并到同一选择区，最多三家酒店。常规铁路为逐段预算预留，酒店按间/晚参考，均非指定日期三成人实时报价。",
     "recommendation": "首次冬季：卢塞恩深度游优于只逛洛桑老城与Ouchy湖岸；日内瓦湖区的蒙特勒、西庸城堡、沃韦整套路线则提供更丰富的法语湖城体验。已安排First后，瑞吉不必再作为必登山。",
     "carnival": "2027年2月4–9日卢塞恩狂欢节；2月8日06:00有活动、14:00有Wey游行。住老城须接受清晨/夜间鼓乐与人群；图安静可住苏黎世，卢塞恩做日游。",
-    "weekend": "避峰候选：2/4–7苏黎世3晚，2/7–10格林德瓦3晚，2/10–11苏黎世1晚。保留原选项零作为对照，并提供独立候选按钮；平日更便宜尚未取得同房型/同取消条件报价证实。",
+    "weekend": "避峰候选：2/4–7苏黎世3晚，2/7–10格林德瓦3晚，2/10–11苏黎世1晚。已与其他路线合并为下方“平日格林德瓦”选项；平日更便宜尚未取得同房型/同取消条件报价证实。",
     "weather": "高山大风/白茫茫时，不用另一座高山作坏天气备选；小雨可选老城短走，持续雨雪优先室内。蓝湖、城堡庭院、酒店外池仍属于户外或半户外；先查到达交通。",
     "sources": [
       {
@@ -7199,10 +6371,22 @@
       }
     ]
   },
-  "referencePlans": {
+  "retiredPresets": [
+    {
+      "id": "feb-classic-nonskier",
+      "name": "2月德法双语区全景8天7晚（琉森+少女峰+蒙特勒湖堡+苏黎世）",
+      "reason": "超过本次最多三家酒店的限制，已移除候选。"
+    },
+    {
+      "id": "feb-snow-trains",
+      "name": "2月雪国三条景观铁路线8天7晚（Brünig＋冰川快车＋伯尔尼纳区域列车）",
+      "reason": "超过本次最多三家酒店的限制，已移除候选。"
+    }
+  ],
+  "planOptions": {
     "updated": "2026-12-30",
     "sourceDate": "2026-12-22",
-    "intro": "之前讨论过的路线，独立保留供参考选择；每套仍为8个日期、7晚。主线和可选项分开，价格按当前预算参数估算。",
+    "intro": "所有二月候选合并比较：最多三家酒店，8个日期、7晚。每地连住同一家；苏黎世返住单独标明。",
     "hotels": [
       {
         "name": "Grand Hotel Suisse Majestic · 傲途格精选",
@@ -7252,7 +6436,6 @@
         "location": "Sempacherstrasse公园旁，车站和老城步行方便；电影主题设计，先确认是否适合三人偏好。",
         "id": "atelier"
       }
-    ],
-    "earlyZermatt": "更早也讨论过：2/4卢塞恩1晚 → 2/5–8格林德瓦3晚 → 2/8–10采尔马特2晚 → 2/10–11苏黎世1晚。现保留为历史路线对照：4个住宿地、3次换酒店；二月不含利菲尔湖倒影、五湖夏季徒步或放牧羊群。本轮未重算该旧线全程交通及房费，仍以晴天整日替换思路为主，不纳入当前预算排名。"
+    ]
   }
 }

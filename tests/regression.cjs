@@ -56,7 +56,7 @@ test('return rail legs and repeated attraction days counted once per occurrence'
  assert.equal(b.railFullPerAdult,40);assert.equal(b.attrFullPerAdult,152);
 });
 test('scenic rail fare appears only in ledger, reservation never halved',()=>{
- const p=cfg.presets.find(p=>p.id==='feb-snow-trains');const b=compute({...p,schedule:p.daysPlan});
+ const b=compute({days:1,schedule:[{day:1,stops:['glacier-express'],transport:[{label:'冰川快车 Brig → St.Moritz',full:125,hf:62.5,stp:0}],reservations:{'glacier-express':54}}]});
  const a=b.attractionItems.find(x=>x.id==='glacier-express');
  assert.equal(a.full,54);assert.equal(a.hf,54);assert.equal(a.stp,54);
  const rail=b.railLegs.find(x=>/冰川快车/.test(x.label));assert.equal(rail.full,125);assert.equal(rail.hf,62.5);
@@ -112,9 +112,9 @@ test('v2 custom share uses stable IDs and retains an empty final day',()=>{
  const hash=planner.encodeShareHash();assert.ok(hash.includes('kapellbruecke'));
  const decoded=planner.decodeShareHash(hash);assert.equal(decoded.schedule.length,2);assert.equal(decoded.schedule[1].stops.length,0);assert.equal(decoded.endDate,p.endDate);
 });
-test('restored references keep five featured plans and restore guidance through storage and v2 shares',()=>{
- assert.equal(cfg.presets.filter(p=>p.featured).length,5);
- const refs=cfg.presets.filter(p=>p.reference);assert.equal(refs.length,4);
+test('merged options retain restored daily guidance through storage and v2 shares',()=>{
+ assert.equal(cfg.presets.filter(p=>p.featured).length,8);
+ const refs=cfg.presets.filter(p=>p.referenceInfo);assert.equal(refs.length,4);
  for(const pr of refs){
   storage=null;const planner=create();planner.loadPreset(pr);
   const active=planner.getActive();assert.equal(active.schedule[3].title,pr.daysPlan[3].title);
@@ -131,5 +131,24 @@ test('town-only reference visits exclude composite museum and cable-car fees; GP
  const gpx=b.attractionItems.find(x=>x.id==='goldenpass');assert.equal(gpx.full,20);assert.equal(gpx.hf,20);assert.equal(gpx.stp,20);
  const l=compute({...find('feb-reference-lausanne'),schedule:find('feb-reference-lausanne').daysPlan});
  assert.equal(l.attractionItems.find(x=>x.id==='lausanne-olympic').full,0);
+});
+test('all selectable winter options stay within three hotels and cover seven nights without gaps',()=>{
+ const options=cfg.presets.filter(p=>p.featured);assert.equal(options.length,8);assert.equal(cfg.trip.maxHotels,3);
+ for(const pr of options){
+  const keys=new Set(pr.staySegments.map(s=>s.hotelKey));assert.ok(keys.size<=3);assert.equal(pr.hotelCount,keys.size);
+  assert.equal(pr.hotelChanges,pr.staySegments.length-1);assert.equal(pr.staySegments.reduce((s,h)=>s+h.nights,0),7);
+  assert.equal(pr.staySegments[0].checkIn,'2027-02-04');assert.equal(pr.staySegments.at(-1).checkOut,'2027-02-11');
+  for(let i=1;i<pr.staySegments.length;i++)assert.equal(pr.staySegments[i-1].checkOut,pr.staySegments[i].checkIn);
+ }
+ const weekday=options.find(p=>p.id==='feb-weekday-axis');assert.equal(weekday.hotelCount,2);assert.equal(weekday.hotelChanges,2);
+ assert.equal(weekday.staySegments[0].hotelKey,weekday.staySegments[2].hotelKey);
+});
+test('removed four-hotel presets cannot be loaded by canonical share; local edited drafts stay marked',()=>{
+ for(const id of ['feb-classic-nonskier','feb-snow-trains']){
+  assert.ok(!cfg.presets.some(p=>p.id===id));storage=null;assert.equal(create().decodeShareHash('#share=v2|p|'+id+'|2|'),null);
+  storage=JSON.stringify({activeId:'old',plans:[{id:'old',name:'my old notes',presetId:id,saved:['kapellbruecke'],schedule:[{stops:['kapellbruecke']}]}]});
+  const planner=create();assert.equal(planner.getActive().retiredPresetId,id);assert.equal(planner.getActive().name,'my old notes');
+  planner.loadPreset(minimal);assert.equal(planner.getActive().retiredPresetId,undefined);
+ }
 });
 console.log(`${passed} regression checks passed.`);

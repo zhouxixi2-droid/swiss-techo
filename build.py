@@ -108,6 +108,22 @@ def validate_data(cfg: dict, glossary: list, book: dict, photos: dict) -> dict:
     for preset in cfg.get("presets", []):
         if not preset.get("id", "").startswith("feb-"):
             continue
+        # Curated winter options must honor the user's maximum of three hotels.
+        stays = preset.get("staySegments", [])
+        hotel_keys = {s.get("hotelKey") for s in stays}
+        if not stays or None in hotel_keys or "" in hotel_keys or not 1 <= len(hotel_keys) <= cfg["trip"]["maxHotels"]:
+            raise ValueError(f"{preset['id']}: missing stays or exceeds hotel limit")
+        if preset.get("hotelCount") != len(hotel_keys) or preset.get("hotelChanges") != len(stays) - 1:
+            raise ValueError(f"{preset['id']}: hotel count/change metadata disagree")
+        expected_checkin = preset["startDate"]
+        for stay in stays:
+            checkin = datetime.date.fromisoformat(stay["checkIn"])
+            checkout = datetime.date.fromisoformat(stay["checkOut"])
+            if stay["checkIn"] != expected_checkin or (checkout-checkin).days != stay["nights"] or stay["nights"] <= 0:
+                raise ValueError(f"{preset['id']}: stay dates/nights disagree")
+            expected_checkin = stay["checkOut"]
+        if expected_checkin != preset["endDate"] or sum(s["nights"] for s in stays) != preset["nights"]:
+            raise ValueError(f"{preset['id']}: stays must cover every night exactly once")
         start = datetime.date.fromisoformat(preset["startDate"])
         end = datetime.date.fromisoformat(preset["endDate"])
         days = preset.get("daysPlan", [])

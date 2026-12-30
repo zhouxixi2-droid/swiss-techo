@@ -330,6 +330,8 @@
               saved:validIds(p.saved), selectedDay:Math.max(0, Math.min(30, Number(p.selectedDay)||0)), schedule:[] };
             const preset = (this.cfg.presets || []).find(pr => pr.id === p.presetId);
             if (preset) clean.presetId=preset.id;
+            const retired=(this.cfg.retiredPresets||[]).find(pr=>pr.id===p.presetId || pr.id===p.retiredPresetId);
+            if (retired) clean.retiredPresetId=retired.id;
             for (const key of ["startDate","endDate"]) if (/^\d{4}-\d{2}-\d{2}$/.test(p[key] || "")) clean[key]=p[key];
             clean.presetRevision=Number(p.presetRevision)||0;
             if (typeof p.stayPlan === "string") clean.stayPlan=p.stayPlan.slice(0,1000);
@@ -451,6 +453,7 @@
     loadPreset(preset) {
       const p = this.getActive();
       p.presetId = preset.id || "";
+      delete p.retiredPresetId;
       p.presetRevision = preset.revision || 0;
       p.startDate = preset.startDate || "";
       p.endDate = preset.endDate || "";
