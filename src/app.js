@@ -56,10 +56,13 @@
     adults: 3,
     kids: 0,
     diningTier: 95,
-    hotelRooms: 1,
+    hotelRooms: 2,
     hotelNightlyChf: 380,
     pointsNights: 0,
     fxRate: 8.25,
+    cityTaxPerNight: 4,
+    otherChf: 300,
+    contingencyPct: 10,
     supersaverDiscount: false,
     firstClass: false,
     selectedPass: "", // "" = auto-pick cheapest
@@ -241,7 +244,7 @@
       <div class="hero-media">
         <div class="hero-photo-wrap" data-photo-fallback="1">
           <img class="hero-photo" src="${esc(photo.src)}" alt="${esc(node.name)}" loading="eager" referrerpolicy="no-referrer"
-               onerror="this.parentElement.outerHTML=this.parentElement.nextElementSibling.innerHTML">
+               onerror="this.parentElement.outerHTML=this.parentElement.nextElementSibling.innerHTML+'<p class=budget-scope>实景照片暂未加载，当前为导览示意；联网后可刷新重试。</p>'">
           ${creditEl}
         </div>
         <template>${svg}</template>
@@ -278,7 +281,7 @@
       links.push({
         icon: "☁",
         label: "MeteoSwiss 天气",
-        url: `https://www.meteoswiss.admin.ch/local-forecasts/${encodeURIComponent(qName.toLowerCase())}.html`,
+        url: "https://www.meteoswiss.admin.ch/",
       });
     }
 
@@ -629,10 +632,12 @@
             <span class="brand-pill ${bCls}">${esc(h.brand || h.group)}</span>
           </div>
           <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
-            ${h.priceChf ? `<span class="price-tag">约 ${h.priceChf} CHF/晚</span>` : ""}
+            ${h.priceChf ? `<span class="price-tag">预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）</span>` : ""}
             ${h.pointsHint ? `<span class="pts-tag" style="margin-top:0">${esc(h.pointsHint)}</span>` : ""}
           </div>
           <p class="shop-why" style="margin-top:7px">${esc(h.why)}</p>
+          <p class="hotel-verification">${esc(h.occupancyNote || "三成人入住须按可售房型和酒店书面确认，不以会员升级作为保证。")}</p>
+          ${h.verification ? `<small>${esc(h.verification.status)} · ${esc(h.verification.checkedAt || "")} ${h.verification.url ? `<a href="${esc(h.verification.url)}" target="_blank" rel="noopener noreferrer">查官方来源</a>` : ""}</small>` : ""}
         </div>
         <div class="shop-foot">
           <span>${esc(h.tips || "")}</span>
@@ -753,7 +758,7 @@
     return `
       <div class="eyebrow">HOTELS & DINING · 万豪/希尔顿酒店与美食指南</div>
       <h1 class="page-title">全瑞 12 城万豪/希尔顿优选酒店与必吃餐厅</h1>
-      <p class="page-sub">真实核验全瑞 Marriott Bonvoy、Hilton Honors（含 SLH 合作度假村）分布，实话标注无直营连锁的山区小镇并提供车站零步行平替，同时附各城经典瑞士馆子与高性价比餐厅人均参考。</p>
+      <p class="page-sub">品牌参与情况与具体房型分开核验。价格均为旧版预算参考，未取得2027年2月三成人实时可售报价；积分数也不是保证兑换价。以各卡片官方来源、实际日期和入住人数查询为准。</p>
 
       <div class="filter-group">
         <div class="filter-group-title">按城市 / 度假区筛选</div>
@@ -770,6 +775,12 @@
 
       ${sections || `<div class="highlights-box"><p style="margin:0">该筛选条件下暂无匹配酒店或餐厅，切换「全部」查看该城精选。</p></div>`}
     `;
+  }
+
+  function renderWinterReview() {
+    const r=CFG.review; if (!r) return "";
+    const candidate=CFG.presets.find(p=>p.id==="feb-weekday-axis");
+    return `<section class="review-box winter-review"><h2>2027年2月：已复核与待决定</h2><p>${esc(r.intro)}</p><p><strong>我的取舍：</strong>${esc(r.recommendation)}</p><p>${esc(r.carnival)}</p><p>${esc(r.weather)}</p><details><summary>格林德瓦避周末候选与官方核验来源（${esc(r.date)}）</summary><p>${esc(r.weekend)}</p>${candidate ? `<button type="button" class="btn" data-load-preset="${candidate.id}">载入平日格林德瓦候选</button>`:""}<ul>${r.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("")}</ul></details></section>`;
   }
 
   /* ---------- Live Trip Budget Calculator Panel (Inside #plan) ---------- */
@@ -791,15 +802,15 @@
         title: `瑞士旅行通票 (${b.stpTier.label})`,
         perAdult: b.stpTotalPerAdult,
         group: b.stpGroupTotal,
-        sub: `通票 ${b.stpBasePerAdult} + 折后景点/订座 ${Math.round(b.attrStpPerAdult)} CHF/人（普通火车/湖船/博物馆全免）`,
+        sub: `通票 ${b.stpBasePerAdult} + 折后景点/订座 ${Math.round(b.attrStpPerAdult)} CHF/人（仅适用网络内交通及参与博物馆，额外费另计）`,
       },
       {
         id: "hf",
-        title: `瑞士半价卡 (120 CHF) + 5折购票`,
+        title: `瑞士半价卡 (150 CHF) + 按适用范围购票`,
         perAdult: b.hfTotalPerAdult,
         group: b.hfGroupTotal,
-        sub: `半价卡 120 + 折后铁路 ${b.railHfPerAdult} + 折后景点 ${Math.round(b.attrHfPerAdult)} CHF/人${
-          budgetOpts.supersaverDiscount ? "（含早鸟20%折）" : ""
+        sub: `半价卡 150 + 折后铁路 ${b.railHfPerAdult} + 折后景点 ${Math.round(b.attrHfPerAdult)} CHF/人${
+          budgetOpts.supersaverDiscount ? "（含部分可用铁路再省20%的假设）" : ""
         }`,
       },
       {
@@ -816,10 +827,10 @@
         (l) => `
         <tr>
           <td>${esc(l.label)}</td>
-          <td>~${l.km} km</td>
+          <td>${l.estimated ? "估算预留" : "运营方票价"}</td>
           <td>${l.full} CHF</td>
-          <td style="color:var(--spruce);font-weight:700">0 CHF（免）</td>
-          <td>${Math.round(l.full * 0.5 * (budgetOpts.supersaverDiscount ? 0.8 : 1))} CHF</td>
+          <td style="color:var(--spruce);font-weight:700">${l.stp} CHF</td>
+          <td>${l.hf} CHF</td>
         </tr>
       `
       )
@@ -842,8 +853,8 @@
     return `
       <section class="budget-panel" id="budgetPanel" data-noswipe="1">
         <div class="budget-head">
-          <h2>💰 路上铁路 + 景点 + 餐饮 + 住宿 · 全自动费用计算器</h2>
-          <small>按当前行程实时核算（1 CHF ≈ ¥${fx.toFixed(2)}，不含国际机票）</small>
+          <h2>💰 铁路 + 景点 + 餐饮 + 住宿 · 预算估算器</h2>
+          <small>按当前行程实时核算（${b.totalDays}个日期 / ${b.totalNights}晚；汇率为手动假设1 CHF ≈ ¥${fx.toFixed(2)}；不含国际机票）</small>
         </div>
 
         <div class="budget-controls">
@@ -854,7 +865,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="bKids">6–15岁儿童（家庭卡免）</label>
+            <label for="bKids">6–15岁儿童（资格/门票另核）</label>
             <select id="bKids">
               ${[0, 1, 2, 3].map((n) => `<option value="${n}"${budgetOpts.kids === n ? " selected" : ""}>${n} 位儿童</option>`).join("")}
             </select>
@@ -878,15 +889,19 @@
             <input type="number" id="bNightly" min="0" max="2000" step="20" value="${budgetOpts.hotelNightlyChf}">
           </div>
           <div class="field">
-            <label for="bPtsNights">万豪/希尔顿积分抵扣</label>
+            <label for="bPtsNights">积分抵扣房晚数（间夜）</label>
             <select id="bPtsNights">
-              ${Array.from({ length: Math.min(10, b.totalNights + 1) }, (_, i) => i)
-                .map((n) => `<option value="${n}"${budgetOpts.pointsNights === n ? " selected" : ""}>${n === 0 ? "不抵扣 (0晚)" : `积分换 ${n} 晚免现金`}</option>`)
+              ${Array.from({ length: b.totalNights * budgetOpts.hotelRooms + 1 }, (_, i) => i)
+                .map((n) => `<option value="${n}"${budgetOpts.pointsNights === n ? " selected" : ""}>${n === 0 ? "不抵扣 (0晚)" : `积分换 ${n} 间夜免房费`}</option>`)
                 .join("")}
             </select>
           </div>
+          <div class="field"><label for="bCityTax">城市税预留 (CHF/人/晚)</label><input id="bCityTax" type="number" min="0" max="30" step="0.5" value="${budgetOpts.cityTaxPerNight}"></div>
+          <div class="field"><label for="bOther">其他全员费用预留 (CHF)</label><input id="bOther" type="number" min="0" max="10000" step="10" value="${budgetOpts.otherChf}"></div>
+          <div class="field"><label for="bBuffer">机动预留 (%)</label><input id="bBuffer" type="number" min="0" max="100" value="${budgetOpts.contingencyPct}"></div>
+          <div class="field"><label for="bFx">手动汇率 CHF → CNY</label><input id="bFx" type="number" min="0.01" max="100" step="0.01" value="${budgetOpts.fxRate}"></div>
           <div class="budget-checks">
-            <label><input type="checkbox" id="bSupersaver"${budgetOpts.supersaverDiscount ? " checked" : ""}> 半价卡配合 SBB 早鸟票（火车再省约 20%）</label>
+            <label><input type="checkbox" id="bSupersaver"${budgetOpts.supersaverDiscount ? " checked" : ""}> 敏感性情景：可用铁路段早鸟价再省20%（不保证有票）</label>
             <label><input type="checkbox" id="bFirstClass"${budgetOpts.firstClass ? " checked" : ""}> 全程升一等座（1st Class）</label>
           </div>
         </div>
@@ -922,7 +937,7 @@
             <span>≈ ¥${toRmb(b.diningGroup)}</span>
           </div>
           <div class="bkpi">
-            <small>酒店现金（${b.paidNights}晚付费${b.pointsNights ? ` / ${b.pointsNights}晚积分` : ""}）</small>
+            <small>酒店房费（${b.paidNights}间夜付费${b.pointsNights ? ` / ${b.pointsNights}间夜积分` : ""}）</small>
             <strong>${fmtC(b.hotelGroup)} CHF</strong>
             <span>≈ ¥${toRmb(b.hotelGroup)}</span>
           </div>
@@ -933,16 +948,18 @@
           </div>
         </div>
 
+        <p class="budget-scope">城市税预留 ${b.cityTaxGroup} CHF + 其他费用 ${b.otherGroup} CHF（保险、通信、储物柜、加床等按实际改填；未自动连接签证/酒店账单）+ 机动预留 ${b.contingencyGroup} CHF 已计入总额。积分只抵房费，不默认抵城市税。酒店均价不是三成人实时报价。</p>
+        <details class="review-box" ${b.incomplete ? "open" : ""}><summary>${b.incomplete ? "存在未计价项目：当前只是已计项目小计" : "预算口径与待确认条件"}</summary><ul>${b.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>
         <details class="budget-details">
           <summary>📋 展开查看：逐程 SBB 铁路票价明细（${b.railLegs.length} 程）& 逐景点缆车门票比价表（${b.attractionItems.length} 项）</summary>
           <div class="budget-details-body">
             <table class="techo-table" style="margin-bottom:12px">
-              <caption>一、路上 SBB 跨城铁路与短驳单人参考价</caption>
-              <thead><tr><th>路段</th><th>参考距</th><th>裸买原价</th><th>瑞士旅行通票</th><th>半价卡实付</th></tr></thead>
+              <caption>一、逐段交通账本：预算预留与运营方票价分开</caption>
+              <thead><tr><th>路段</th><th>价格性质</th><th>裸买原价</th><th>瑞士旅行通票</th><th>半价卡实付</th></tr></thead>
               <tbody>
                 ${railRows}
                 <tr style="font-weight:700;background:var(--paper-2)">
-                  <td>铁路单人小计</td><td>—</td><td>${b.railFullPerAdult} CHF</td><td style="color:var(--spruce)">0 CHF（含通票）</td><td>${b.railHfPerAdult} CHF</td>
+                  <td>铁路单人小计</td><td>—</td><td>${b.railFullPerAdult} CHF</td><td style="color:var(--spruce)">${b.railStpPerAdult} CHF</td><td>${b.railHfPerAdult} CHF</td>
                 </tr>
               </tbody>
             </table>
@@ -952,7 +969,7 @@
               <tbody>
                 ${attrRows}
                 <tr style="font-weight:700;background:var(--paper-2)">
-                  <td>景点/缆车单人小计</td><td>${Math.round(b.attrFullPerAdult)} CHF</td><td>${Math.round(b.attrStpPerAdult)} CHF</td><td>${Math.round(b.attrHfPerAdult)} CHF</td><td>不含通票本金(${b.stpBasePerAdult})与半价卡本金(120)</td>
+                  <td>景点/缆车单人小计</td><td>${Math.round(b.attrFullPerAdult)} CHF</td><td>${Math.round(b.attrStpPerAdult)} CHF</td><td>${Math.round(b.attrHfPerAdult)} CHF</td><td>不含通票本金(${b.stpBasePerAdult})与半价卡本金(150)</td>
                 </tr>
               </tbody>
             </table>
@@ -1141,6 +1158,7 @@
               : ""
           }
           ${renderTravelLinks(node)}
+          ${node.winterReview ? `<div class="winter-fact"><strong>二月出行核验 · ${esc(node.winterReview.date)}</strong><p>${esc(node.winterReview.note)}</p><a href="${esc(node.winterReview.url)}" target="_blank" rel="noopener noreferrer">查看运营方/旅游局来源</a></div>` : ""}
         </div>
       </div>
     `;
@@ -1426,20 +1444,12 @@
     `;
 
     const featuredPresets = CFG.presets.filter((pr) => pr.featured);
-    const otherPresets = CFG.presets.filter((pr) => !pr.featured);
+    const otherPresets = CFG.presets.filter((pr) => !pr.featured && !pr.id.startsWith("feb-"));
 
     const matchedPreset =
       CFG.presets.find((pr) => (p.presetId && pr.id === p.presetId) || pr.name === p.name) || null;
-    if (matchedPreset && Array.isArray(matchedPreset.daysPlan) && p.schedule.length) {
-      p.schedule.forEach((d) => {
-        const pd = matchedPreset.daysPlan.find((x) => x.day === d.day);
-        if (pd) {
-          if (!d.legs && Array.isArray(pd.legs)) d.legs = pd.legs;
-          if (!d.timeSummary && pd.timeSummary) d.timeSummary = pd.timeSummary;
-          if (!d.costSummary && pd.costSummary) d.costSummary = pd.costSummary;
-        }
-      });
-    }
+    const legacyNotice = matchedPreset && p.presetRevision !== matchedPreset.revision
+      ? `<div class="review-box"><strong>这是已保存的旧版方案，已保留你的选择。</strong>旧版日期/交通账本未自动覆盖；点击下方同名预设可载入本次修正版。当前不把旧几何票价当作准确预算。</div>` : "";
 
     const compareRowsHtml = featuredPresets
       .map((pr) => {
@@ -1450,9 +1460,9 @@
           const simPlan = {
             id: pr.id,
             name: pr.name,
-            days: pr.days,
+            days: pr.days, startDate: pr.startDate, endDate: pr.endDate, nights: pr.nights,
             gateway: pr.gateway || "zurich",
-            schedule: (pr.daysPlan || []).map((d) => ({ day: d.day, hub: d.hub, stops: d.stops })),
+            schedule: (pr.daysPlan || []).map(d => ({ ...d })),
             saved: pr.spots || [],
           };
           const sb = global.SwissBudget.computeTripBudget({
@@ -1465,7 +1475,7 @@
           passText =
             sb.bestStrategy === "stp"
               ? `8天通票 ${Math.round(sb.stpTotalPerAdult)} F/人`
-              : `半价卡 ${Math.round(sb.hfTotalPerAdult)} F/人`;
+              : sb.bestStrategy === "hf" ? `半价卡 ${Math.round(sb.hfTotalPerAdult)} F/人` : `单买 ${Math.round(sb.rawTotalPerAdult)} F/人`;
           totalText = `${Math.round(sb.grandTotalChf).toLocaleString()} F (¥${Math.round(
             sb.grandTotalChf * sb.fxRate
           ).toLocaleString()})`;
@@ -1483,6 +1493,8 @@
 
     const featuredHtml = featuredPresets.length
       ? `
+      ${renderWinterReview()}
+      ${legacyNotice}
       <div class="section-head" style="margin-top:8px">
         <h2>★ 2月不滑雪首刷定制方案（${featuredPresets.length} 选 1 一键切换 · 含极简慢度假版）</h2>
         <small><button type="button" class="link-btn" data-nav="winter-rain-backups">☁ 查看雨雪/大雾全境备选表 →</button></small>
@@ -1664,7 +1676,7 @@
             <div class="day-card${isSel ? " active-day" : ""}">
               <div class="day-head" data-select-day="${d.day}" title="点击在左侧地图仅高亮这一天的路线">
                 <div class="day-head-left">
-                  <span class="day-num">DAY ${d.day}</span>
+                  <span class="day-num">DAY ${d.day}${d.date ? " · " + esc(d.date) : ""}</span>
                   <strong>建议落脚：${esc(d.hub)}</strong>
                 </div>
                 <div class="day-meta">
@@ -1675,6 +1687,8 @@
               <div class="day-stops">${stopsHtml}</div>
               ${legsHtml}
               ${rainBox}
+              ${d.optionalStops?.length ? `<div class="optional-stops"><strong>可替换选项（未计预算，需替换而非全叠加）：</strong>${d.optionalStops.map(id=>NODES.get(id)?`<button class="backup-pill" type="button" data-nav="${esc(id)}">${esc(NODES.get(id).name)}</button>`:"").join("")}</div>` : ""}
+              ${d.trainVariant ? `<p class="budget-scope">列车产品：${esc(d.trainVariant)}</p>` : ""}
             </div>
           `;
         })
@@ -1803,7 +1817,7 @@
       if (mp && Array.isArray(mp.daysPlan)) {
         schedule.forEach((d) => {
           const pd = mp.daysPlan.find((x) => x.day === d.day);
-          if (pd && !d.legs && Array.isArray(pd.legs)) d.legs = pd.legs;
+          if (pd && p.presetRevision === mp.revision && JSON.stringify(d.stops)===JSON.stringify(pd.stops) && !d.legs && Array.isArray(pd.legs)) d.legs = pd.legs;
         });
       }
 
@@ -2204,6 +2218,9 @@
 
   /* ---------- Main Router & Renderer ---------- */
   function navigate(route, opts = {}) {
+    const oldScroll = $("#pageScroll")?.scrollTop || 0;
+    const oldWindowY = window.scrollY;
+    const oldFocusId = document.activeElement?.id;
     closeTermPopover();
     let target = route || "root";
     let focusTerm = null;
@@ -2267,6 +2284,10 @@
         const el = $(`#gloss-${focusTerm}`);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 40);
+    } else if (opts.preserveScroll) {
+      if (scroller) scroller.scrollTop = oldScroll;
+      window.scrollTo({top:oldWindowY});
+      if (oldFocusId) document.getElementById(oldFocusId)?.focus({preventScroll:true});
     } else {
       if (scroller) scroller.scrollTop = 0;
       window.scrollTo({ top: 0 });
@@ -2486,7 +2507,7 @@
             score: h.name.toLowerCase().includes(query) ? 2 : 1,
             nav: `stays/${cg.id}`,
             title: h.name,
-            sub: `${cg.city} · ${h.brand} · 约 ${h.priceChf} CHF/晚`,
+            sub: `${cg.city} · ${h.brand} · 预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）`,
             kind: "酒店",
           });
         }
@@ -2533,21 +2554,21 @@
     const hash = planner.encodeShareHash();
     const base = location.href.split("#")[0];
     const shareUrl = `${base}${hash}`;
-    const qrSvg = global.SwissQR.toSVG(shareUrl) || global.SwissQR.toSVG(hash);
+    const qrSvg = global.SwissQR.toSVG(shareUrl);
 
     $("#modalTitle").textContent = "分享链接与离线二维码";
     $("#modalBody").innerHTML = `
       <div class="share-box">
-        <p style="margin:0;font-size:13.5px;color:var(--ink-2)">这份行程已编码为紧凑短链（无需后端数据库）。发送链接或扫码即可完整预览并一键导入。</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-2)">路线已编码为分享链接。修正版预设保留日期、返程日与交通账本；自定义路线保留景点日序和日期，仍需补查票价。预算参数不随链接传送。</p>
         <div class="share-url-row">
           <input type="text" id="shareUrlInput" value="${esc(shareUrl)}" readonly>
           <button type="button" class="btn btn-primary" id="copyShareUrlBtn">复制链接</button>
         </div>
         <div class="qr-wrap">
-          <div class="qr-svg-box">${qrSvg}</div>
+          <div class="qr-svg-box">${qrSvg || "链接较长，请使用复制链接分享。"}</div>
           <div>
             <strong style="display:block;margin-bottom:4px">手机扫码同步手帖</strong>
-            <p style="margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.55">内置纯 JS 生成的 ISO/IEC 18004 二维码，断网离线亦可编码。部署到 GitHub Pages 后即可跨设备扫码直达。</p>
+            <p style="margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.55">内置 JavaScript 二维码生成器；分享使用完整网址。跨设备使用前请确认扫码打开的是本行程，过长链接请直接复制。</p>
           </div>
         </div>
       </div>
@@ -2939,14 +2960,20 @@
               (pr) => (activeP.presetId && pr.id === activeP.presetId) || pr.name === activeP.name
             );
             const pd = mp && mp.daysPlan ? mp.daysPlan.find((x) => x.day === dNum) : null;
-            lg = pd && Array.isArray(pd.legs) ? pd.legs[lIdx] : null;
+            lg = pd && activeP.presetRevision === mp.revision && JSON.stringify(dayObj?.stops)===JSON.stringify(pd.stops) && Array.isArray(pd.legs) ? pd.legs[lIdx] : null;
           }
           if (lg) {
             focusedLeg = { day: dNum, idx: lIdx, leg: lg };
             showToast(`左图已标出 D${dNum} 第${lIdx + 1}段：${lg.from} → ${lg.to}（${lg.duration}）`);
           }
         }
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
+        if (window.matchMedia("(max-width: 960px)").matches) {
+          $("#mapLeaf").classList.remove("collapsed");
+          $("#mapLeaf").classList.add("expanded");
+          $("#mapLeaf").scrollIntoView({behavior:"smooth",block:"start"});
+          $("#mapToggleMobile").textContent="收起地图";
+        }
         return;
       }
 
@@ -3041,28 +3068,32 @@
         navigate("plan", { skipHash: true });
       } else if (e.target.id === "bAdults") {
         budgetOpts.adults = Number(e.target.value);
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
       } else if (e.target.id === "bKids") {
         budgetOpts.kids = Number(e.target.value);
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
       } else if (e.target.id === "bDining") {
         budgetOpts.diningTier = Number(e.target.value);
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
       } else if (e.target.id === "bRooms") {
         budgetOpts.hotelRooms = Number(e.target.value);
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
       } else if (e.target.id === "bNightly") {
         budgetOpts.hotelNightlyChf = Math.max(0, Number(e.target.value) || 0);
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
       } else if (e.target.id === "bPtsNights") {
         budgetOpts.pointsNights = Number(e.target.value);
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
       } else if (e.target.id === "bSupersaver") {
         budgetOpts.supersaverDiscount = !!e.target.checked;
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
+      } else if (["bCityTax","bOther","bBuffer","bFx"].includes(e.target.id)) {
+        const keys={bCityTax:"cityTaxPerNight",bOther:"otherChf",bBuffer:"contingencyPct",bFx:"fxRate"};
+        budgetOpts[keys[e.target.id]]=Number(e.target.value);
+        navigate("plan", {skipHash:true,preserveScroll:true});
       } else if (e.target.id === "bFirstClass") {
         budgetOpts.firstClass = !!e.target.checked;
-        navigate("plan", { skipHash: true });
+        navigate("plan", { skipHash: true, preserveScroll: true });
       }
     });
 
@@ -3162,7 +3193,7 @@
 
   function handleHash() {
     const h = location.hash || "";
-    if (h.startsWith("#share=v1|")) {
+    if (/^#share=v[12]\|/.test(h)) {
       const dec = planner.decodeShareHash(h);
       if (dec) {
         pendingShared = dec;

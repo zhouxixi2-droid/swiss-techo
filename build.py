@@ -9,6 +9,8 @@ everything into a standalone single-file dist/index.html.
 import json
 import pathlib
 import sys
+import math
+import datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -101,6 +103,37 @@ def validate_data(cfg: dict, glossary: list, book: dict, photos: dict) -> dict:
             for bid in d.get("backupIds", []):
                 if bid not in seen_ids:
                     raise ValueError(f"Preset '{preset['id']}' day {d.get('day')} missing backupId '{bid}'")
+
+    # Dated February presets must include each travel date, including departure.
+    for preset in cfg.get("presets", []):
+        if not preset.get("id", "").startswith("feb-"):
+            continue
+        start = datetime.date.fromisoformat(preset["startDate"])
+        end = datetime.date.fromisoformat(preset["endDate"])
+        days = preset.get("daysPlan", [])
+        expected = (end - start).days + 1
+        if len(days) != expected or preset.get("days") != expected or preset.get("nights") != expected - 1:
+            raise ValueError(f"{preset['id']}: dates/days/nights disagree")
+        for idx, day in enumerate(days):
+            if day.get("day") != idx + 1 or day.get("date") != (start + datetime.timedelta(days=idx)).isoformat():
+                raise ValueError(f"{preset['id']}: missing or misordered date")
+            if not isinstance(day.get("transport"), list):
+                raise ValueError(f"{preset['id']} D{idx+1}: missing explicit transport ledger")
+            for sid in day.get("optionalStops", []):
+                if sid not in seen_ids:
+                    raise ValueError(f"{preset['id']}: unknown optional stop {sid}")
+            for leg in day["transport"]:
+                for key in ("full", "stp", "hf"):
+                    value = leg.get(key)
+                    if not isinstance(value, (int,float)) or not math.isfinite(value) or value < 0:
+                        raise ValueError(f"{preset['id']}: invalid {key} fare")
+                if leg.get("status") not in ("estimate", "verified") or not str(leg.get("source", "")).startswith("https://"):
+                    raise ValueError(f"{preset['id']}: transport needs price status and source")
+            for leg in day.get("legs", []):
+                for key in ("fromCoord", "toCoord"):
+                    point = leg.get(key)
+                    if not isinstance(point, list) or len(point) != 2 or not all(isinstance(v,(int,float)) and math.isfinite(v) for v in point):
+                        raise ValueError(f"{preset['id']}: invalid map coordinate")
 
     gloss_ids = set()
     for g in glossary:

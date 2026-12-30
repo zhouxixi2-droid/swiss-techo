@@ -318,16 +318,45 @@
 
     _load() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.plans) && parsed.plans.length) {
-            return parsed;
-          }
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (parsed && Array.isArray(parsed.plans)) {
+          const plans = parsed.plans.filter(p => p && typeof p === "object").slice(0, 30).map((p, i) => {
+            const base = this._defaultPlan();
+            const validIds = list => Array.isArray(list) ? [...new Set(list.filter(id => typeof id === "string" && this.getNode(id)))].slice(0,250) : [];
+            const clean = { ...base, id:/^[a-zA-Z0-9_-]{1,80}$/.test(p.id || "") ? p.id : base.id,
+              name:typeof p.name === "string" ? p.name.slice(0,100) : base.name,
+              days:Math.max(1,Math.min(30,Number(p.days)||6)), pace:["relaxed","balanced","active"].includes(p.pace)?p.pace:"balanced",
+              mode:p.mode === "drive" ? "drive" : "transit", gateway:(this.cfg.gateways || []).some(g => g.id===p.gateway) ? p.gateway : base.gateway,
+              saved:validIds(p.saved), selectedDay:Math.max(0, Math.min(30, Number(p.selectedDay)||0)), schedule:[] };
+            const preset = (this.cfg.presets || []).find(pr => pr.id === p.presetId);
+            if (preset) clean.presetId=preset.id;
+            for (const key of ["startDate","endDate"]) if (/^\d{4}-\d{2}-\d{2}$/.test(p[key] || "")) clean[key]=p[key];
+            clean.presetRevision=Number(p.presetRevision)||0;
+            if (typeof p.stayPlan === "string") clean.stayPlan=p.stayPlan.slice(0,1000);
+            if (typeof p.transitTag === "string") clean.transitTag=p.transitTag.slice(0,1000);
+            clean.schedule=(Array.isArray(p.schedule)?p.schedule:[]).filter(d=>d&&typeof d==='object').slice(0,30).map((d,j)=>{
+              const stops=validIds(d.stops), rec=this._buildDayRecord(j+1,stops);
+              if (typeof d.hub === "string") rec.hub=d.hub.slice(0,300);
+              if (preset && clean.presetRevision === preset.revision) {
+                // Only restore canonical legs when stops still match; edited days need new transport pricing.
+                const canonical=preset.daysPlan && preset.daysPlan[j];
+                if (canonical && JSON.stringify(stops)===JSON.stringify(canonical.stops)) {
+                  for (const key of ["legs","transport","optionalStops","attractionOverrides","reservations","date","rainBackup","backupIds","timeSummary","trainVariant"]) {
+                    if (canonical[key] != null) rec[key]=JSON.parse(JSON.stringify(canonical[key]));
+                  }
+                }
+              }
+              return rec;
+            });
+            clean.saved=validIds([...clean.saved,...clean.schedule.flatMap(d=>d.stops)]);
+            return clean;
+          });
+          const ids=new Set(); const unique=plans.filter(p=>!ids.has(p.id)&&ids.add(p.id));
+          if (unique.length) return {activeId:unique.some(p=>p.id===parsed.activeId)?parsed.activeId:unique[0].id,plans:unique};
         }
-      } catch (e) {}
-      const p = this._defaultPlan("我的瑞士手帖");
-      return { activeId: p.id, plans: [p] };
+      } catch (e) { /* Invalid/blocked storage falls back to an intact empty plan. */ }
+      const p=this._defaultPlan("我的瑞士手帖");
+      return {activeId:p.id,plans:[p]};
     }
 
     _save() {
@@ -397,7 +426,7 @@
         p.schedule.forEach((d) => {
           d.stops = d.stops.filter((id) => id !== spotId);
         });
-        p.schedule = p.schedule.filter((d) => d.stops.length > 0);
+        if (!p.startDate) p.schedule = p.schedule.filter((d) => d.stops.length > 0);
         this._reindexDays(p);
       } else {
         p.saved.push(spotId);
@@ -422,6 +451,10 @@
     loadPreset(preset) {
       const p = this.getActive();
       p.presetId = preset.id || "";
+      p.presetRevision = preset.revision || 0;
+      p.startDate = preset.startDate || "";
+      p.endDate = preset.endDate || "";
+      p.nights = preset.nights;
       p.name = preset.name;
       p.stayPlan = preset.stayPlan || "";
       p.transitTag = preset.transitTag || "";
@@ -439,12 +472,14 @@
           if (d.rainBackup) rec.rainBackup = d.rainBackup;
           if (d.timeSummary) rec.timeSummary = d.timeSummary;
           if (d.costSummary) rec.costSummary = d.costSummary;
-          if (Array.isArray(d.legs)) rec.legs = d.legs;
+          for (const key of ["legs","transport","optionalStops","attractionOverrides","reservations","date","trainVariant"]) {
+            if (d[key] != null) rec[key]=JSON.parse(JSON.stringify(d[key]));
+          }
           if (Array.isArray(d.backupIds)) {
             rec.backupIds = d.backupIds.filter((id) => !!this.getNode(id));
           }
           return rec;
-        }).filter((d) => d.stops.length > 0);
+        });
       } else {
         this.autoSchedule(false);
       }
@@ -588,6 +623,7 @@
 
       p.schedule = days.map((stops, idx) => this._buildDayRecord(idx + 1, stops.map((s) => s.id)));
       p.selectedDay = 0;
+      p.presetRevision = 0;
       if (persist) this._save();
       return p.schedule;
     }
@@ -617,6 +653,9 @@
         if (d.hub && d.rainBackup) rec.hub = d.hub;
         if (d.rainBackup) rec.rainBackup = d.rainBackup;
         if (d.backupIds) rec.backupIds = d.backupIds;
+        if (d.date) rec.date=d.date;
+        // Preserve the departure-only day; edited sightseeing days must be re-priced.
+        if (d.day===8 && d.date===p.endDate && !d.stops.length && d.transport) { rec.transport=d.transport; rec.legs=d.legs; }
         return rec;
       });
     }
@@ -647,7 +686,7 @@
       } else {
         p.schedule[nextDayIdx].stops.push(id);
       }
-      p.schedule = p.schedule.filter((d) => d.stops.length > 0);
+      if (!p.startDate) p.schedule = p.schedule.filter((d) => d.stops.length > 0);
       this._reindexDays(p);
       this._save();
     }
@@ -673,32 +712,60 @@
 
     /* ---------- Compact Share Link Encoding & Decoding ---------- */
     encodeShareHash() {
-      const p = this.getActive();
-      const catalog = this.getAllPlannable().map((n) => n.id);
-      const idToIdx = new Map(catalog.map((id, i) => [id, i.toString(36)]));
-      const daysPart = (p.schedule.length ? p.schedule : [{ stops: p.saved }])
-        .map((d) => d.stops.map((id) => idToIdx.get(id)).filter(Boolean).join("."))
-        .filter(Boolean)
-        .join("~");
-      const modeCode = p.mode === "drive" ? "d" : "t";
-      const paceCode = p.pace === "relaxed" ? "r" : p.pace === "active" ? "a" : "b";
-      const titleEnc = encodeURIComponent(p.name.slice(0, 12));
-      return `#share=v1|${modeCode}${paceCode}|${daysPart}|${titleEnc}`;
+      const p=this.getActive();
+      const preset=(this.cfg.presets || []).find(pr => pr.id===p.presetId && pr.revision===p.presetRevision);
+      const canonical=preset && p.gateway===preset.gateway && p.mode===preset.mode && p.pace===preset.pace &&
+        p.startDate===preset.startDate && p.endDate===preset.endDate &&
+        JSON.stringify(p.schedule.map(d=>d.stops))===JSON.stringify(preset.daysPlan.map(d=>d.stops));
+      if (canonical) {
+        const title=p.name===preset.name ? "" : encodeURIComponent(p.name.slice(0,32));
+        return `#share=v2|p|${preset.id}|${preset.revision}|${title}`;
+      }
+      // Stable node IDs; empty departure days and dates survive the round trip.
+      const days=(p.schedule.length?p.schedule:[{stops:p.saved}]).map(d=>d.stops.join(",")).join("~");
+      const flags=(p.mode==="drive"?"d":"t")+(p.pace==="relaxed"?"r":p.pace==="active"?"a":"b");
+      return `#share=v2|c|${flags}|${days}|${encodeURIComponent(p.name.slice(0,32))}|${p.startDate||""},${p.endDate||""}`;
     }
 
     decodeShareHash(hash) {
-      if (!hash || !hash.startsWith("#share=v1|")) return null;
+      if (typeof hash!=="string" || hash.length>16000) return null;
+      if (hash.startsWith("#share=v2|")) {
+        try {
+          const parts=hash.slice(10).split("|");
+          if (parts[0]==="p") {
+            const preset=(this.cfg.presets||[]).find(p=>p.id===parts[1] && p.revision===Number(parts[2]));
+            if (!preset) return null; // Never reinterpret a changed preset revision silently.
+            return { name:parts[3]?decodeURIComponent(parts[3]).slice(0,100):preset.name,
+              presetId:preset.id, presetRevision:preset.revision, days:preset.days,
+              startDate:preset.startDate,endDate:preset.endDate,nights:preset.nights,
+              mode:preset.mode,pace:preset.pace,gateway:preset.gateway,
+              saved:[...preset.spots],schedule:JSON.parse(JSON.stringify(preset.daysPlan)) };
+          }
+          if (parts[0]!=="c" || parts.length<5) return null;
+          const lists=parts[2].split("~").slice(0,30).map(seg=>seg.split(",").slice(0,100).filter(id=>this.getNode(id)));
+          if (!lists.some(x=>x.length)) return null;
+          const dates=parts[4].split(",");
+          const result={name:decodeURIComponent(parts[3]).slice(0,100),mode:parts[1][0]==="d"?"drive":"transit",
+            pace:parts[1][1]==="r"?"relaxed":parts[1][1]==="a"?"active":"balanced",days:lists.length,
+            saved:[...new Set(lists.flat())],schedule:lists.map((ids,i)=>this._buildDayRecord(i+1,ids))};
+          if (dates.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d))) {result.startDate=dates[0];result.endDate=dates[1];}
+          return result;
+        } catch (_) { return null; }
+      }
+      if (!hash.startsWith("#share=v1|")) return null;
+      if (hash.length > 8000) return null;
       const parts = hash.slice("#share=v1|".length).split("|");
       if (parts.length < 3) return null;
       const flags = parts[0] || "tb";
       const daysStr = parts[1] || "";
-      const title = parts[2] ? decodeURIComponent(parts[2]) : "分享的瑞士行程";
+      let title;
+      try { title = parts[2] ? decodeURIComponent(parts[2]).slice(0,100) : "分享的瑞士行程"; } catch (_) { return null; }
       const catalog = this.getAllPlannable().map((n) => n.id);
       const dayLists = daysStr
-        .split("~")
+        .split("~").slice(0,30)
         .map((seg) =>
           seg
-            .split(".")
+            .split(".").slice(0,100)
             .map((tok) => catalog[parseInt(tok, 36)])
             .filter(Boolean)
         )
@@ -716,6 +783,11 @@
 
     importSharedPlan(decoded) {
       const p = this.createPlan(decoded.name);
+      if (decoded.presetId) {
+        const preset=(this.cfg.presets||[]).find(x=>x.id===decoded.presetId && x.revision===decoded.presetRevision);
+        if (preset) { this.loadPreset(preset); this.renamePlan(decoded.name); return p; }
+      }
+      p.startDate=decoded.startDate||"";p.endDate=decoded.endDate||"";
       p.mode = decoded.mode;
       p.pace = decoded.pace;
       p.days = decoded.days;
@@ -927,7 +999,7 @@
       }
 
       // Footer with QR Code
-      const qrMat = QR.encode(shareUrl) || QR.encode(this.encodeShareHash());
+      const qrMat = QR.encode(shareUrl);
       const footY = totalH - 138;
       ctx.strokeStyle = "rgba(45, 40, 32, 0.14)";
       ctx.beginPath();

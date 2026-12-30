@@ -2488,3 +2488,43 @@ button { cursor: pointer; }
     align-self: flex-start;
   }
 }
+
+/* Reviewed winter planning: readable assumptions, bounded tables and mobile map result. */
+.review-box { margin: 16px 0; padding: 16px; border: 1px solid var(--line-strong); border-left: 4px solid var(--spruce); border-radius: 10px; background: var(--paper-card); line-height: 1.65; font-size: 15px; overflow-wrap: anywhere; }
+.review-box h2 { font-size: 20px; margin: 0 0 12px; }
+.review-box p { margin: 9px 0; }
+.review-box summary { cursor: pointer; font-weight: 650; }
+.review-box li { margin: 8px 0; }
+.review-box a, .hotel-verification a { color: var(--spruce); text-decoration: underline; }
+.budget-scope, .hotel-verification { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.hotel-verification { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+.optional-stops { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; background: var(--paper-2); }
+.winter-fact { padding: 14px; border: 1px solid var(--line); border-left: 4px solid var(--seal); border-radius: 8px; margin: 12px 0; font-size: 15px; line-height: 1.65; }
+.budget-checks { min-width: 0; }
+.budget-controls input, .budget-controls select { max-width: 100%; min-height: 42px; font-size: 16px; }
+.budget-controls .field { min-width: 0; }
+.day-head { cursor: pointer; }
+@media (max-width: 960px) {
+  #mapLeaf { scroll-margin-top: calc(var(--topbar-h) + 8px); }
+  .budget-controls { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .pass-compare-grid, .budget-kpi-grid { grid-template-columns: 1fr; }
+  .leg-row { flex-wrap: wrap; }
+  .leg-map-btn { min-height: 44px; width: 100%; }
+  .review-box, .winter-fact { padding: 12px; }
+  .desk { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 440px) {
+  .topbar { flex-wrap: wrap; height: auto; min-height: var(--topbar-h); padding-block: 8px; }
+  .topbar-left { flex: 0 0 auto; }
+  .topbar-actions { margin-left: auto; gap: 1px; }
+  .topbar .tool-btn { padding: 0 7px; }
+  .search-wrap { order: 3; flex-basis: 100%; max-width: none; }
+  .budget-controls { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@media (max-width: 440px) {
+  #mapLeaf { scroll-margin-top: 120px; }
+  .day-num { white-space: normal; min-width: 82px; line-height: 1.5; }
+}

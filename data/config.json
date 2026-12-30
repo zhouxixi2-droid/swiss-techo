@@ -385,15 +385,15 @@
     {
       "id": "feb-minimal-axis",
       "featured": true,
-      "badge": "选项零 · 极简慢度假最推",
+      "badge": "选项零 · 原中轴线（供比较）",
       "name": "2月极简慢度假黄金中轴版（琉森2晚+格林德瓦3晚+苏黎世2晚）",
-      "stayPlan": "全程 100% 万豪/希尔顿且不走远路：琉森 2 晚（万豪万丽）→ 格林德瓦 3 晚（希尔顿 SLH Bergwelt 含艾格峰泡池）→ 苏黎世 2 晚（Zurich Marriott）",
-      "transitTag": "7天纯赶路仅 ~5h45m（3天几乎0赶路）+ 观景缆车/船/列车 ~6h25m",
-      "days": 7,
+      "stayPlan": "琉森2晚（2/4–6）→ 格林德瓦3晚（2/6–9）→ 苏黎世2晚（2/9–11）；品牌合作与三成人可售房型分开核验。",
+      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "days": 8,
       "pace": "relaxed",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "彻底告别赶车累！只深玩「苏黎世—琉森—格林德瓦」黄金中轴线，砍掉一切 1.5h+ 远途支线；住进格林德瓦下楼直接上雪山、回酒店泡正对艾格峰热汤池，每天睡到自然醒！",
+      "desc": "琉森2晚、格林德瓦3晚、苏黎世2晚。2/4–6琉森住宿遇狂欢节；不承诺每天自然醒或酒店自动升级。山顶日按天气调整。",
       "spots": [
         "kapellbruecke",
         "lion-monument",
@@ -403,7 +403,6 @@
         "jungfraujoch",
         "lauterbrunnen",
         "murren",
-        "schilthorn",
         "spiez-thun",
         "zurich-oldtown",
         "lindt-chocolate-home",
@@ -417,8 +416,7 @@
             "kapellbruecke",
             "lion-monument"
           ],
-          "timeSummary": "纯赶路 1h05m · 观景 0m",
-          "costSummary": "推荐半价卡：当日现场约 39 CHF/人（3人含吃住约 782 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世机场 ZRH",
@@ -434,8 +432,8 @@
               "mode": "IR70 直达火车",
               "duration": "1h05m",
               "kind": "transit",
-              "fare": "半价 17 CHF（通票免）",
-              "note": "下机站台直达免换乘，出站步行3分钟即达琉森万丽酒店"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "琉森老城廊桥",
@@ -451,14 +449,27 @@
               "mode": "老城步行漫步",
               "duration": "15m 步行",
               "kind": "scenic",
-              "fare": "冰川公园 22 CHF（通票免）",
-              "note": "卡贝尔廊桥与狮子像均免费，倒时差轻松逛半天"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             }
           ],
-          "rainBackup": "落地若遇阴雨：冰川公园地下岩石隧道与镜子迷宫全室内，顺路逛 KKL 艺术馆与老城咖啡馆。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "swiss-transport-museum",
             "rosengart-kkl"
+          ],
+          "date": "2027-02-04",
+          "transport": [
+            {
+              "label": "ZRH → 琉森单程",
+              "full": 34,
+              "hf": 17.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
           ]
         },
         {
@@ -467,8 +478,7 @@
           "stops": [
             "rigi"
           ],
-          "timeSummary": "纯赶路 0m · 观景船+齿轨 2h05m",
-          "costSummary": "当日现场约 60 CHF/人（半价卡联票；通票全免 0 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "琉森1号码头",
@@ -481,11 +491,11 @@
                 47.0096,
                 8.4835
               ],
-              "mode": "琉森湖蒸汽游船",
+              "mode": "琉森湖定期游船",
               "duration": "55m",
               "kind": "scenic",
-              "fare": "含在瑞吉环线联票内",
-              "note": "就在火车站正对面登船，甲板/暖气舱看雪山湖景"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "菲茨瑙",
@@ -501,8 +511,8 @@
               "mode": "欧洲最早红线齿轨火车",
               "duration": "35m",
               "kind": "scenic",
-              "fare": "环线半价 60 CHF（通票 0）",
-              "note": "360° 俯瞰 13 座湖泊与阿尔卑斯群峰，不滑雪也能轻松漫步"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "瑞吉山顶",
@@ -518,14 +528,27 @@
               "mode": "缆车/齿轨+湖船返琉森",
               "duration": "1h15m",
               "kind": "scenic",
-              "fare": "含在联票内",
-              "note": "下午回琉森湖畔慢喝咖啡、逛老城特色小店"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             }
           ],
-          "rainBackup": "瑞吉山若全天大雾：改逛瑞士交通博物馆（全室内超大）+ 罗森加特毕加索美术馆，下午湖畔热巧克力。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "swiss-transport-museum",
             "rosengart-kkl"
+          ],
+          "date": "2027-02-05",
+          "transport": [
+            {
+              "label": "琉森 ↔ Vitznau 定期湖船",
+              "full": 60,
+              "hf": 30.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
           ]
         },
         {
@@ -535,12 +558,11 @@
             "goldenpass",
             "grindelwald-first"
           ],
-          "timeSummary": "纯赶路 35m · 观景列车+吊厢 2h40m",
-          "costSummary": "当日现场约 71 CHF/人（黄金山口29 + 谷内6 + 菲斯特36）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "琉森",
-              "to": "因特拉肯东站",
+              "from": "Luzern",
+              "to": "Interlaken Ost",
               "fromCoord": [
                 47.0502,
                 8.3102
@@ -549,15 +571,15 @@
                 46.6904,
                 7.8693
               ],
-              "mode": "黄金山口全景快车",
-              "duration": "1h50m",
+              "mode": "Luzern–Interlaken Express",
+              "duration": "约1h50m",
               "kind": "scenic",
-              "fare": "半价 29 CHF（通票免）",
-              "note": "坐右侧靠窗位！沿途龙疆湖、布里恩茨湖雪景如画"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "因特拉肯东站",
-              "to": "格林德瓦镇",
+              "from": "Interlaken Ost",
+              "to": "Grindelwald",
               "fromCoord": [
                 46.6904,
                 7.8693
@@ -566,15 +588,15 @@
                 46.6242,
                 8.0414
               ],
-              "mode": "BOB 登山火车",
-              "duration": "35m",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约35–40m",
               "kind": "transit",
-              "fare": "半价 6 CHF（通票免）",
-              "note": "站台同侧换乘，下车步行即入希尔顿 SLH Bergwelt 放行李"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "格林德瓦主街",
-              "to": "菲斯特山 First",
+              "from": "Grindelwald",
+              "to": "First",
               "fromCoord": [
                 46.6242,
                 8.0414
@@ -583,18 +605,42 @@
                 46.6596,
                 8.0547
               ],
-              "mode": "6人观景吊厢往返",
-              "duration": "25m×2",
+              "mode": "Firstbahn",
+              "duration": "约25m×2",
               "kind": "scenic",
-              "fare": "往返半价 36 CHF（通票同价）",
-              "note": "步行5分钟到缆车站！走免费悬崖天空步道直面艾格峰北壁"
+              "fare": "2027二月往返76 / HFC或STP38CHF",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             }
           ],
-          "rainBackup": "若午后起雾：直接留 Bergwelt 酒店泡正对艾格峰的室外恒温无边汤池，吃格林德瓦芝士火锅。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "spiez-thun",
             "blausee"
-          ]
+          ],
+          "date": "2027-02-06",
+          "transport": [
+            {
+              "label": "琉森 → 因特拉肯东（Luzern–Interlaken Express）",
+              "full": 58,
+              "hf": 29.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "因特拉肯东 → 格林德瓦单程",
+              "full": 12.4,
+              "hf": 6.2,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": true,
+              "hasFirstClass": false
+            }
+          ],
+          "trainVariant": "Luzern–Interlaken Express（不是Montreux方向GoldenPass Express）"
         },
         {
           "day": 4,
@@ -602,64 +648,82 @@
           "stops": [
             "jungfraujoch"
           ],
-          "timeSummary": "纯赶路 5m · 艾格快线+齿轨 1h22m",
-          "costSummary": "当日现场约 115 CHF/人（少女峰往返半价115；通票165）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "格林德瓦镇",
-              "to": "格林德瓦终端站",
+              "from": "Grindelwald",
+              "to": "Grindelwald Terminal",
               "fromCoord": [
                 46.6242,
                 8.0414
               ],
               "toCoord": [
                 46.6242,
-                8.0414
+                8.034
               ],
-              "mode": "一站小火车/酒店接驳",
-              "duration": "5m",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约5–10m×2",
               "kind": "transit",
-              "fare": "含在少女峰联票内",
-              "note": "住格林德瓦最大优势：省去因特拉肯往返 1 小时奔波！"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "格林德瓦终端站",
-              "to": "少女峰·欧洲之巅",
+              "from": "Grindelwald Terminal",
+              "to": "Jungfraujoch",
               "fromCoord": [
                 46.6242,
-                8.0414
+                8.034
               ],
               "toCoord": [
                 46.5475,
                 7.9851
               ],
-              "mode": "艾格快线3S缆车(15m)+冰川齿轨(26m)",
-              "duration": "41m×2",
+              "mode": "Eiger Express＋Jungfrau铁路",
+              "duration": "约45–60m×2（含换乘估算）",
               "kind": "scenic",
-              "fare": "往返半价 115 CHF（通票165）",
-              "note": "早起看摄像头晴天即刻登顶，逛冰宫/斯芬克斯观景台，下午回酒店泡温泉"
+              "fare": "201.60 / HFC100.80；STP按25%规则估151.20，实际以线路报价为准",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             }
           ],
-          "rainBackup": "少女峰山顶白茫茫起雾时切勿硬买高价票！与 D5 互换，或坐 20 分钟车去图恩湖 BEATUS 湖景温泉 / 伯尔尼拱廊老城。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "bern-oldtown",
             "spiez-thun"
-          ]
+          ],
+          "date": "2027-02-07",
+          "transport": [
+            {
+              "label": "格林德瓦 ↔ Terminal往返",
+              "full": 6.6,
+              "hf": 3.3,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
+            }
+          ],
+          "attractionOverrides": {
+            "jungfraujoch": {
+              "full": 201.6,
+              "hf": 100.8,
+              "stp": 151.2,
+              "note": "2027 Grindelwald/Terminal起往返；HFC50%，STP按售票页25%折扣推算151.20，实际结账票价须确认"
+            }
+          }
         },
         {
           "day": 5,
           "hub": "格林德瓦（连住第3晚 · 悬崖童话村日）",
           "stops": [
             "lauterbrunnen",
-            "murren",
-            "schilthorn"
+            "murren"
           ],
-          "timeSummary": "纯赶路 55m · 悬崖缆车/小火车 1h30m",
-          "costSummary": "当日现场约 87 CHF/人（短驳7 + 瀑布14 + 米伦12 + 雪朗峰54）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "格林德瓦",
-              "to": "劳特布龙嫩瀑布谷",
+              "from": "Grindelwald",
+              "to": "Lauterbrunnen",
               "fromCoord": [
                 46.6242,
                 8.0414
@@ -668,15 +732,15 @@
                 46.5935,
                 7.9091
               ],
-              "mode": "BOB 火车（经 Zweilütschinen 换乘）",
-              "duration": "28m×2",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约40–60m×2",
               "kind": "transit",
-              "fare": "往返半价 7 CHF（通票免）",
-              "note": "下车即见施陶河雪瀑；特吕默尔巴赫冰川瀑布门票约 14 CHF"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "劳特布龙嫩",
-              "to": "米伦无车悬崖村",
+              "from": "Lauterbrunnen",
+              "to": "Mürren",
               "fromCoord": [
                 46.5935,
                 7.9091
@@ -685,35 +749,33 @@
                 46.5594,
                 7.8926
               ],
-              "mode": "BLM 缆车+悬崖小火车",
-              "duration": "22m×2",
+              "mode": "BLM缆车＋山地铁路",
+              "duration": "约25–35m×2",
               "kind": "scenic",
-              "fare": "往返半价 12 CHF（通票免）",
-              "note": "全瑞最美无车悬崖村，平路漫步看雪墙三峰"
-            },
-            {
-              "from": "米伦",
-              "to": "雪朗峰 007 旋转餐厅",
-              "fromCoord": [
-                46.5594,
-                7.8926
-              ],
-              "toCoord": [
-                46.5572,
-                7.8351
-              ],
-              "mode": "高空观景缆车往返",
-              "duration": "25m×2",
-              "kind": "scenic",
-              "fare": "往返半价 54 CHF（通票同价）",
-              "note": "360° 玻璃旋转餐厅吃早午餐；若想更省钱只玩米伦也已绝美"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             }
           ],
-          "rainBackup": "山谷低云起雾时：去雪中蓝湖森林（45m）或下撤伯尔尼 6 公里全有顶拱廊老城逛吃。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "blausee",
-            "bern-oldtown",
-            "gornergrat"
+            "bern-oldtown"
+          ],
+          "date": "2027-02-08",
+          "transport": [
+            {
+              "label": "格林德瓦 ↔ 劳特布龙嫩往返",
+              "full": 19.6,
+              "hf": 9.8,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
+            }
+          ],
+          "optionalStops": [
+            "schilthorn"
           ]
         },
         {
@@ -723,8 +785,7 @@
             "spiez-thun",
             "zurich-oldtown"
           ],
-          "timeSummary": "纯赶路 2h40m · 顺路湖堡 0m",
-          "costSummary": "当日现场约 52 CHF/人（铁路半价38 + 施皮茨城堡14）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "格林德瓦",
@@ -740,8 +801,8 @@
               "mode": "BOB+IC 火车（因特拉肯换1次）",
               "duration": "55m",
               "kind": "transit",
-              "fare": "半价 11 CHF（通票免）",
-              "note": "车站寄存行李，漫步瑞士最美湖湾与施皮茨古堡（门票14 CHF）"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "施皮茨",
@@ -757,25 +818,57 @@
               "mode": "IC8 直达火车",
               "duration": "1h45m",
               "kind": "transit",
-              "fare": "半价 27 CHF（通票免）",
-              "note": "直达苏黎世中央站，步行 6 分钟入 Zurich Marriott，傍晚逛利马特河老城"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             }
           ],
-          "rainBackup": "沿途如遇雨雪：直接从格林德瓦直达苏黎世，提前入住酒店逛苏黎世国家博物馆与班霍夫大街室内商场。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "zurich-kunsthaus-west",
             "lindt-chocolate-home"
+          ],
+          "date": "2027-02-09",
+          "transport": [
+            {
+              "label": "格林德瓦 → 因特拉肯东",
+              "full": 12.4,
+              "hf": 6.2,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": true,
+              "hasFirstClass": false
+            },
+            {
+              "label": "因特拉肯东 → 施皮茨",
+              "full": 10,
+              "hf": 5.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "施皮茨 → 苏黎世",
+              "full": 60,
+              "hf": 30.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
           ]
         },
         {
           "day": 7,
-          "hub": "苏黎世（连住第2晚 · 次日10分钟抵机场）",
+          "hub": "苏黎世（连住第2晚 · 返程前一晚）",
           "stops": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"
           ],
-          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松收官",
-          "costSummary": "当日现场约 52 CHF/人（市内+机场11 + 瑞士莲17 + 美术馆24）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世 HB",
@@ -791,8 +884,8 @@
               "mode": "S8/S24 湖畔轻轨 + 步行",
               "duration": "15m×2",
               "kind": "transit",
-              "fare": "市内日票 7 CHF + 门票 17 CHF",
-              "note": "9米巧克力喷泉+无限品鉴！务必提前 2 周官网订时段票"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "苏黎世老城",
@@ -808,12 +901,51 @@
               "mode": "电车/步行",
               "duration": "10m",
               "kind": "scenic",
-              "fare": "美术馆 24 CHF（通票免）",
-              "note": "顺手采购瑞士军刀、Läderach 手工巧克力与药妆伴手礼"
-            },
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
+          "backupIds": [
+            "lindt-chocolate-home",
+            "zurich-kunsthaus-west"
+          ],
+          "date": "2027-02-10",
+          "transport": [
             {
-              "from": "次日 苏黎世 HB",
-              "to": "苏黎世机场 ZRH",
+              "label": "苏黎世 ↔ Kilchberg公交/列车预算",
+              "full": 14,
+              "hf": 7.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "hub": "返程（不住宿）",
+          "stops": [],
+          "transport": [
+            {
+              "label": "苏黎世HB → ZRH 单程",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "苏黎世",
+              "to": "苏黎世机场",
               "fromCoord": [
                 47.3779,
                 8.5402
@@ -822,42 +954,40 @@
                 47.4504,
                 8.5619
               ],
-              "mode": "SBB 机场快线直达",
-              "duration": "10m",
+              "mode": "SBB机场列车",
+              "duration": "约10–15m",
               "kind": "transit",
-              "fare": "半价 4 CHF（通票免）",
-              "note": "MU256 13:50 起飞，10:30 从酒店从容出发即可（提醒：东航无免费托运）"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
             }
           ],
-          "rainBackup": "本日 100% 全室内高颜值行程，雨雪零影响！",
-          "backupIds": [
-            "lindt-chocolate-home",
-            "zurich-kunsthaus-west"
-          ]
+          "date": "2027-02-11",
+          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
+          "backupIds": []
         }
-      ]
+      ],
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-11",
+      "nights": 7,
+      "revision": 2
     },
     {
       "id": "feb-2hotel-interlaken",
       "featured": true,
       "badge": "选项一 · 只住2酒店最推",
-      "name": "2月懒人只住2酒店版（因特拉肯/格林德瓦4晚+苏黎世3晚）",
-      "stayPlan": "全程仅换 1 次酒店：因特拉肯或格林德瓦（希尔顿SLH）连住 4 晚（2/4–2/8）→ 苏黎世（万豪/希尔顿）连住 3 晚（2/8–2/11）",
-      "days": 7,
+      "name": "2月两酒店版（因特拉肯4晚＋苏黎世3晚）",
+      "stayPlan": "因特拉肯4晚（2/4–8）→ 苏黎世3晚（2/8–11）。若改住Bergwelt，必须按格林德瓦另算每天接驳，不能沿用本版时长。",
+      "days": 8,
       "pace": "relaxed",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "不滑雪、零搬箱、避开采尔马特2月高价旺季！住少女峰核心基地看实时摄像头挑晴天登雪山，加入雪中蓝湖与雪崖露天温泉（若遇超级大晴天也可随时把D4临时换去采尔马特一日往返）。",
+      "desc": "少换酒店的主线：瀑布谷/米伦、一个核心雪山日、蓝湖或温泉二选一。采尔马特仅供提前确认大晴天与长途衔接后的整日替换，不属于轻松雨天备选。",
       "spots": [
         "spiez-thun",
-        "thun-oberhofen",
         "lauterbrunnen",
         "murren",
-        "schilthorn",
         "jungfraujoch",
-        "grindelwald-first",
         "blausee",
-        "leukerbad",
         "goldenpass",
         "kapellbruecke",
         "lion-monument",
@@ -870,67 +1000,61 @@
           "day": 1,
           "hub": "因特拉肯（连住第1晚）",
           "stops": [
-            "spiez-thun",
-            "thun-oberhofen"
+            "spiez-thun"
           ],
-          "rainBackup": "落地日如遇雨雪：改去伯尔尼 6 公里全有顶中世纪拱廊逛吃（52分钟）或酒店补觉休整。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
           ],
-          "timeSummary": "纯赶路 2h50m · 湖畔短驳 25m",
-          "costSummary": "半价卡当日现场约 62 CHF/人（3人含吃住约 851 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "苏黎世机场 ZRH",
-              "to": "因特拉肯东站",
+              "from": "ZRH",
+              "to": "Spiez",
               "fromCoord": [
                 47.4504,
                 8.5619
               ],
               "toCoord": [
-                46.6904,
-                7.8693
-              ],
-              "mode": "IC 火车（经伯尔尼换1次）",
-              "duration": "2h05m",
-              "kind": "transit",
-              "fare": "半价 27 CHF",
-              "note": "落地后先去酒店寄放随身登机箱再轻装游湖"
-            },
-            {
-              "from": "因特拉肯东",
-              "to": "施皮茨城堡",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
                 46.6865,
                 7.6805
               ],
-              "mode": "IC/R 火车",
-              "duration": "21m",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约2h–2h30m（换乘另留余量）",
               "kind": "transit",
-              "fare": "半价 4 CHF + 城堡 14 CHF",
-              "note": "图恩湖最美南岸城堡，冬季雪山倒影极清澈"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "施皮茨",
-              "to": "图恩古城 & 奥伯霍芬水堡",
+              "from": "Spiez",
+              "to": "Interlaken Ost",
               "fromCoord": [
                 46.6865,
                 7.6805
               ],
               "toCoord": [
-                46.7302,
-                7.6687
+                46.6904,
+                7.8693
               ],
-              "mode": "火车10m + 21路湖岸巴士14m",
-              "duration": "24m",
-              "kind": "scenic",
-              "fare": "半价 3 CHF + 城堡 14 CHF",
-              "note": "奥伯霍芬水中塔楼拍照绝美，结束后乘车 25m 回因特拉肯"
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约20–30m",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-04",
+          "transport": [
+            {
+              "label": "ZRH → 施皮茨 → 因特拉肯东",
+              "full": 90,
+              "hf": 45.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
@@ -939,20 +1063,17 @@
           "hub": "因特拉肯（连住第2晚）",
           "stops": [
             "lauterbrunnen",
-            "murren",
-            "schilthorn"
+            "murren"
           ],
-          "rainBackup": "山谷大雾看不到雪山时：与 D4 互换泡洛伊克巴德雪崖温泉（越下雪越浪漫），或逛伯尔尼老城。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
-            "leukerbad",
             "bern-oldtown"
           ],
-          "timeSummary": "纯赶路 40m · 悬崖缆车/小火车 1h50m",
-          "costSummary": "半价卡当日现场约 87 CHF/人（3人含吃住约 926 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "因特拉肯东",
-              "to": "劳特布龙嫩瀑布谷",
+              "from": "Interlaken Ost",
+              "to": "Lauterbrunnen",
               "fromCoord": [
                 46.6904,
                 7.8693
@@ -961,15 +1082,15 @@
                 46.5935,
                 7.9091
               ],
-              "mode": "BOB 登山火车",
-              "duration": "20m×2",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约20–25m×2",
               "kind": "transit",
-              "fare": "往返半价 7 CHF + 瀑布 14 CHF",
-              "note": "每半小时一班，进谷即见 72 条悬崖瀑布奇观"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "劳特布龙嫩",
-              "to": "米伦无车悬崖村",
+              "from": "Lauterbrunnen",
+              "to": "Mürren",
               "fromCoord": [
                 46.5935,
                 7.9091
@@ -978,28 +1099,27 @@
                 46.5594,
                 7.8926
               ],
-              "mode": "BLM 缆车+悬崖小火车",
-              "duration": "22m×2",
+              "mode": "BLM缆车＋山地铁路",
+              "duration": "约25–35m×2",
               "kind": "scenic",
-              "fare": "往返半价 12 CHF（通票免）",
-              "note": "沿悬崖木屋主街漫步，几乎无陡坡，对不滑雪极友好"
-            },
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-05",
+          "optionalStops": [
+            "schilthorn"
+          ],
+          "transport": [
             {
-              "from": "米伦",
-              "to": "雪朗峰 007 旋转餐厅",
-              "fromCoord": [
-                46.5594,
-                7.8926
-              ],
-              "toCoord": [
-                46.5572,
-                7.8351
-              ],
-              "mode": "高空观景缆车往返",
-              "duration": "25m×2",
-              "kind": "scenic",
-              "fare": "往返半价 54 CHF（通票同价）",
-              "note": "360° 旋转餐厅喝热巧看三峰全景"
+              "label": "因特拉肯东 ↔ 劳特布龙嫩",
+              "full": 16.4,
+              "hf": 8.2,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
             }
           ]
         },
@@ -1007,67 +1127,64 @@
           "day": 3,
           "hub": "因特拉肯（连住第3晚）",
           "stops": [
-            "jungfraujoch",
-            "grindelwald-first"
+            "jungfraujoch"
           ],
-          "rainBackup": "少女峰山顶起雾时切勿硬买高价票！与 D2/D4 互换，或下撤去伯尔尼老城 / 琉森交通博物馆。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "bern-oldtown",
             "swiss-transport-museum"
           ],
-          "timeSummary": "纯赶路 1h03m · 艾格快线/齿轨/吊厢 2h12m",
-          "costSummary": "半价卡当日现场约 162 CHF/人（3人含吃住约 1,151 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "因特拉肯东",
-              "to": "格林德瓦终端站",
+              "from": "Interlaken Ost",
+              "to": "Grindelwald Terminal",
               "fromCoord": [
                 46.6904,
                 7.8693
               ],
               "toCoord": [
                 46.6242,
-                8.0414
+                8.034
               ],
-              "mode": "BOB 火车",
-              "duration": "30m×2",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约30m×2",
               "kind": "transit",
-              "fare": "往返半价 11 CHF",
-              "note": "早起先刷少女峰实时摄像头，晴天立刻出发！"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "格林德瓦终端站",
-              "to": "少女峰·欧洲之巅",
+              "from": "Grindelwald Terminal",
+              "to": "Jungfraujoch",
               "fromCoord": [
                 46.6242,
-                8.0414
+                8.034
               ],
               "toCoord": [
                 46.5475,
                 7.9851
               ],
-              "mode": "艾格快线3S(15m)+冰川齿轨(26m)",
-              "duration": "41m×2",
+              "mode": "Eiger Express＋Jungfrau铁路",
+              "duration": "约45–60m×2（含换乘估算）",
               "kind": "scenic",
-              "fare": "往返半价 115 CHF（比通票省50！）",
-              "note": "半价卡全程 5 折，比通票 75 折直接多省 50 CHF/人"
-            },
+              "fare": "201.60 / HFC100.80；STP按25%规则估151.20，实际以线路报价为准",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-06",
+          "optionalStops": [
+            "grindelwald-first"
+          ],
+          "transport": [
             {
-              "from": "格林德瓦镇",
-              "to": "菲斯特山 First",
-              "fromCoord": [
-                46.6242,
-                8.0414
-              ],
-              "toCoord": [
-                46.6596,
-                8.0547
-              ],
-              "mode": "6人观景吊厢往返",
-              "duration": "25m×2",
-              "kind": "scenic",
-              "fare": "往返半价 36 CHF",
-              "note": "下午顺路打卡免费悬崖天空步道"
+              "label": "因特拉肯东 ↔ Grindelwald Terminal",
+              "full": 23.2,
+              "hf": 11.6,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
             }
           ]
         },
@@ -1075,21 +1192,18 @@
           "day": 4,
           "hub": "因特拉肯（连住第4晚 · 温泉日/晴天备选采尔马特）",
           "stops": [
-            "blausee",
-            "leukerbad"
+            "blausee"
           ],
-          "rainBackup": "本日主打雪中蓝湖+洛伊克巴德 40℃ 露天雪崖温泉，下雪天反而最出片！✨ 若当天万里无云且想冲马特洪峰，也可将本日灵活替换为【备选：采尔马特+戈尔内格拉特一日轻装往返】。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
-            "gornergrat",
             "chillon",
             "vevey-chaplin"
           ],
-          "timeSummary": "纯赶路 3h25m（温泉日/晴天备选采尔马特）",
-          "costSummary": "半价卡当日现场约 68 CHF/人（3人含吃住约 869 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "因特拉肯东",
-              "to": "蓝湖自然公园 Blausee",
+              "from": "Interlaken Ost",
+              "to": "Blausee",
               "fromCoord": [
                 46.6904,
                 7.8693
@@ -1098,45 +1212,27 @@
                 46.5326,
                 7.665
               ],
-              "mode": "火车经施皮茨+230路巴士",
-              "duration": "50m",
+              "mode": "铁路＋230巴士",
+              "duration": "约1h–1h20m×2",
               "kind": "transit",
-              "fare": "半价 8 CHF + 蓝湖门票 13 CHF",
-              "note": "冬雪覆满松林与蓝绿泉水，绕湖轻松走 40 分钟"
-            },
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-07",
+          "optionalStops": [
+            "leukerbad"
+          ],
+          "transport": [
             {
-              "from": "蓝湖",
-              "to": "洛伊克巴德雪崖温泉",
-              "fromCoord": [
-                46.5326,
-                7.665
-              ],
-              "toCoord": [
-                46.3806,
-                7.6285
-              ],
-              "mode": "巴士+勒奇山隧道火车+471巴士",
-              "duration": "1h10m",
-              "kind": "transit",
-              "fare": "半价 7 CHF + 温泉 32 CHF",
-              "note": "40℃ 露天高山温泉正对垂直雪壁，下雪泡汤封神"
-            },
-            {
-              "from": "洛伊克巴德",
-              "to": "因特拉肯东（回酒店）",
-              "fromCoord": [
-                46.3806,
-                7.6285
-              ],
-              "toCoord": [
-                46.6904,
-                7.8693
-              ],
-              "mode": "471巴士30m + 火车55m",
-              "duration": "1h25m",
-              "kind": "transit",
-              "fare": "半价 8 CHF",
-              "note": "✨ 若当天采尔马特万里无云，可把本日替换为采尔马特一日往返"
+              "label": "因特拉肯东 ↔ Blausee（火车＋230巴士）预算",
+              "full": 40,
+              "hf": 20.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
             }
           ]
         },
@@ -1148,13 +1244,12 @@
             "kapellbruecke",
             "lion-monument"
           ],
-          "rainBackup": "琉森若逢雨雪：把室外漫步改为琉森冰川公园岩石隧道/镜子迷宫 + 瑞士交通博物馆 + KKL 湖景咖啡。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "swiss-transport-museum",
             "rosengart-kkl"
           ],
-          "timeSummary": "纯赶路 45m · 黄金山口全景列车 1h50m",
-          "costSummary": "半价卡当日现场约 63 CHF/人（3人含吃住约 854 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "因特拉肯东",
@@ -1170,8 +1265,8 @@
               "mode": "Luzern-Interlaken Express",
               "duration": "1h50m",
               "kind": "scenic",
-              "fare": "半价 29 CHF（通票免）",
-              "note": "唯一换酒店日！在琉森站寄放随身箱，轻装逛廊桥+冰川公园(22F)"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "琉森",
@@ -1187,8 +1282,31 @@
               "mode": "IR 直达火车",
               "duration": "45m",
               "kind": "transit",
-              "fare": "半价 12 CHF（通票免）",
-              "note": "每半小时一班直达，步行 6 分钟入住 Zurich Marriott"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-08",
+          "transport": [
+            {
+              "label": "因特拉肯东 → 琉森（Luzern–Interlaken Express）",
+              "full": 58,
+              "hf": 29.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "琉森 → 苏黎世",
+              "full": 30,
+              "hf": 15.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
@@ -1198,65 +1316,76 @@
           "stops": [
             "rigi"
           ],
-          "rainBackup": "瑞吉山云雾大时：直接坐车 1h05m 去圣加仑世界遗产巴洛克图书馆（全室内震撼），或巴德拉加兹塔米纳温泉。",
+          "rainBackup": "瑞吉主预算按Arth-Goldau铁路往返；改湖船环线需另补定期船票。云雾大改苏黎世室内，不临时转另一座山。",
           "backupIds": [
             "st-gallen",
             "tamina-gorge-badragaz",
             "einsiedeln-abbey"
           ],
-          "timeSummary": "纯赶路 1h25m · 瑞吉山齿轨+湖船 1h15m",
-          "costSummary": "半价卡当日现场约 81 CHF/人（3人含吃住约 908 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "苏黎世 HB",
-              "to": "阿尔特-戈尔道 Arth-Goldau",
+              "from": "苏黎世HB",
+              "to": "Arth-Goldau",
               "fromCoord": [
                 47.3779,
                 8.5402
               ],
               "toCoord": [
-                47.0493,
-                8.5495
+                47.0474,
+                8.5469
               ],
-              "mode": "IC/IR 直达火车",
-              "duration": "42m×2",
+              "mode": "SBB铁路往返",
+              "duration": "约40m×2",
               "kind": "transit",
-              "fare": "往返半价 21 CHF",
-              "note": "苏黎世出发登瑞吉山最快入口，免绕路"
+              "fare": "本日预算铁路段另计；需查实际SBB票价",
+              "note": "Rigi日票只含山地铁路，湖船路线并未计入。"
             },
             {
-              "from": "阿尔特-戈尔道",
-              "to": "瑞吉山顶 Rigi Kulm",
+              "from": "Arth-Goldau",
+              "to": "Rigi Kulm",
               "fromCoord": [
-                47.0493,
-                8.5495
+                47.0474,
+                8.5469
               ],
               "toCoord": [
                 47.0567,
                 8.4853
               ],
-              "mode": "百年红蓝登山齿轨+湖船环线",
-              "duration": "38m×2",
+              "mode": "Rigi山地铁路往返",
+              "duration": "约40–50m×2",
               "kind": "scenic",
-              "fare": "环线联票半价 60 CHF（通票全免）",
-              "note": "大雾天可无缝改去圣加仑修道院图书馆（直达 1h02m）"
+              "fare": "成人84 / HFC42 / STP0 CHF",
+              "note": "2027官方日票；风况、云海与视野以当天为准。"
+            }
+          ],
+          "date": "2027-02-09",
+          "transport": [
+            {
+              "label": "苏黎世 ↔ Arth-Goldau往返预算",
+              "full": 50,
+              "hf": 25.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
         {
           "day": 7,
-          "hub": "苏黎世（连住第3晚 · 次日10分钟抵机场）",
+          "hub": "苏黎世（连住第3晚 · 返程前一晚）",
           "stops": [
             "zurich-oldtown",
             "lindt-chocolate-home"
           ],
-          "rainBackup": "苏黎世本身雨天极友好：瑞士莲巧克力之家（全室内）+ 苏黎世美术馆/国家博物馆 + 班霍夫大街室内采买。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "zurich-kunsthaus-west",
             "lindt-chocolate-home"
           ],
-          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松日",
-          "costSummary": "半价卡当日现场约 38 CHF/人（3人含吃住约 779 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世 HB",
@@ -1272,12 +1401,46 @@
               "mode": "S8/S24 轻轨往返",
               "duration": "15m×2",
               "kind": "transit",
-              "fare": "市内票 7 CHF + 瑞士莲 17 + 馆 10",
-              "note": "老城漫步+瑞士莲巧克力喷泉畅吃+班霍夫大街收官买礼"
-            },
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-10",
+          "transport": [
             {
-              "from": "次日 苏黎世 HB",
-              "to": "苏黎世机场 ZRH",
+              "label": "苏黎世 ↔ Kilchberg预算",
+              "full": 14,
+              "hf": 7.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "hub": "返程（不住宿）",
+          "stops": [],
+          "transport": [
+            {
+              "label": "苏黎世HB → ZRH 单程",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "苏黎世",
+              "to": "苏黎世机场",
               "fromCoord": [
                 47.3779,
                 8.5402
@@ -1286,43 +1449,45 @@
                 47.4504,
                 8.5619
               ],
-              "mode": "机场快线直达",
-              "duration": "10m",
+              "mode": "SBB机场列车",
+              "duration": "约10–15m",
               "kind": "transit",
-              "fare": "半价 4 CHF",
-              "note": "10 分钟直达航站楼，完美衔接 13:50 MU256"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
             }
-          ]
+          ],
+          "date": "2027-02-11",
+          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
+          "backupIds": []
         }
       ],
-      "transitTag": "7天总在途 18h20m（其中纯赶路 ~10h20m + 观景缆车/船/列车 ~8h00m）"
+      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-11",
+      "nights": 7,
+      "revision": 2
     },
     {
       "id": "feb-2hotel-bern",
       "featured": true,
       "badge": "选项二 · 全程万豪2酒店",
       "name": "2月双城中心只住2酒店版（伯尔尼4晚+苏黎世3晚）",
-      "stayPlan": "全程仅换 1 次酒店且可 100% 住万豪：伯尔尼（Moxy Bern Expo）连住 4 晚（2/4–2/8）→ 苏黎世（Zurich Marriott）连住 3 晚（2/8–2/11）",
-      "days": 7,
+      "stayPlan": "仅换1次酒店，可比较两家Bonvoy参与酒店：伯尔尼（Moxy Bern Expo）连住 4 晚（2/4–2/8）→ 苏黎世（Zurich Marriott）连住 3 晚（2/8–2/11）",
+      "days": 8,
       "pace": "relaxed",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "以全瑞铁路十字枢纽伯尔尼为家，抽掉远途采尔马特后节奏极其松弛！房价亲民、6公里有顶拱廊不怕雪，一键辐射少女峰、西庸城堡、格吕耶尔奶酪巧克力、雪崖温泉与圣加仑（采尔马特留作晴天可选替换）。",
+      "desc": "两酒店但日游距离较长。已将D2改为瀑布谷/米伦，D3保留蒙特勒/西庸城堡；少女峰、格吕耶尔/凯雅均作为整日替换，不能同天全收。",
       "spots": [
         "bern-oldtown",
         "zentrum-paul-klee",
         "lauterbrunnen",
         "murren",
-        "jungfraujoch",
         "chillon",
-        "gruyeres",
-        "maison-cailler-broc",
         "leukerbad",
-        "spiez-thun",
         "kapellbruecke",
-        "rigi",
+        "lion-monument",
         "st-gallen",
-        "rhine-falls-stein",
         "zurich-oldtown",
         "lindt-chocolate-home"
       ],
@@ -1334,13 +1499,12 @@
             "bern-oldtown",
             "zentrum-paul-klee"
           ],
-          "rainBackup": "伯尔尼老城拥有 6 公里全遮雨中世纪拱廊，下雪下雨完全不湿身，配保罗·克利美术馆最适合落地日倒时差。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
           ],
-          "timeSummary": "纯赶路 1h25m · 100% 拱廊避雪",
-          "costSummary": "8天通票当日现场 0 CHF/人（3人含吃住约 665 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世机场 ZRH",
@@ -1354,10 +1518,10 @@
                 7.4391
               ],
               "mode": "IC8 直达火车",
-              "duration": "1h12m",
+              "duration": "约1h20m–1h40m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "直达首都！门口9路电车直抵 Moxy Bern Expo"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "伯尔尼老城",
@@ -1373,8 +1537,31 @@
               "mode": "12路巴士往返",
               "duration": "13m",
               "kind": "scenic",
-              "fare": "通票交通+美术馆均 0 CHF",
-              "note": "6公里全有顶中世纪拱廊，下大雪也不湿身"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-04",
+          "transport": [
+            {
+              "label": "ZRH → 伯尔尼预算",
+              "full": 65,
+              "hf": 32.5,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "市内公交预算",
+              "full": 10,
+              "hf": 5.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
             }
           ]
         },
@@ -1383,16 +1570,14 @@
           "hub": "伯尔尼（连住第2晚）",
           "stops": [
             "lauterbrunnen",
-            "murren",
-            "jungfraujoch"
+            "murren"
           ],
-          "rainBackup": "少女峰大雾时：与 D3/D4 互换，或 1 小时直奔巴塞尔贝耶勒美术馆 / 弗里堡中世纪古城。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "basel-art",
             "fribourg-oldtown"
           ],
-          "timeSummary": "纯赶路 2h15m · 雪山齿轨缆车 2h00m",
-          "costSummary": "8天通票当日现场 179 CHF/人（3人含吃住约 1,202 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "伯尔尼",
@@ -1406,10 +1591,10 @@
                 7.9091
               ],
               "mode": "IC61(52m)+BOB(20m)",
-              "duration": "1h12m",
+              "duration": "约1h20m–1h40m",
               "kind": "transit",
-              "fare": "通票 0 CHF + 瀑布 14 CHF",
-              "note": "全瑞最稳铁路干线，每半小时直达少女峰门户"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "劳特布龙嫩",
@@ -1425,25 +1610,34 @@
               "mode": "BLM 缆车+悬崖小火车",
               "duration": "22m×2",
               "kind": "scenic",
-              "fare": "通票 0 CHF（全免！）",
-              "note": "米伦上山与山谷线通票全免费"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-05",
+          "optionalStops": [
+            "jungfraujoch"
+          ],
+          "transport": [
+            {
+              "label": "伯尔尼 ↔ 因特拉肯东预算",
+              "full": 60,
+              "hf": 30.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             },
             {
-              "from": "劳特布龙嫩/格林德瓦",
-              "to": "少女峰·欧洲之巅 → 返伯尔尼",
-              "fromCoord": [
-                46.6242,
-                8.0414
-              ],
-              "toCoord": [
-                46.5475,
-                7.9851
-              ],
-              "mode": "齿轨/艾格快线 + 返程 IC61(52m)",
-              "duration": "2h15m",
-              "kind": "scenic",
-              "fare": "少女峰顶段通票折后 165 CHF",
-              "note": "返程直达伯尔尼酒店休息"
+              "label": "因特拉肯东 ↔ 劳特布龙嫩",
+              "full": 16.4,
+              "hf": 8.2,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
             }
           ]
         },
@@ -1451,18 +1645,15 @@
           "day": 3,
           "hub": "伯尔尼（连住第3晚）",
           "stops": [
-            "chillon",
-            "gruyeres",
-            "maison-cailler-broc"
+            "chillon"
           ],
-          "rainBackup": "本日自带超强室内抗雨基因：西庸城堡室内石厅 + 凯雅巧克力工厂无限试吃 + 格吕耶尔热奶酪火锅，雨雪无阻！",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "chillon",
             "maison-cailler-broc",
             "vevey-chaplin"
           ],
-          "timeSummary": "纯赶路 4h25m · 全程法语区美食城堡环线",
-          "costSummary": "8天通票当日现场 24 CHF/人（3人含吃住约 737 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "伯尔尼",
@@ -1478,42 +1669,35 @@
               "mode": "IR 火车 + 201路湖滨巴士",
               "duration": "1h45m",
               "kind": "transit",
-              "fare": "通票火车+西庸城堡均 0 CHF",
-              "note": "日内瓦湖水上中世纪古堡，全室内不怕雨雪"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-06",
+          "optionalStops": [
+            "gruyeres",
+            "maison-cailler-broc"
+          ],
+          "transport": [
+            {
+              "label": "伯尔尼 ↔ 蒙特勒预算",
+              "full": 80,
+              "hf": 40.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             },
             {
-              "from": "蒙特勒",
-              "to": "格吕耶尔奶酪小镇",
-              "fromCoord": [
-                46.4357,
-                6.9107
-              ],
-              "toCoord": [
-                46.5839,
-                7.0819
-              ],
-              "mode": "MOB 观景铁路",
-              "duration": "1h12m",
-              "kind": "scenic",
-              "fare": "通票古堡免 + 奶酪工坊 7 CHF",
-              "note": "正宗半融奶酪火锅原乡"
-            },
-            {
-              "from": "格吕耶尔",
-              "to": "布罗克凯雅工厂 → 返伯尔尼",
-              "fromCoord": [
-                46.5839,
-                7.0819
-              ],
-              "toCoord": [
-                46.6054,
-                7.1058
-              ],
-              "mode": "短驳12m + 返程火车1h15m",
-              "duration": "1h27m",
-              "kind": "transit",
-              "fare": "通票交通免 + 凯雅门票 17 CHF",
-              "note": "百年巧克力博物馆无限试吃，顺畅返抵伯尔尼"
+              "label": "蒙特勒 ↔ 西庸城堡公交",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
             }
           ]
         },
@@ -1521,21 +1705,18 @@
           "day": 4,
           "hub": "伯尔尼（连住第4晚 · 温泉湖景日/备选采尔马特）",
           "stops": [
-            "leukerbad",
-            "spiez-thun"
+            "leukerbad"
           ],
-          "rainBackup": "下雪天泡洛伊克巴德露天雪崖温泉正中下怀；若不想泡温泉可换洛桑奥林匹克博物馆或巴塞尔。✨ 遇绝佳晴天也可将本日替换为【备选：采尔马特一日往返】。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
-            "gornergrat",
             "lausanne-olympic",
             "basel-art"
           ],
-          "timeSummary": "纯赶路 3h20m（雪崖温泉+图恩湖日）",
-          "costSummary": "8天通票当日现场 32 CHF/人（3人含吃住约 761 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "伯尔尼",
-              "to": "洛伊克巴德高山温泉",
+              "from": "Bern",
+              "to": "Leukerbad",
               "fromCoord": [
                 46.9489,
                 7.4391
@@ -1544,29 +1725,28 @@
                 46.3806,
                 7.6285
               ],
-              "mode": "IC 穿勒奇山隧道(1h08m)+471巴士(30m)",
-              "duration": "1h38m",
+              "mode": "铁路＋Leuk巴士",
+              "duration": "约1h45m–2h15m×2",
               "kind": "transit",
-              "fare": "通票交通免 + 温泉门票 32 CHF",
-              "note": "阿尔卑斯最大地热温泉，雪中露天池超治愈"
-            },
-            {
-              "from": "洛伊克巴德",
-              "to": "施皮茨图恩湖 → 返伯尔尼",
-              "fromCoord": [
-                46.3806,
-                7.6285
-              ],
-              "toCoord": [
-                46.6865,
-                7.6805
-              ],
-              "mode": "巴士30m+火车40m+施皮茨返伯尔尼32m",
-              "duration": "1h42m",
-              "kind": "transit",
-              "fare": "通票交通+施皮茨城堡均 0 CHF",
-              "note": "✨ 若遇绝佳大晴天亦可把本日替换为采尔马特一日往返"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             }
+          ],
+          "date": "2027-02-07",
+          "transport": [
+            {
+              "label": "伯尔尼 ↔ Leukerbad经Leuk预算",
+              "full": 100,
+              "hf": 50.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ],
+          "optionalStops": [
+            "spiez-thun"
           ]
         },
         {
@@ -1574,16 +1754,15 @@
           "hub": "苏黎世（唯一换酒店 · 第1晚）",
           "stops": [
             "kapellbruecke",
-            "rigi"
+            "lion-monument"
           ],
-          "rainBackup": "瑞吉山起雾时：留琉森逛瑞士交通博物馆 + 冰川公园岩石洞 + KKL 湖畔咖啡馆。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "swiss-transport-museum",
             "lion-monument",
             "rosengart-kkl"
           ],
-          "timeSummary": "纯赶路 1h45m · 瑞吉山湖船齿轨 2h00m",
-          "costSummary": "8天通票当日现场 0 CHF/人（全天100%免费！）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "伯尔尼",
@@ -1599,25 +1778,8 @@
               "mode": "IR15 直达火车",
               "duration": "1h00m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "唯一一次换酒店日，轻装在琉森玩一整天"
-            },
-            {
-              "from": "琉森码头",
-              "to": "瑞吉山环线（游船+红蓝齿轨）",
-              "fromCoord": [
-                47.0502,
-                8.3102
-              ],
-              "toCoord": [
-                47.0567,
-                8.4853
-              ],
-              "mode": "蒸汽游船55m + 登山齿轨70m",
-              "duration": "2h00m",
-              "kind": "scenic",
-              "fare": "通票 100% 全免 0 CHF！",
-              "note": "直接省下 120 CHF/人原价，通票最爽一日"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "琉森/戈尔道",
@@ -1633,8 +1795,34 @@
               "mode": "IR 直达火车",
               "duration": "45m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "入住 Zurich Marriott，无缝衔接后 3 晚"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-08",
+          "optionalStops": [
+            "rigi"
+          ],
+          "transport": [
+            {
+              "label": "伯尔尼 → 琉森",
+              "full": 40,
+              "hf": 20.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "琉森 → 苏黎世",
+              "full": 30,
+              "hf": 15.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
@@ -1642,85 +1830,64 @@
           "day": 6,
           "hub": "苏黎世（连住第2晚）",
           "stops": [
-            "st-gallen",
-            "rhine-falls-stein"
+            "st-gallen"
           ],
-          "rainBackup": "大雪大风时放弃莱茵瀑布室外栈道，专注圣加仑巴洛克修道院图书馆 + 温特图尔印象派美术馆或塔米纳温泉。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "st-gallen",
             "winterthur-sammlung",
             "tamina-gorge-badragaz"
           ],
-          "timeSummary": "纯赶路 3h05m（瑞东世界遗产+莱茵瀑布环线）",
-          "costSummary": "8天通票当日现场 20 CHF/人（3人含吃住约 725 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "苏黎世 HB",
-              "to": "圣加仑修道院图书馆",
+              "from": "Zürich HB",
+              "to": "St. Gallen",
               "fromCoord": [
                 47.3779,
                 8.5402
               ],
               "toCoord": [
-                47.4231,
-                9.37
+                47.4245,
+                9.3767
               ],
-              "mode": "IC1/IC5 直达火车",
-              "duration": "1h02m",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约1h–1h15m×2",
               "kind": "transit",
-              "fare": "通票交通+世界遗产图书馆 0 CHF",
-              "note": "巴洛克木质图书馆天花板，全室内震撼"
-            },
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-09",
+          "optionalStops": [
+            "rhine-falls-stein"
+          ],
+          "transport": [
             {
-              "from": "圣加仑",
-              "to": "施泰因宝石小镇 → 莱茵瀑布",
-              "fromCoord": [
-                47.4231,
-                9.37
-              ],
-              "toCoord": [
-                47.6779,
-                8.6156
-              ],
-              "mode": "S1 沿博登湖58m + 火车22m",
-              "duration": "1h20m",
-              "kind": "scenic",
-              "fare": "通票交通免 + 观景台/小船 20 CHF",
-              "note": "中世纪壁画彩绘小镇 + 欧洲流量最大瀑布"
-            },
-            {
-              "from": "莱茵瀑布",
-              "to": "苏黎世 HB（回酒店）",
-              "fromCoord": [
-                47.6779,
-                8.6156
-              ],
-              "toCoord": [
-                47.3779,
-                8.5402
-              ],
-              "mode": "SBB 区域快车",
-              "duration": "43m",
-              "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "轻松回苏黎世吃晚餐"
+              "label": "苏黎世 ↔ 圣加仑往返预算",
+              "full": 70,
+              "hf": 35.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
         {
           "day": 7,
-          "hub": "苏黎世（连住第3晚 · 次日10分钟抵机场）",
+          "hub": "苏黎世（连住第3晚 · 返程前一晚）",
           "stops": [
             "zurich-oldtown",
             "lindt-chocolate-home"
           ],
-          "rainBackup": "瑞士莲巧克力之家（全室内）+ 苏黎世美术馆 + 班霍夫大街收官采买。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"
           ],
-          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松日",
-          "costSummary": "8天通票当日现场 17 CHF/人（3人含吃住约 716 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世 HB",
@@ -1736,12 +1903,46 @@
               "mode": "轻轨往返 30m",
               "duration": "30m",
               "kind": "transit",
-              "fare": "交通+博物馆全免，仅瑞士莲 17 CHF",
-              "note": "班霍夫大街采买收官"
-            },
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-10",
+          "transport": [
             {
-              "from": "次日 苏黎世 HB",
-              "to": "苏黎世机场 ZRH",
+              "label": "苏黎世 ↔ Kilchberg预算",
+              "full": 14,
+              "hf": 7.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "hub": "返程（不住宿）",
+          "stops": [],
+          "transport": [
+            {
+              "label": "苏黎世HB → ZRH 单程",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "苏黎世",
+              "to": "苏黎世机场",
               "fromCoord": [
                 47.3779,
                 8.5402
@@ -1750,42 +1951,43 @@
                 47.4504,
                 8.5619
               ],
-              "mode": "机场快线直达",
-              "duration": "10m",
+              "mode": "SBB机场列车",
+              "duration": "约10–15m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "10 分钟直达航站楼"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
             }
-          ]
+          ],
+          "date": "2027-02-11",
+          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
+          "backupIds": []
         }
       ],
-      "transitTag": "7天总在途 20h55m（8天通票全包铁路，仅D2/D3往返略长，换宿仅1次且100%万豪）"
+      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-11",
+      "nights": 7,
+      "revision": 2
     },
     {
       "id": "feb-classic-nonskier",
       "featured": true,
       "badge": "选项三 · 德法语区全景4城",
-      "name": "2月德法双语区全景7日（琉森+少女峰+蒙特勒湖堡+苏黎世）",
-      "stayPlan": "精简至 4 城且 100% 覆盖万豪/希尔顿：琉森1晚（万丽）→ 格林德瓦/因特拉肯2晚（希尔顿SLH）→ 蒙特勒2晚（万豪傲途格湖景）→ 苏黎世2晚（万豪）",
-      "days": 7,
+      "name": "2月德法双语区全景8天7晚（琉森+少女峰+蒙特勒湖堡+苏黎世）",
+      "stayPlan": "4个住宿地，部分品牌候选：琉森1晚（万丽）→ 因特拉肯2晚（独立酒店；若改格林德瓦需重算接驳）→ 蒙特勒2晚（万豪傲途格湖景）→ 苏黎世2晚（万豪）",
+      "days": 8,
       "pace": "moderate",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "去掉采尔马特绕路后从6城搬家大幅精简为4城！坐黄金山口全景快车一路从雪国穿到温暖日内瓦湖区，连住蒙特勒2晚深度慢游西庸城堡、拉沃梯田、格吕耶尔奶酪与巧克力（采尔马特留作晴天可选）。",
+      "desc": "景观更多，但4个住宿地、3次换酒店。落地只逛城，少女峰与First二选一；蒙特勒用城堡/湖岸和沃韦补充法语区体验。",
       "spots": [
         "kapellbruecke",
         "lion-monument",
-        "rigi",
         "goldenpass",
         "lauterbrunnen",
-        "murren",
         "jungfraujoch",
-        "grindelwald-first",
         "montreux-promenade",
         "chillon",
-        "lavaux",
-        "gruyeres",
-        "maison-cailler-broc",
         "vevey-chaplin",
         "bern-oldtown",
         "zurich-oldtown",
@@ -1798,16 +2000,14 @@
           "hub": "琉森（1晚 · 推荐万豪万丽）",
           "stops": [
             "kapellbruecke",
-            "lion-monument",
-            "rigi"
+            "lion-monument"
           ],
-          "rainBackup": "落地若遇阴雨：把瑞吉山换为全室内瑞士交通博物馆 + 冰川公园 + 廊桥漫步。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "swiss-transport-museum",
             "rosengart-kkl"
           ],
-          "timeSummary": "纯赶路 1h05m · 瑞吉山湖船齿轨 2h00m",
-          "costSummary": "半价卡当日现场约 99 CHF/人（换通票则当日 0 CHF！）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世机场 ZRH",
@@ -1823,47 +2023,44 @@
               "mode": "IR70 直达火车",
               "duration": "1h05m",
               "kind": "transit",
-              "fare": "半价 17 CHF（通票免）",
-              "note": "出站步行 3 分钟存包入住，逛廊桥与冰川公园(22F)"
-            },
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-04",
+          "optionalStops": [
+            "rigi"
+          ],
+          "transport": [
             {
-              "from": "琉森码头",
-              "to": "瑞吉山金色环线",
-              "fromCoord": [
-                47.0502,
-                8.3102
-              ],
-              "toCoord": [
-                47.0567,
-                8.4853
-              ],
-              "mode": "蒸汽游船 + 红蓝登山齿轨",
-              "duration": "2h00m",
-              "kind": "scenic",
-              "fare": "环线半价 60 CHF（通票 0）",
-              "note": "琉森出门即码头，零通勤直上山峦皇后"
+              "label": "ZRH → 琉森预算",
+              "full": 34,
+              "hf": 17.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
         {
           "day": 2,
-          "hub": "因特拉肯 / 格林德瓦（连住第1晚 · 推荐希尔顿SLH）",
+          "hub": "因特拉肯（第1晚）",
           "stops": [
             "goldenpass",
-            "lauterbrunnen",
-            "murren"
+            "lauterbrunnen"
           ],
-          "rainBackup": "山谷低云时：黄金山口暖气车厢照常极美，午后改逛图恩湖施皮茨城堡与雪中蓝湖。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "spiez-thun",
             "blausee"
           ],
-          "timeSummary": "纯赶路 40m · 黄金山口+悬崖缆车 2h40m",
-          "costSummary": "半价卡当日现场约 60 CHF/人（3人含吃住约 845 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "琉森",
-              "to": "因特拉肯东（黄金山口东段）",
+              "from": "Luzern",
+              "to": "Interlaken Ost",
               "fromCoord": [
                 47.0502,
                 8.3102
@@ -1872,79 +2069,119 @@
                 46.6904,
                 7.8693
               ],
-              "mode": "Luzern-Interlaken Express",
-              "duration": "1h50m",
+              "mode": "Luzern–Interlaken Express",
+              "duration": "约1h50m",
               "kind": "scenic",
-              "fare": "半价 29 CHF（通票免）",
-              "note": "全程 2 小时湖泊雪峰大片，坐右侧车窗最佳"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "因特拉肯东",
-              "to": "劳特布龙嫩 → 米伦 → 格林德瓦",
+              "from": "Interlaken Ost",
+              "to": "Lauterbrunnen",
               "fromCoord": [
                 46.6904,
                 7.8693
               ],
               "toCoord": [
-                46.5594,
-                7.8926
+                46.5935,
+                7.9091
               ],
-              "mode": "BOB + 悬崖缆车小火车",
-              "duration": "1h30m",
-              "kind": "scenic",
-              "fare": "短驳5 + 瀑布14 + 米伦12 CHF",
-              "note": "住进格林德瓦希尔顿 SLH Bergwelt 泡雪山热池"
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约20–25m×2",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-05",
+          "optionalStops": [
+            "murren"
+          ],
+          "transport": [
+            {
+              "label": "琉森 → 因特拉肯东",
+              "full": 58,
+              "hf": 29.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "因特拉肯东 ↔ 劳特布龙嫩",
+              "full": 16.4,
+              "hf": 8.2,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
             }
           ]
         },
         {
           "day": 3,
-          "hub": "因特拉肯 / 格林德瓦（连住第2晚）",
+          "hub": "因特拉肯（第2晚）",
           "stops": [
-            "jungfraujoch",
-            "grindelwald-first"
+            "jungfraujoch"
           ],
-          "rainBackup": "少女峰若白茫茫起雾：改去雪朗峰半山或下撤 50 分钟逛伯尔尼拱廊老城。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "schilthorn",
             "bern-oldtown"
           ],
-          "timeSummary": "纯赶路 30m · 艾格快线/齿轨/吊厢 2h45m",
-          "costSummary": "半价卡当日现场约 162 CHF/人（3人含吃住约 1,151 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "格林德瓦",
-              "to": "少女峰·欧洲之巅",
+              "from": "Interlaken Ost",
+              "to": "Grindelwald Terminal",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.6242,
+                8.034
+              ],
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约30m×2",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            },
+            {
+              "from": "Grindelwald Terminal",
+              "to": "Jungfraujoch",
               "fromCoord": [
                 46.6242,
-                8.0414
+                8.034
               ],
               "toCoord": [
                 46.5475,
                 7.9851
               ],
-              "mode": "艾格快线3S + 冰川齿轨往返",
-              "duration": "1h22m",
+              "mode": "Eiger Express＋Jungfrau铁路",
+              "duration": "约45–60m×2（含换乘估算）",
               "kind": "scenic",
-              "fare": "往返半价 115 CHF（通票165）",
-              "note": "从格林德瓦登顶最省时间！"
-            },
+              "fare": "201.60 / HFC100.80；STP按25%规则估151.20，实际以线路报价为准",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-06",
+          "optionalStops": [
+            "grindelwald-first"
+          ],
+          "transport": [
             {
-              "from": "格林德瓦镇",
-              "to": "菲斯特山 First",
-              "fromCoord": [
-                46.6242,
-                8.0414
-              ],
-              "toCoord": [
-                46.6596,
-                8.0547
-              ],
-              "mode": "6人观景吊厢往返 + 谷内短驳",
-              "duration": "1h20m",
-              "kind": "scenic",
-              "fare": "往返半价 36 CHF + 短驳 11 CHF",
-              "note": "悬崖天空步道直面艾格峰"
+              "label": "因特拉肯东 ↔ Grindelwald Terminal",
+              "full": 23.2,
+              "hf": 11.6,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
             }
           ]
         },
@@ -1953,17 +2190,15 @@
           "hub": "蒙特勒（连住第1晚 · 黄金山口直达 · 万豪傲途格）",
           "stops": [
             "montreux-promenade",
-            "chillon",
-            "lavaux"
+            "chillon"
           ],
-          "rainBackup": "日内瓦湖区冬季温和少雪；如遇阴雨专注西庸城堡室内石厅 + 蒙特勒湖畔咖啡馆。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "chillon",
             "vevey-chaplin",
             "lausanne-olympic"
           ],
-          "timeSummary": "纯赶路 30m · 黄金山口直达全景列车 3h15m",
-          "costSummary": "半价卡当日现场约 43 CHF/人（3人含吃住约 794 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "因特拉肯东",
@@ -1979,8 +2214,8 @@
               "mode": "GoldenPass Express 变轨直达列车",
               "duration": "3h15m",
               "kind": "scenic",
-              "fare": "半价 28 CHF（通票免）",
-              "note": "免换乘穿过雪国山口直抵温暖日内瓦湖！出站即万豪傲途格湖景酒店"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "蒙特勒",
@@ -1996,78 +2231,110 @@
               "mode": "201路湖岸巴士12m + S5 15m",
               "duration": "30m",
               "kind": "transit",
-              "fare": "酒店送交通卡免费 + 西庸城堡 15 CHF",
-              "note": "蒙特勒酒店自带 Riviera 卡，湖区公交全免！"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             }
-          ]
+          ],
+          "date": "2027-02-07",
+          "optionalStops": [
+            "lavaux"
+          ],
+          "transport": [
+            {
+              "label": "因特拉肯东 → 蒙特勒（GoldenPass Express）预算",
+              "full": 65,
+              "hf": 32.5,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "蒙特勒 ↔ 西庸城堡公交",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ],
+          "trainVariant": "GoldenPass Express（与琉森—因特拉肯东列车不同）"
         },
         {
           "day": 5,
           "hub": "蒙特勒（连住第2晚 · 奶酪巧克力/温泉日）",
           "stops": [
-            "gruyeres",
-            "maison-cailler-broc",
             "vevey-chaplin"
           ],
-          "rainBackup": "三站几乎全为室内美食与人文馆，雨雪天也 100% 玩爽！若想泡雪山温泉可换洛伊克巴德（1h20m）；✨ 超级晴天亦可临时远征【备选：采尔马特】。",
+          "rainBackup": "2/8周一：不以常规周一闭馆的奥林匹克博物馆兜底。卓别林世界须先确认冬季营业/检修；格吕耶尔＋凯雅作为另一整日替换，不能再加卓别林。",
           "backupIds": [
-            "leukerbad",
-            "bex-salt-mines",
-            "gornergrat"
+            "bex-salt-mines"
           ],
-          "timeSummary": "纯赶路 2h40m（全室内奶酪巧克力+卓别林日）",
-          "costSummary": "半价卡当日现场约 79 CHF/人（3人含吃住约 902 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "蒙特勒",
-              "to": "格吕耶尔中世纪奶酪小镇",
+              "from": "Montreux",
+              "to": "Vevey",
               "fromCoord": [
                 46.4357,
                 6.9107
               ],
               "toCoord": [
-                46.5839,
-                7.0819
-              ],
-              "mode": "MOB 观景线",
-              "duration": "1h12m",
-              "kind": "scenic",
-              "fare": "半价 7 CHF + 古堡奶酪 19 CHF",
-              "note": "童话山顶石城吃地道格吕耶尔奶酪火锅"
-            },
-            {
-              "from": "格吕耶尔",
-              "to": "布罗克凯雅百年巧克力工厂",
-              "fromCoord": [
-                46.5839,
-                7.0819
-              ],
-              "toCoord": [
-                46.6054,
-                7.1058
-              ],
-              "mode": "短驳小火车",
-              "duration": "12m",
-              "kind": "transit",
-              "fare": "凯雅工厂门票含畅吃 17 CHF",
-              "note": "室内暖气足、试吃超爽，雨雪天照样玩翻"
-            },
-            {
-              "from": "布罗克",
-              "to": "沃韦卓别林世界 → 蒙特勒",
-              "fromCoord": [
-                46.6054,
-                7.1058
-              ],
-              "toCoord": [
                 46.4628,
-                6.8419
+                6.8435
               ],
-              "mode": "火车1h + 212巴士16m",
-              "duration": "1h16m",
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约10–20m×2",
               "kind": "transit",
-              "fare": "半价 7 CHF + 卓别林 29 CHF",
-              "note": "傍晚回蒙特勒万豪傲途格阳台看日内瓦湖夜景"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            },
+            {
+              "from": "Vevey",
+              "to": "Chaplin’s World",
+              "fromCoord": [
+                46.4628,
+                6.8435
+              ],
+              "toCoord": [
+                46.4757,
+                6.8516
+              ],
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约20–30m×2（公交＋步行）",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-08",
+          "optionalStops": [
+            "gruyeres",
+            "maison-cailler-broc"
+          ],
+          "transport": [
+            {
+              "label": "蒙特勒 ↔ 沃韦预算",
+              "full": 12,
+              "hf": 6.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "沃韦 ↔ Chaplin’s World公交",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
             }
           ]
         },
@@ -2078,13 +2345,12 @@
             "bern-oldtown",
             "zurich-oldtown"
           ],
-          "rainBackup": "伯尔尼火车站寄存行李轻装逛 6 公里全有顶拱廊老城，下午直达苏黎世办理入住。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "bern-oldtown",
             "zentrum-paul-klee"
           ],
-          "timeSummary": "纯赶路 2h35m（顺路首都伯尔尼半日游）",
-          "costSummary": "半价卡当日现场约 72 CHF/人（3人含吃住约 881 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "蒙特勒",
@@ -2100,8 +2366,8 @@
               "mode": "IR/IC 火车",
               "duration": "1h38m",
               "kind": "transit",
-              "fare": "半价 30 CHF + 伯尔尼馆 10 CHF",
-              "note": "世界遗产老城吃午饭看大钟楼"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
             },
             {
               "from": "伯尔尼",
@@ -2117,25 +2383,47 @@
               "mode": "IC 直达火车",
               "duration": "56m",
               "kind": "transit",
-              "fare": "半价 22 CHF + 苏黎世老城 10 CHF",
-              "note": "入住 Zurich Marriott，夜游利马特河"
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-09",
+          "transport": [
+            {
+              "label": "蒙特勒 → 伯尔尼预算",
+              "full": 60,
+              "hf": 30.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "伯尔尼 → 苏黎世预算",
+              "full": 55,
+              "hf": 27.5,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
         {
           "day": 7,
-          "hub": "苏黎世（连住第2晚 · 次日10分钟抵机场）",
+          "hub": "苏黎世（连住第2晚 · 返程前一晚）",
           "stops": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"
           ],
-          "rainBackup": "全室内收官日：瑞士莲巧克力之家 + 苏黎世美术馆 + 班霍夫大街免税采买。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "zurich-kunsthaus-west",
             "lindt-chocolate-home"
           ],
-          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内收官日",
-          "costSummary": "半价卡当日现场约 52 CHF/人（3人含吃住约 821 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世 HB",
@@ -2151,12 +2439,46 @@
               "mode": "轻轨往返 30m",
               "duration": "30m",
               "kind": "transit",
-              "fare": "市内 7 + 瑞士莲 17 + 美术馆 24 CHF",
-              "note": "全室内轻松逛吃采购伴手礼"
-            },
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-10",
+          "transport": [
             {
-              "from": "次日 苏黎世 HB",
-              "to": "苏黎世机场 ZRH",
+              "label": "苏黎世 ↔ Kilchberg预算",
+              "full": 14,
+              "hf": 7.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "hub": "返程（不住宿）",
+          "stops": [],
+          "transport": [
+            {
+              "label": "苏黎世HB → ZRH 单程",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "苏黎世",
+              "to": "苏黎世机场",
               "fromCoord": [
                 47.3779,
                 8.5402
@@ -2165,43 +2487,45 @@
                 47.4504,
                 8.5619
               ],
-              "mode": "机场快线直达",
-              "duration": "10m",
+              "mode": "SBB机场列车",
+              "duration": "约10–15m",
               "kind": "transit",
-              "fare": "半价 4 CHF",
-              "note": "10 分钟直达机场返程"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
             }
-          ]
+          ],
+          "date": "2027-02-11",
+          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
+          "backupIds": []
         }
       ],
-      "transitTag": "7天总在途 19h20m（顺时针大环线不走回头路 · 4城100%万豪/希尔顿）"
+      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-11",
+      "nights": 7,
+      "revision": 2
     },
     {
       "id": "feb-snow-trains",
       "featured": true,
-      "badge": "选项四 · 三大观景列车4城",
-      "name": "2月雪国三大传奇列车7日（黄金山口+冰川精华段+伯尔尼纳）",
-      "stayPlan": "精简至 4 城且 100% 覆盖万豪/希尔顿：琉森1晚（万丽）→ 格林德瓦/因特拉肯2晚（希尔顿SLH）→ 圣莫里茨2晚（希尔顿SLH）→ 苏黎世2晚（万豪）",
-      "days": 7,
+      "badge": "选项四 · 长途观景铁路4城",
+      "name": "2月雪国三条景观铁路线8天7晚（Brünig＋冰川快车＋伯尔尼纳区域列车）",
+      "stayPlan": "4个住宿地，部分品牌候选：琉森1晚（万丽）→ 因特拉肯2晚（独立酒店；若改格林德瓦需重算接驳）→ 圣莫里茨2晚（希尔顿SLH）→ 苏黎世2晚（万豪）",
+      "days": 8,
       "pace": "moderate",
       "mode": "transit",
       "gateway": "zurich",
-      "desc": "不去采尔马特照样坐遍瑞士三大传奇列车！从安德马特上车切入冰川快车最精华东段（莱茵大峡谷+兰德瓦瑟高架桥）直抵圣莫里茨，串联黄金山口与世界遗产伯尔尼纳冰川线，全程暖气全景玻璃窗零苦行。",
+      "desc": "长距离铁路主题，移动与换乘最多，适合把车窗风景作为旅行核心。不能把冰川快车在车上约6小时写成4h15m，也不适合每天自然醒。",
       "spots": [
         "kapellbruecke",
-        "rigi",
+        "lion-monument",
         "goldenpass",
         "lauterbrunnen",
-        "murren",
         "jungfraujoch",
-        "spiez-thun",
         "glacier-express",
-        "landwasser",
         "st-moritz",
         "bernina-express",
-        "diavolezza",
         "chur-oldtown",
-        "tamina-gorge-badragaz",
         "zurich-oldtown",
         "lindt-chocolate-home"
       ],
@@ -2211,15 +2535,14 @@
           "hub": "琉森（1晚 · 推荐万豪万丽）",
           "stops": [
             "kapellbruecke",
-            "rigi"
+            "lion-monument"
           ],
-          "rainBackup": "瑞吉山起雾时改室内交通博物馆 + 廊桥狮子像，养精蓄锐准备明日全景列车。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "swiss-transport-museum",
             "lion-monument"
           ],
-          "timeSummary": "纯赶路 1h05m · 瑞吉山湖船齿轨 2h00m",
-          "costSummary": "8天通票当日现场 0 CHF/人（全天100%免费！）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世机场 ZRH",
@@ -2235,47 +2558,44 @@
               "mode": "IR70 直达火车",
               "duration": "1h05m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "下机直达湖畔，廊桥轻逛"
-            },
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-04",
+          "optionalStops": [
+            "rigi"
+          ],
+          "transport": [
             {
-              "from": "琉森码头",
-              "to": "瑞吉山金色环线",
-              "fromCoord": [
-                47.0502,
-                8.3102
-              ],
-              "toCoord": [
-                47.0567,
-                8.4853
-              ],
-              "mode": "蒸汽游船 + 红蓝登山齿轨",
-              "duration": "2h00m",
-              "kind": "scenic",
-              "fare": "通票 100% 全免 0 CHF！",
-              "note": "直接赚回首日票价"
+              "label": "ZRH → 琉森预算",
+              "full": 34,
+              "hf": 17.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
         {
           "day": 2,
-          "hub": "因特拉肯 / 格林德瓦（连住第1晚 · 推荐希尔顿SLH）",
+          "hub": "因特拉肯（第1晚）",
           "stops": [
             "goldenpass",
-            "lauterbrunnen",
-            "murren"
+            "lauterbrunnen"
           ],
-          "rainBackup": "黄金山口车厢内暖气充沛，雨雪看森林瀑布反而自带电影感；午后可改逛图恩湖城堡。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "spiez-thun",
             "thun-oberhofen"
           ],
-          "timeSummary": "纯赶路 35m · 黄金山口+悬崖缆车 2h45m",
-          "costSummary": "8天通票当日现场 14 CHF/人（3人含吃住约 707 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "琉森",
-              "to": "因特拉肯东（① 黄金山口快车）",
+              "from": "Luzern",
+              "to": "Interlaken Ost",
               "fromCoord": [
                 47.0502,
                 8.3102
@@ -2284,204 +2604,269 @@
                 46.6904,
                 7.8693
               ],
-              "mode": "Luzern-Interlaken Express",
-              "duration": "1h50m",
+              "mode": "Luzern–Interlaken Express",
+              "duration": "约1h50m",
               "kind": "scenic",
-              "fare": "通票 0 CHF（免订座）",
-              "note": "三大传奇列车第一弹！"
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
             },
             {
-              "from": "因特拉肯东",
-              "to": "劳特布龙嫩 → 米伦 → 格林德瓦",
+              "from": "Interlaken Ost",
+              "to": "Lauterbrunnen",
               "fromCoord": [
                 46.6904,
                 7.8693
               ],
               "toCoord": [
-                46.5594,
-                7.8926
+                46.5935,
+                7.9091
               ],
-              "mode": "BOB + 悬崖缆车",
-              "duration": "1h30m",
-              "kind": "scenic",
-              "fare": "交通全免，仅瀑布门票 14 CHF",
-              "note": "入住格林德瓦希尔顿 SLH Bergwelt"
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约20–25m×2",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-05",
+          "optionalStops": [
+            "murren"
+          ],
+          "transport": [
+            {
+              "label": "琉森 → 因特拉肯东",
+              "full": 58,
+              "hf": 29.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "因特拉肯东 ↔ 劳特布龙嫩",
+              "full": 16.4,
+              "hf": 8.2,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
             }
           ]
         },
         {
           "day": 3,
-          "hub": "因特拉肯 / 格林德瓦（连住第2晚）",
+          "hub": "因特拉肯（第2晚）",
           "stops": [
-            "jungfraujoch",
-            "spiez-thun"
+            "jungfraujoch"
           ],
-          "rainBackup": "少女峰大雾时切勿硬冲，下撤逛伯尔尼老城+保罗·克利艺术中心或雪中蓝湖。✨ 若遇大晴天想看马特洪峰亦可临时一日往返【备选：采尔马特】。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "bern-oldtown",
-            "blausee",
-            "gornergrat"
+            "blausee"
           ],
-          "timeSummary": "纯赶路 55m · 艾格快线+少女峰齿轨 2h20m",
-          "costSummary": "8天通票当日现场 165 CHF/人（3人含吃住约 1,160 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
-              "from": "格林德瓦",
-              "to": "少女峰·欧洲之巅",
+              "from": "Interlaken Ost",
+              "to": "Grindelwald Terminal",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.6242,
+                8.034
+              ],
+              "mode": "铁路/公交（规划参考）",
+              "duration": "约30m×2",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            },
+            {
+              "from": "Grindelwald Terminal",
+              "to": "Jungfraujoch",
               "fromCoord": [
                 46.6242,
-                8.0414
+                8.034
               ],
               "toCoord": [
                 46.5475,
                 7.9851
               ],
-              "mode": "艾格快线3S + 冰川齿轨往返",
-              "duration": "1h50m",
+              "mode": "Eiger Express＋Jungfrau铁路",
+              "duration": "约45–60m×2（含换乘估算）",
               "kind": "scenic",
-              "fare": "通票折后 165 CHF",
-              "note": "早起晴天登顶欧洲之巅"
-            },
+              "fare": "201.60 / HFC100.80；STP按25%规则估151.20，实际以线路报价为准",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-06",
+          "optionalStops": [
+            "grindelwald-first"
+          ],
+          "transport": [
             {
-              "from": "因特拉肯东",
-              "to": "施皮茨图恩湖",
-              "fromCoord": [
-                46.6904,
-                7.8693
-              ],
-              "toCoord": [
-                46.6865,
-                7.6805
-              ],
-              "mode": "火车往返",
-              "duration": "42m",
-              "kind": "transit",
-              "fare": "通票火车+城堡均 0 CHF",
-              "note": "午后顺游瑞士最美图恩湖湾"
+              "label": "因特拉肯东 ↔ Grindelwald Terminal",
+              "full": 23.2,
+              "hf": 11.6,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
             }
           ]
         },
         {
           "day": 4,
-          "hub": "圣莫里茨（连住第1晚 · 冰川快车精华东段 · 希尔顿SLH）",
+          "hub": "圣莫里茨（第1晚 · 长途铁路日）",
           "stops": [
             "glacier-express",
-            "landwasser",
             "st-moritz"
           ],
-          "rainBackup": "从因特拉肯经布里格/安德马特衔接冰川快车最美东段（上阿尔卑山口→莱茵大峡谷→兰德瓦瑟石桥→圣莫里茨），无需绕去采尔马特！全天候暖气全景窗无惧风雪。",
+          "rainBackup": "已订全景座位通常不可任意当天改；天气差可按运营条款改同线区域列车（无强制54CHF）或整段重排，不保证原订座退款。",
           "backupIds": [
             "st-moritz",
             "chur-oldtown"
           ],
-          "timeSummary": "纯赶路 1h05m · 冰川快车精华东段 4h15m",
-          "costSummary": "8天通票当日现场 49 CHF/人（仅冰川订座费！）",
+          "timeSummary": "Brig–St.Moritz 6h22m；加因特拉肯接驳和站内余量，约8小时级移动日",
           "legs": [
             {
-              "from": "因特拉肯东",
-              "to": "布里格 Brig（经施皮茨）",
+              "from": "因特拉肯",
+              "to": "布里格",
               "fromCoord": [
                 46.6904,
                 7.8693
               ],
               "toCoord": [
-                46.3193,
-                7.9881
+                46.316,
+                7.989
               ],
-              "mode": "IC 隧道快车",
-              "duration": "1h05m",
+              "mode": "铁路",
+              "duration": "约1h15m–1h40m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "完全无需绕去采尔马特，高效切入冰川快车！"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
             },
             {
-              "from": "布里格 → 安德马特",
-              "to": "莱茵大峡谷 → 兰德瓦瑟桥 → 圣莫里茨",
+              "from": "布里格",
+              "to": "圣莫里茨",
               "fromCoord": [
-                46.6365,
-                8.5944
+                46.316,
+                7.989
               ],
               "toCoord": [
                 46.4981,
                 9.8461
               ],
-              "mode": "② 冰川快车全景车厢（PE）",
-              "duration": "4h15m",
+              "mode": "Glacier Express PE902",
+              "duration": "6h22m",
               "kind": "scenic",
-              "fare": "车票 0 CHF + 强制订座 49 CHF",
-              "note": "冰川快车精华都在东段！可提前预订车上三道式热午餐，出站步行2分钟入 Grace SLH"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "2027冬季官方表：Brig 10:14 → St.Moritz 16:36；PE920 09:14→15:36也在2/7运行。接驳至少留30分钟，未完成接驳车次验证前不可购买紧凑联程。"
             }
+          ],
+          "date": "2027-02-07",
+          "transport": [
+            {
+              "label": "因特拉肯东 → 布里格接驳预算",
+              "full": 45,
+              "hf": 22.5,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "冰川快车 Brig → St. Moritz车票",
+              "full": 125,
+              "hf": 62.5,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://glacierexpress.ch/en/price",
+              "supersaverEligible": false,
+              "hasFirstClass": true,
+              "firstFull": 214,
+              "firstHf": 107.0
+            }
+          ],
+          "reservations": {
+            "glacier-express": 54
+          },
+          "optionalStops": [
+            "landwasser"
           ]
         },
         {
           "day": 5,
           "hub": "圣莫里茨（连住第2晚 · 世界遗产伯尔尼纳冰川线）",
           "stops": [
-            "bernina-express",
-            "diavolezza"
+            "bernina-express"
           ],
-          "rainBackup": "伯尔尼纳快车是全瑞冬季抗天气能力最强的雪国体验；如魔女峰缆车大风停运，改泡施库奥尔矿泉浴场或西尔斯马车雪谷。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
-            "scuol-tarasp",
             "sils-valfex"
           ],
-          "timeSummary": "纯赶路 0m · 世界遗产伯尔尼纳+魔女峰 3h00m",
-          "costSummary": "8天通票当日现场 55 CHF/人（坐普通红车厢仅 23 CHF！）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "圣莫里茨",
-              "to": "迪亚沃勒扎魔女峰冰川台",
+              "to": "Alp Grüm",
               "fromCoord": [
                 46.4981,
                 9.8461
               ],
               "toCoord": [
-                46.4126,
-                9.9652
+                46.3745,
+                10.031
               ],
-              "mode": "伯尔尼纳线火车30m + 缆车10m",
-              "duration": "40m×2",
+              "mode": "RhB区域列车",
+              "duration": "约1h15m×2",
               "kind": "scenic",
-              "fare": "火车 0 CHF + 缆车半价 23 CHF",
-              "note": "近距离直面 4049m 伯尔尼纳雪峰与莫尔特拉奇大冰川"
-            },
-            {
-              "from": "圣莫里茨",
-              "to": "伯尔尼纳山口 / Alp Grüm 冰川线",
-              "fromCoord": [
-                46.4981,
-                9.8461
-              ],
-              "toCoord": [
-                46.4095,
-                10.0195
-              ],
-              "mode": "③ 伯尔尼纳快车全景窗往返",
-              "duration": "2h00m",
-              "kind": "scenic",
-              "fare": "车票 0 + 订座 32 CHF（区间车 0）",
-              "note": "世界文化遗产铁路！冬季翻越 2253m 雪墙山口震撼度全瑞第一"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "本版不默认全程到Tirano，也不默认全景车厢。2/8周一先查冬季开行日；如改Bernina Express需按具体区间另加订座。"
             }
-          ]
+          ],
+          "date": "2027-02-08",
+          "optionalStops": [
+            "diavolezza"
+          ],
+          "transport": [
+            {
+              "label": "St.Moritz ↔ Alp Grüm同线区域列车往返预算",
+              "full": 50,
+              "hf": 25.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ],
+          "reservations": {
+            "bernina-express": 0
+          }
         },
         {
           "day": 6,
           "hub": "苏黎世（连住第1晚 · 经库尔+地热温泉 · 万豪酒店）",
           "stops": [
-            "chur-oldtown",
-            "tamina-gorge-badragaz"
+            "chur-oldtown"
           ],
-          "rainBackup": "走世界遗产阿尔布拉铁路北返苏黎世，顺路逛瑞士最古老罗马小城库尔，再去巴德拉加兹塔米纳温泉泡个暖透身心的地热汤！",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "tamina-gorge-badragaz",
             "st-gallen"
           ],
-          "timeSummary": "纯赶路 1h20m · 世界遗产阿尔布拉线 2h00m",
-          "costSummary": "8天通票当日现场 42 CHF/人（3人含吃住约 791 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "圣莫里茨",
-              "to": "库尔五千年罗马古城",
+              "to": "库尔",
               "fromCoord": [
                 46.4981,
                 9.8461
@@ -2490,62 +2875,70 @@
                 46.8531,
                 9.5289
               ],
-              "mode": "阿尔布拉世界遗产螺旋隧道线",
-              "duration": "2h00m",
-              "kind": "scenic",
-              "fare": "通票 0 CHF（免）",
-              "note": "二次穿行兰德瓦瑟石桥，库尔老城吃午饭"
+              "mode": "铁路",
+              "duration": "约2h–2h20m",
+              "kind": "transit",
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
             },
             {
               "from": "库尔",
-              "to": "巴德拉加兹塔米纳地热温泉",
+              "to": "苏黎世",
               "fromCoord": [
                 46.8531,
                 9.5289
               ],
               "toCoord": [
-                47.0031,
-                9.503
-              ],
-              "mode": "火车 15m",
-              "duration": "15m",
-              "kind": "transit",
-              "fare": "通票交通免 + 温泉门票 42 CHF",
-              "note": "36.5℃ 天然地热温泉洗去旅途疲惫"
-            },
-            {
-              "from": "巴德拉加兹",
-              "to": "苏黎世中央站 HB",
-              "fromCoord": [
-                47.0031,
-                9.503
-              ],
-              "toCoord": [
                 47.3779,
                 8.5402
               ],
-              "mode": "IC3 直达火车",
-              "duration": "1h05m",
+              "mode": "铁路",
+              "duration": "约1h15m–1h30m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "直达苏黎世入住 Zurich Marriott"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
+            }
+          ],
+          "date": "2027-02-09",
+          "optionalStops": [
+            "tamina-gorge-badragaz"
+          ],
+          "transport": [
+            {
+              "label": "St.Moritz → Chur预算",
+              "full": 46,
+              "hf": 23.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            },
+            {
+              "label": "Chur → 苏黎世预算",
+              "full": 42,
+              "hf": 21.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
             }
           ]
         },
         {
           "day": 7,
-          "hub": "苏黎世（连住第2晚 · 次日10分钟抵机场）",
+          "hub": "苏黎世（连住第2晚 · 返程前一晚）",
           "stops": [
             "zurich-oldtown",
             "lindt-chocolate-home"
           ],
-          "rainBackup": "瑞士莲巧克力之家（全室内）+ 苏黎世美术馆 + 班霍夫大街采买收官。",
+          "rainBackup": "持续雨雪优先本地室内或酒店休息；小雨且道路开放再选短距离老城/湖岸。山区视野差时可与另一天互换，不保证另一个山顶天气更好。",
           "backupIds": [
             "lindt-chocolate-home",
             "zurich-kunsthaus-west"
           ],
-          "timeSummary": "纯赶路 40m（含次日去机场）· 全室内轻松日",
-          "costSummary": "8天通票当日现场 17 CHF/人（3人含吃住约 716 CHF）",
+          "timeSummary": "时长为规划参考，未含全部等候与步行；请查本日SBB与索道末班",
           "legs": [
             {
               "from": "苏黎世 HB",
@@ -2561,12 +2954,46 @@
               "mode": "轻轨往返 30m",
               "duration": "30m",
               "kind": "transit",
-              "fare": "交通免 + 瑞士莲 17 CHF",
-              "note": "老城闲逛+班霍夫大街收官采购"
-            },
+              "fare": "详见本页预算账本；各段金额为预算预留，购票查SBB",
+              "note": "本段时长仅供规划；以出发日SBB/运营方班表为准。"
+            }
+          ],
+          "date": "2027-02-10",
+          "transport": [
             {
-              "from": "次日 苏黎世 HB",
-              "to": "苏黎世机场 ZRH",
+              "label": "苏黎世 ↔ Kilchberg预算",
+              "full": 14,
+              "hf": 7.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": false,
+              "hasFirstClass": true
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "hub": "返程（不住宿）",
+          "stops": [],
+          "transport": [
+            {
+              "label": "苏黎世HB → ZRH 单程",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "苏黎世",
+              "to": "苏黎世机场",
               "fromCoord": [
                 47.3779,
                 8.5402
@@ -2575,16 +3002,23 @@
                 47.4504,
                 8.5619
               ],
-              "mode": "机场快线直达",
-              "duration": "10m",
+              "mode": "SBB机场列车",
+              "duration": "约10–15m",
               "kind": "transit",
-              "fare": "通票 0 CHF（免）",
-              "note": "10 分钟直达航站楼"
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
             }
-          ]
+          ],
+          "date": "2027-02-11",
+          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
+          "backupIds": []
         }
       ],
-      "transitTag": "7天总在途 22h00m（其中 12h+ 是三大世界遗产观景列车！暖气玻璃窗零苦行）"
+      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-11",
+      "nights": 7,
+      "revision": 2
     },
     {
       "id": "classic-7d",
@@ -2708,6 +3142,501 @@
         "leukerbad",
         "bern-oldtown"
       ]
+    },
+    {
+      "id": "feb-weekday-axis",
+      "featured": false,
+      "badge": "待选优化 · 格林德瓦平日3晚",
+      "name": "避峰候选：苏黎世3晚＋格林德瓦3晚＋苏黎世1晚",
+      "stayPlan": "2/4–7 苏黎世3晚 → 2/7–10 格林德瓦3晚 → 2/10–11 苏黎世1晚；可回同一家苏黎世酒店，但共3个住宿段。",
+      "transitTag": "8个出行日期 · 7晚；车上时间+等候/步行/换乘一起判断，不将观景列车视为零移动",
+      "days": 8,
+      "pace": "relaxed",
+      "mode": "transit",
+      "gateway": "zurich",
+      "desc": "先用苏黎世作基地日游琉森，2/7周日进入格林德瓦连住至周三；需取得同房型、同取消条件三成人报价后才确认省钱。",
+      "spots": [
+        "zurich-oldtown",
+        "kapellbruecke",
+        "lion-monument",
+        "rigi",
+        "grindelwald-first",
+        "jungfraujoch",
+        "lauterbrunnen",
+        "murren"
+      ],
+      "daysPlan": [
+        {
+          "day": 1,
+          "hub": "苏黎世（第1晚）",
+          "stops": [
+            "zurich-oldtown"
+          ],
+          "transport": [
+            {
+              "label": "ZRH → 苏黎世HB",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "抵达日仅老城/咖啡/酒店休息；可把国家博物馆作为自费替换。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "苏黎世机场",
+              "to": "苏黎世",
+              "fromCoord": [
+                47.4504,
+                8.5619
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "铁路",
+              "duration": "约10–15m",
+              "kind": "transit",
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
+            }
+          ],
+          "date": "2027-02-04",
+          "timeSummary": "换乘及等候另留余量；查SBB当日班次",
+          "backupIds": []
+        },
+        {
+          "day": 2,
+          "hub": "苏黎世（第2晚）",
+          "stops": [
+            "kapellbruecke",
+            "lion-monument"
+          ],
+          "transport": [
+            {
+              "label": "苏黎世 ↔ 琉森往返",
+              "full": 60,
+              "hf": 30.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "2/5卢塞恩狂欢节期间；下雨改交通博物馆或罗森加特，入场另计。",
+          "optionalStops": [
+            "swiss-transport-museum",
+            "rosengart-kkl"
+          ],
+          "legs": [
+            {
+              "from": "苏黎世",
+              "to": "琉森",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.0502,
+                8.3102
+              ],
+              "mode": "铁路",
+              "duration": "约45–60m×2",
+              "kind": "transit",
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
+            }
+          ],
+          "date": "2027-02-05",
+          "timeSummary": "换乘及等候另留余量；查SBB当日班次",
+          "backupIds": []
+        },
+        {
+          "day": 3,
+          "hub": "苏黎世（第3晚）",
+          "stops": [
+            "rigi"
+          ],
+          "transport": [
+            {
+              "label": "苏黎世 ↔ Arth-Goldau往返预算",
+              "full": 50,
+              "hf": 25.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "只有晴朗且山地铁路正常才上瑞吉；若不想再登山，改苏黎世室内，不把山景作为保证。",
+          "optionalStops": [
+            "lindt-chocolate-home",
+            "zurich-kunsthaus-west"
+          ],
+          "legs": [
+            {
+              "from": "苏黎世HB",
+              "to": "Arth-Goldau",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.0474,
+                8.5469
+              ],
+              "mode": "SBB铁路往返",
+              "duration": "约40m×2",
+              "kind": "transit",
+              "fare": "本日预算铁路段另计；需查实际SBB票价",
+              "note": "Rigi日票只含山地铁路，湖船路线并未计入。"
+            },
+            {
+              "from": "Arth-Goldau",
+              "to": "Rigi Kulm",
+              "fromCoord": [
+                47.0474,
+                8.5469
+              ],
+              "toCoord": [
+                47.0567,
+                8.4853
+              ],
+              "mode": "Rigi山地铁路往返",
+              "duration": "约40–50m×2",
+              "kind": "scenic",
+              "fare": "成人84 / HFC42 / STP0 CHF",
+              "note": "2027官方日票；风况、云海与视野以当天为准。"
+            }
+          ],
+          "date": "2027-02-06",
+          "timeSummary": "换乘及等候另留余量；查SBB当日班次",
+          "backupIds": []
+        },
+        {
+          "day": 4,
+          "hub": "格林德瓦（第1晚）",
+          "stops": [
+            "grindelwald-first"
+          ],
+          "transport": [
+            {
+              "label": "Zürich HB → Grindelwald（IC81＋R61）",
+              "full": 88.4,
+              "hf": 44.2,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en?stops=Z%C3%BCrich+HB_I8503000~Grindelwald_I8507380&day=2027-02-07&time=08_00&moment=dep",
+              "supersaverEligible": true
+            }
+          ],
+          "rainBackup": "已查SBB 2/7：IC81 810 Zürich HB09:02→Interlaken Ost10:59，R61 255 11:04→Grindelwald11:40。5分钟换乘按站台指示；错过则等后续班次，不靠赶车保证下午上山。First仅晴天、有末班余量才去，否则与8/9日互换。",
+          "optionalStops": [
+            "goldenpass"
+          ],
+          "legs": [
+            {
+              "from": "Zürich HB",
+              "to": "Interlaken Ost",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                46.6904,
+                7.8693
+              ],
+              "mode": "IC81 810",
+              "duration": "09:02→10:59",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "SBB于2026-12-30查得2027-02-07连接：ZürichHB站台31出发、InterlakenOst站台7抵达；站台出发前另核。"
+            },
+            {
+              "from": "Interlaken Ost",
+              "to": "Grindelwald",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                46.6242,
+                8.0414
+              ],
+              "mode": "R61 255",
+              "duration": "11:04→11:40",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "站台2B开往Grindelwald；注意车厢目的地方向。与前车换乘5分钟，错过须等下一班。"
+            },
+            {
+              "from": "Grindelwald",
+              "to": "First",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6596,
+                8.0547
+              ],
+              "mode": "Firstbahn（有余量且天气好才上山）",
+              "duration": "约25m×2",
+              "kind": "scenic",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-07",
+          "timeSummary": "换乘及等候另留余量；查SBB当日班次",
+          "trainVariant": "默认IC81经Interlaken Ost；经Luzern的Luzern–Interlaken Express为较长替换线路，须改票价/日序。",
+          "backupIds": []
+        },
+        {
+          "day": 5,
+          "hub": "格林德瓦（第2晚）",
+          "stops": [
+            "jungfraujoch"
+          ],
+          "transport": [
+            {
+              "label": "格林德瓦 ↔ Terminal往返",
+              "full": 6.6,
+              "hf": 3.3,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
+            }
+          ],
+          "rainBackup": "2/8周一：早看摄像头，晴天才上少女峰；与D6互换。大风/持续雨雪留酒店或已确认营业的本地体验，博物馆须先查周一。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "Grindelwald",
+              "to": "Grindelwald Terminal",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6243,
+                8.0135
+              ],
+              "mode": "BOB铁路往返",
+              "duration": "约5m×2",
+              "kind": "transit",
+              "fare": "2027官方往返6.60 / HFC3.30 / STP0 CHF",
+              "note": "接驳与Terminal起登山往返票分列，出行前核实乘车站。"
+            },
+            {
+              "from": "Grindelwald Terminal",
+              "to": "Jungfraujoch",
+              "fromCoord": [
+                46.6242,
+                8.034
+              ],
+              "toCoord": [
+                46.5475,
+                7.9851
+              ],
+              "mode": "Eiger Express＋Jungfrau铁路",
+              "duration": "约45–60m×2（含换乘估算）",
+              "kind": "scenic",
+              "fare": "201.60 / HFC100.80；STP按25%规则估151.20，实际以线路报价为准",
+              "note": "地理连线示意，不是实际轨道；时长含义见本日说明，出行前复核SBB班次及末班。"
+            }
+          ],
+          "date": "2027-02-08",
+          "attractionOverrides": {
+            "jungfraujoch": {
+              "full": 201.6,
+              "hf": 100.8,
+              "stp": 151.2,
+              "note": "2027 Grindelwald/Terminal起往返；HFC50%，STP按售票页25%折扣推算151.20，实际结账票价须确认"
+            }
+          },
+          "timeSummary": "换乘及等候另留余量；查SBB当日班次",
+          "backupIds": []
+        },
+        {
+          "day": 6,
+          "hub": "格林德瓦（第3晚）",
+          "stops": [
+            "lauterbrunnen",
+            "murren"
+          ],
+          "transport": [
+            {
+              "label": "格林德瓦 ↔ 劳特布龙嫩往返",
+              "full": 19.6,
+              "hf": 9.8,
+              "stp": 0,
+              "status": "verified",
+              "source": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf",
+              "supersaverEligible": false,
+              "hasFirstClass": false
+            }
+          ],
+          "rainBackup": "2/9留山村日/补First的天气余量；Trümmelbach洞内瀑布冬休。米伦、温根二选一；未把两村和雪朗峰全部叠加。",
+          "optionalStops": [
+            "schilthorn",
+            "grindelwald-first"
+          ],
+          "legs": [
+            {
+              "from": "格林德瓦",
+              "to": "劳特布龙嫩",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.5935,
+                7.9091
+              ],
+              "mode": "铁路",
+              "duration": "约40–60m×2",
+              "kind": "transit",
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
+            },
+            {
+              "from": "劳特布龙嫩",
+              "to": "米伦",
+              "fromCoord": [
+                46.5935,
+                7.9091
+              ],
+              "toCoord": [
+                46.5594,
+                7.8926
+              ],
+              "mode": "BLM缆车＋铁路",
+              "duration": "约25–35m×2",
+              "kind": "scenic",
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "按当日SBB班次衔接，未锁定车次；换乘另留10–20分钟。"
+            }
+          ],
+          "date": "2027-02-09",
+          "timeSummary": "换乘及等候另留余量；查SBB当日班次",
+          "backupIds": []
+        },
+        {
+          "day": 7,
+          "hub": "苏黎世（返住1晚）",
+          "stops": [
+            "zurich-oldtown"
+          ],
+          "transport": [
+            {
+              "label": "Grindelwald → Zürich HB（R61＋IC81）",
+              "full": 88.4,
+              "hf": 44.2,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en?stops=Grindelwald_I8507380~Z%C3%BCrich+HB_I8503000&day=2027-02-10&time=09_00&moment=dep",
+              "supersaverEligible": true
+            }
+          ],
+          "rainBackup": "已查SBB 2/10：R61 234 Grindelwald09:17→Interlaken Ost09:54，IC81 815 09:59→Zürich HB11:58。默认直接回城；若改施皮茨短停，需按停留重新选车/票，不可沿用绑定班次的早鸟票。",
+          "optionalStops": [
+            "spiez-thun"
+          ],
+          "legs": [
+            {
+              "from": "Grindelwald",
+              "to": "Interlaken Ost",
+              "fromCoord": [
+                46.6242,
+                8.0414
+              ],
+              "toCoord": [
+                46.6904,
+                7.8693
+              ],
+              "mode": "R61 234",
+              "duration": "09:17→09:54",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "2027-02-10，格林德瓦站台2→因特拉肯东2B，出行前另核。"
+            },
+            {
+              "from": "Interlaken Ost",
+              "to": "Zürich HB",
+              "fromCoord": [
+                46.6904,
+                7.8693
+              ],
+              "toCoord": [
+                47.3779,
+                8.5402
+              ],
+              "mode": "IC81 815",
+              "duration": "09:59→11:58",
+              "kind": "transit",
+              "fare": "普通铁路金额为预算预留；查本页独立交通账本",
+              "note": "因特拉肯东站台7→苏黎世HB34，换乘5分钟；返程前一晚已回苏黎世。"
+            }
+          ],
+          "date": "2027-02-10",
+          "timeSummary": "换乘及等候另留余量；查SBB当日班次",
+          "backupIds": []
+        },
+        {
+          "day": 8,
+          "hub": "返程（不住宿）",
+          "stops": [],
+          "transport": [
+            {
+              "label": "苏黎世HB → ZRH 单程",
+              "full": 8,
+              "hf": 4.0,
+              "stp": 0,
+              "status": "estimate",
+              "source": "https://www.sbb.ch/en",
+              "supersaverEligible": true,
+              "hasFirstClass": true
+            }
+          ],
+          "rainBackup": "13:50起飞：以10:45前抵机场为目标，约09:45–10:00离开酒店；不要把当天跨山转场作为前置条件。",
+          "optionalStops": [],
+          "legs": [
+            {
+              "from": "苏黎世",
+              "to": "苏黎世机场",
+              "fromCoord": [
+                47.3779,
+                8.5402
+              ],
+              "toCoord": [
+                47.4504,
+                8.5619
+              ],
+              "mode": "SBB机场列车",
+              "duration": "约10–15m",
+              "kind": "transit",
+              "fare": "以本页预算账本为准；普通铁路为估算，购票查SBB",
+              "note": "计入2/11独立第8天；加上酒店步行、等车和机场步行，不等于酒店10分钟到机场。"
+            }
+          ],
+          "date": "2027-02-11",
+          "timeSummary": "返程日：酒店步行＋机场列车约10–15分钟＋机场站内步行；以10:45前抵机场为目标",
+          "backupIds": []
+        }
+      ],
+      "startDate": "2027-02-04",
+      "endDate": "2027-02-11",
+      "nights": 7,
+      "revision": 2
     }
   ],
   "geo": {
@@ -3436,6 +4365,67 @@
         "name": "森蒂斯峰 2502m",
         "lat": 47.2494,
         "lng": 9.3433
+      }
+    ]
+  },
+  "trip": {
+    "startDate": "2027-02-04",
+    "endDate": "2027-02-11",
+    "days": 8,
+    "nights": 7,
+    "adults": 3,
+    "arrive": "ZRH 06:55",
+    "depart": "ZRH 13:50",
+    "baggage": "按所持电子票核验托运与手提额度；当前按登机箱规划，不将东航所有票价概括为无托运。"
+  },
+  "review": {
+    "date": "2026-12-30",
+    "revision": 2,
+    "intro": "8个出行日期、7晚；所有方案补独立返程日。常规铁路为逐段预算预留，非实时车票报价；酒店按间/晚参考，非指定日期三成人报价。",
+    "recommendation": "首次冬季：卢塞恩深度游优于只逛洛桑老城与Ouchy湖岸；日内瓦湖区的蒙特勒、西庸城堡、沃韦整套路线则提供更丰富的法语湖城体验。已安排First后，瑞吉不必再作为必登山。",
+    "carnival": "2027年2月4–9日卢塞恩狂欢节；2月8日06:00有活动、14:00有Wey游行。住老城须接受清晨/夜间鼓乐与人群；图安静可住苏黎世，卢塞恩做日游。",
+    "weekend": "避峰候选：2/4–7苏黎世3晚，2/7–10格林德瓦3晚，2/10–11苏黎世1晚。保留原选项零作为对照，并提供独立候选按钮；平日更便宜尚未取得同房型/同取消条件报价证实。",
+    "weather": "高山大风/白茫茫时，不用另一座高山作坏天气备选；小雨可选老城短走，持续雨雪优先室内。蓝湖、城堡庭院、酒店外池仍属于户外或半户外；先查到达交通。",
+    "sources": [
+      {
+        "title": "2027通票价格公告",
+        "url": "https://www.travelswitzerland.com/2027-fares-stable-incoming-prices-and-key-updates/"
+      },
+      {
+        "title": "2027少女峰铁路官方票价表",
+        "url": "https://dam.media.jungfrau.ch/image/upload/v1796629497/Jungfraubahnen_Fahrpreise_Preisliste_2027.pdf"
+      },
+      {
+        "title": "狂欢节2月8日安排",
+        "url": "https://lfk.ch/termine/guedismaentig/"
+      },
+      {
+        "title": "Trümmelbach开放季节",
+        "url": "https://truemmelbachfaelle.ch/e/"
+      },
+      {
+        "title": "施皮茨城堡冬休",
+        "url": "https://www.schloss-spiez.ch/en/information/opening-hours-fees"
+      },
+      {
+        "title": "奥伯霍芬2027开放季",
+        "url": "https://www.schlossoberhofen.ch/en/information/besucherinfos"
+      },
+      {
+        "title": "冰川快车2027班表",
+        "url": "https://www.glacierexpress.ch/en/timetable"
+      },
+      {
+        "title": "冰川快车票价/订座",
+        "url": "https://glacierexpress.ch/en/price"
+      },
+      {
+        "title": "2/7苏黎世→格林德瓦SBB查询",
+        "url": "https://www.sbb.ch/en?stops=Z%C3%BCrich+HB_I8503000~Grindelwald_I8507380&day=2027-02-07&time=08_00&moment=dep"
+      },
+      {
+        "title": "2/10格林德瓦→苏黎世SBB查询",
+        "url": "https://www.sbb.ch/en?stops=Grindelwald_I8507380~Z%C3%BCrich+HB_I8503000&day=2027-02-10&time=09_00&moment=dep"
       }
     ]
   }

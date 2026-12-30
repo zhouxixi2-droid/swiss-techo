@@ -66,7 +66,12 @@
             "上午 8–10 点山风最弱且马特洪峰东壁顺光，是拍利菲尔湖无风镜面倒影的黄金窗口。",
             "冬季 12–4 月可在 Rotenboden 站租木制雪橇，沿 1.5 公里专用雪橇道一路欢笑着滑至 Riffelberg。",
             "若预算充足想体验无与伦比的星空银河与雪峰晨曦，可提前数月抢订山顶 3100 Kulmhotel 住上一晚。"
-          ]
+          ],
+          "winterReview": {
+            "date": "2026-12-30",
+            "note": "二月看的是雪山和冰川视野；利菲尔湖倒影、五湖夏季徒步与黑面羊放牧不作为本次目标。因特拉肯/格林德瓦一日往返需整日和大量交通，不是轻松或雨天平替。",
+            "url": "https://www.gornergrat.ch/en/"
+          }
         },
         {
           "id": "glacier-paradise",
@@ -139,7 +144,12 @@
             "体力有限或时间紧凑可走「精华浓缩两湖版」：Blauherd → Stellisee → Grindjisee → Findeln 午餐 → Sunnegga（约 2 小时，涵盖最出片的两面湖！）。",
             "中段多碎石缓坡与树根土路（红白与黄色徒步标交替），必穿防滑徒步鞋、备足饮水并防晒。",
             "Sunnegga 缆车站旁还设有专供观赏野生土拨鼠的木栈道观景台（Murmeltierweg），极受小朋友欢迎。"
-          ]
+          ],
+          "winterReview": {
+            "date": "2026-12-30",
+            "note": "二月不安排五湖夏季步道；即使缆车运营也不等于徒步路线开放。",
+            "url": "https://www.zermatt.swiss/en/activities/hiking/five-lakes-trail"
+          }
         },
         {
           "id": "zermatt-village",

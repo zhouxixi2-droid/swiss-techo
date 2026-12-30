@@ -4,7 +4,9 @@
     "city": "苏黎世",
     "sub": "Zürich",
     "regionId": "zurich-east",
-    "matchHubs": ["苏黎世"],
+    "matchHubs": [
+      "苏黎世"
+    ],
     "matchNodes": [
       "zurich-metro",
       "zurich-oldtown",
@@ -16,20 +18,27 @@
       "rhine-falls-stein",
       "schaffhausen-munot"
     ],
-    "chainNote": "苏黎世是全瑞万豪与希尔顿覆盖最全的门户城市：首推步行至中央车站仅 6 分钟的 Zurich Marriott Hotel；万豪系另有湖畔傲途格 Neues Schloss 与西区万丽；希尔顿会员可选歌剧院湖畔 SLH 合作 Ambassador Zurich，或早班机首选机场 Hilton。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-zurich-marriott",
         "name": "Zurich Marriott Hotel（苏黎世万豪酒店）",
         "group": "Marriott",
         "brand": "万豪 Bonvoy",
-        "area": "利马特河畔 · 中央车站步行 6 分钟",
+        "area": "Neumühlequai 42 · 苏黎世HB附近（实际步行按出口、路线与行李预留约10–15分钟）",
         "lat": 47.3812,
         "lng": 8.5406,
         "priceChf": 380,
-        "pointsHint": "约 45,000–65,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "交通与会员权益双重天花板！过桥即达苏黎世中央车站（10 分钟火车直达机场、45 分钟直达琉森），高层河景房视野开阔，白金及以上会员含行政酒廊与丰盛早餐。",
-        "tips": "家庭或双人可选两张大床房（Two Double Beds）；旺季现金价常飙至 CHF 450+，提前用积分兑换或锁定早鸟价最划算。"
+        "tips": "家庭或双人可选两张大床房（Two Double Beds）；旺季现金价常飙至 CHF 450+，提前用积分兑换或锁定早鸟价最划算。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=4"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-zurich-neues-schloss",
@@ -40,9 +49,16 @@
         "lat": 47.3676,
         "lng": 8.5349,
         "priceChf": 420,
-        "pointsHint": "约 55,000–75,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "1930 年代装饰艺术风格精品名宿，步行 3 分钟即达苏黎世湖畔与班霍夫大街南端，客房质感细腻静谧，适合偏爱设计感与湖畔散步的万豪会员。",
-        "tips": "体量较小仅 60 余间客房，套房稀缺；前往苏黎世中央车站可乘电车 10 分钟直达。"
+        "tips": "体量较小仅 60 余间客房，套房稀缺；前往苏黎世中央车站可乘电车 10 分钟直达。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=3"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-zurich-renaissance",
@@ -53,9 +69,16 @@
         "lat": 47.3887,
         "lng": 8.5174,
         "priceChf": 310,
-        "pointsHint": "约 35,000–52,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "落地窗高空城景现代感强，紧邻 Freitag 集装箱塔与 Im Viadukt 文创拱廊；从 Hardbrücke 坐 S-Bahn 仅 2 分钟到中央车站、11 分钟到机场，价格比市中心更友好。",
-        "tips": "15 楼行政酒廊景观出众，适合商务客、设计控及希望降低苏黎世现金预算的万豪会员。"
+        "tips": "15 楼行政酒廊景观出众，适合商务客、设计控及希望降低苏黎世现金预算的万豪会员。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=3"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-zurich-ambassador",
@@ -66,9 +89,16 @@
         "lat": 47.3652,
         "lng": 8.5469,
         "priceChf": 440,
-        "pointsHint": "约 75,000–95,000 希尔顿积分/晚（支持房券兑换）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "希尔顿 Honors 与 SLH 全球奢华精品酒店核心合作物业！坐落于苏黎世歌剧院旁百年新巴洛克建筑内，步行 2 分钟至湖畔与 Stadelhofen 车站，顶层露台可远眺湖光山色。",
-        "tips": "通过希尔顿官方渠道预订可正常累积/兑换积分，钻卡享免费双早与视房态升级，非常值得用希尔顿免房券（FNC）烧出高价值。"
+        "tips": "通过希尔顿官方渠道预订可正常累积/兑换积分，钻卡享免费双早与视房态升级，非常值得用希尔顿免房券（FNC）烧出高价值。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/hotels/zrhhalx-ambassador-zurich-hotel/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 SLH参与Honors不等于所有渠道享同样权益；Go Hilton亲友价及标准积分房均须另查，未将其视作可用折扣。"
       },
       {
         "id": "htl-zurich-hilton-airport",
@@ -79,9 +109,16 @@
         "lat": 47.4347,
         "lng": 8.5674,
         "priceChf": 240,
-        "pointsHint": "约 40,000–55,000 希尔顿积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "红眼落地或赶次日早班机的稳妥之选，酒店提供高频机场接驳巴士，房间宽敞且配桑拿与健身房，价格远低于苏黎世市区同级酒店。",
-        "tips": "从机场抵离有付费/按时段接驳车（去程酒店发车免费，机场接机收少量费用）；不建议作为深度逛老城的连住基地。"
+        "tips": "从机场抵离有付费/按时段接驳车（去程酒店发车免费，机场接机收少量费用）；不建议作为深度逛老城的连住基地。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/locations/switzerland/hilton-hotels/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -152,7 +189,9 @@
     "city": "琉森",
     "sub": "Luzern",
     "regionId": "central",
-    "matchHubs": ["琉森"],
+    "matchHubs": [
+      "琉森"
+    ],
     "matchNodes": [
       "lucerne-city",
       "kapellbruecke",
@@ -167,7 +206,7 @@
       "burgenstock-hammetschwand",
       "stoos-ridge"
     ],
-    "chainNote": "琉森对两大集团会员都极友好：万豪系首推距火车站仅 3 分钟步行的 Renaissance Lucerne Hotel 及建筑大师让·努维尔设计的 The Hotel 傲途格；希尔顿会员可解锁全瑞顶流悬崖无边恒温泳池名宿 Hotel Villa Honegg（SLH 合作）。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。 Villa Honegg在Ennetbürgen山坡，非琉森站旁；首次公共交通游优先比较站边万丽/The Hotel。2/4–9狂欢节期间先核房价与噪声。",
     "hotels": [
       {
         "id": "htl-lucerne-renaissance",
@@ -178,9 +217,16 @@
         "lat": 47.0497,
         "lng": 8.3081,
         "priceChf": 340,
-        "pointsHint": "约 45,000–65,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "琉森实用度第一名！距火车站、游船码头与卡佩尔廊桥均在 3–5 分钟步程内，历史宫殿外观搭配鲜明摩登内饰，去瑞吉山、皮拉图斯山与铁力士山早出发毫无压力。",
-        "tips": "酒店无独立行政酒廊，白金及以上会员通常在楼下 Pacifico 餐厅享免费早餐与餐饮欢迎礼遇；建议早订大床/双床房。"
+        "tips": "酒店无独立行政酒廊，白金及以上会员通常在楼下 Pacifico 餐厅享免费早餐与餐饮欢迎礼遇；建议早订大床/双床房。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=2"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-lucerne-the-hotel",
@@ -191,9 +237,16 @@
         "lat": 47.0478,
         "lng": 8.3075,
         "priceChf": 360,
-        "pointsHint": "约 45,000–68,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "普利兹克建筑奖得主让·努维尔（Jean Nouvel）操刀设计，每间客房天花板均饰有经典电影剧照画作，暗调光影极富艺术剧场感，楼下 Bam Bou 餐厅亦口碑出众。",
-        "tips": "毗邻静谧公园绿地且离车站极近；灯光氛围偏暗调艺术风，若带长辈或偏好明亮采光可优先选旁边的万丽。"
+        "tips": "毗邻静谧公园绿地且离车站极近；灯光氛围偏暗调艺术风，若带长辈或偏好明亮采光可优先选旁边的万丽。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=2"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-lucerne-villa-honegg",
@@ -204,9 +257,16 @@
         "lat": 46.9949,
         "lng": 8.4044,
         "priceChf": 780,
-        "pointsHint": "约 110,000–130,000 希尔顿积分/晚（极难刷到但价值逆天）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "全瑞士最具标志性的 34°C 悬崖无边恒温泳池！仅 23 间客房的百年山顶庄园，无论夏日碧湖还是冬日雪雾，泡在室外温水池直面琉森湖与雪峰都是人生级体验。",
-        "tips": "属希尔顿 SLH 合作体系，提前数月刷希尔顿积分房或免房券性价比极高；酒店不在琉森市区，可从琉森乘船至 Kehrsiten-Bürgenstock 再乘接驳车上山。"
+        "tips": "属希尔顿 SLH 合作体系，提前数月刷希尔顿积分房或免房券性价比极高；酒店不在琉森市区，可从琉森乘船至 Kehrsiten-Bürgenstock 再乘接驳车上山。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/hotels/zrhhhlx-hotel-villa-honegg/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 SLH参与Honors不等于所有渠道享同样权益；Go Hilton亲友价及标准积分房均须另查，未将其视作可用折扣。"
       },
       {
         "id": "htl-lucerne-des-balances",
@@ -214,12 +274,19 @@
         "group": "Local",
         "brand": "瑞士本土百年名宿",
         "area": "Weinmarkt · 罗伊斯河畔老城核心",
-        "lat": 47.0520,
+        "lat": 47.052,
         "lng": 8.3046,
         "priceChf": 350,
-        "pointsHint": "非万豪/希尔顿系（建议官网早鸟直订含早）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "前身为中世纪市政厅与手绘壁画建筑，推窗即见罗伊斯河、耶稣会教堂与皮拉图斯山轮廓，步行 2 分钟即达卡佩尔廊桥，是琉森老城风景最美的非连锁选择。",
-        "tips": "强烈推荐多加预算选 River View 河景阳台房；从琉森火车站步行约 7 分钟，拉大箱子走桥面较平缓。"
+        "tips": "强烈推荐多加预算选 River View 河景阳台房；从琉森火车站步行约 7 分钟，拉大箱子走桥面较平缓。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -290,7 +357,13 @@
     "city": "因特拉肯与格林德瓦",
     "sub": "Interlaken & Grindelwald",
     "regionId": "berner",
-    "matchHubs": ["因特拉肯", "格林德瓦", "劳特布龙嫩", "米伦", "温根"],
+    "matchHubs": [
+      "因特拉肯",
+      "格林德瓦",
+      "劳特布龙嫩",
+      "米伦",
+      "温根"
+    ],
     "matchNodes": [
       "interlaken-lakes",
       "harder-kulm",
@@ -313,7 +386,7 @@
       "blausee",
       "adelboden-engstligen"
     ],
-    "chainNote": "实话说明：因特拉肯镇内目前没有万豪或希尔顿直营酒店！希尔顿会员大赢家是位于格林德瓦、直面艾格峰的 Bergwelt Grindelwald（希尔顿 SLH 合作，支持积分累积与兑换）；万豪会员若自驾或深度游伯尔尼高地，可选约 1 小时车程外的网红雪山泳池酒店 The Cambrian, Adelboden（万豪 Design Hotels）；想住因特拉肯火车站步行圈则优先选本土口碑名宿。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。 Bergwelt在格林德瓦镇内；The Cambrian在Adelboden，不能作为步行游少女峰地区的同镇替代。因特拉肯与格林德瓦必须分开算接驳。",
     "hotels": [
       {
         "id": "htl-grindelwald-bergwelt",
@@ -324,9 +397,16 @@
         "lat": 46.6238,
         "lng": 8.0372,
         "priceChf": 490,
-        "pointsHint": "约 90,000–110,000 希尔顿积分/晚（希尔顿免房券神级用法）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "少女峰地区希尔顿会员唯一且顶级的王炸选择！摩登原木设计融于雪山之中，拥有直面艾格峰的室内外恒温水疗池（Fire & Ice Spa），步行可达 First 缆车站与格林德瓦主街。",
-        "tips": "通过 Hilton 官网预订可正常积换希尔顿积分，钻卡享免费早餐；强烈建议优先选择南向 Eiger View 房型，清晨推窗即是艾格北壁日照金山。"
+        "tips": "通过 Hilton 官网预订可正常积换希尔顿积分，钻卡享免费早餐；强烈建议优先选择南向 Eiger View 房型，清晨推窗即是艾格北壁日照金山。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/hotels/zrhbglx-bergwelt-grindelwald-alpine-design-resort/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 SLH参与Honors不等于所有渠道享同样权益；Go Hilton亲友价及标准积分房均须另查，未将其视作可用折扣。 官网列Duo/Trio Connect及Residence适合多人；不把这些房型与普通双人积分房混为一类。"
       },
       {
         "id": "htl-adelboden-cambrian",
@@ -337,9 +417,16 @@
         "lat": 46.4926,
         "lng": 7.5582,
         "priceChf": 420,
-        "pointsHint": "约 65,000–90,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "伯尔尼高地万豪系颜值担当！拥有刷屏全球的露天加热无边雪山泳池，正对恩格斯特利根河谷与群峰，极简威尔士-阿尔卑斯混搭风极具格调。",
-        "tips": "离少女峰缆车约 1 小时车程（火车至 Frutigen 转邮政巴士 230 路直达），更适合自驾客或计划联动厄希嫩湖、蓝湖与阿德尔博登慢度假的万豪会员。"
+        "tips": "位于Adelboden；去格林德瓦/劳特布龙嫩需经Frutigen和Spiez等换乘，不适合作为本次少女峰固定基地。可为酒店本身另安排度假。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 Design Hotels的Bonvoy权益存在例外，按合资格渠道/房价规则核验。"
       },
       {
         "id": "htl-interlaken-hotel",
@@ -350,9 +437,16 @@
         "lat": 46.6894,
         "lng": 8.8628,
         "priceChf": 280,
-        "pointsHint": "非万豪/希尔顿系（因特拉肯镇内无万豪/希尔顿，本土步行优选）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "始建于 1491 年的历史名宿（拜伦与门德尔松曾下榻），距因特拉肯东站步行仅 6 分钟，赶早班火车上少女峰、游布里恩茨湖或逛东站 Coop 超市都极其方便，性价比稳居前茅。",
-        "tips": "房间翻新整洁、提供免费因特拉肯区域公交卡，紧邻日式花园与何维克街，性价比优于周边老旧三星。"
+        "tips": "房间翻新整洁、提供免费因特拉肯区域公交卡，紧邻日式花园与何维克街，性价比优于周边老旧三星。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-interlaken-victoria",
@@ -363,9 +457,16 @@
         "lat": 46.6872,
         "lng": 8.8576,
         "priceChf": 680,
-        "pointsHint": "非万豪/希尔顿系（LHW 立鼎世成员，镇内奢华天花板）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "1865 年开业的因特拉肯绝对地标，坐拥 5,500 ㎡ 顶级水疗中心与古典室内外温水泳池，正面无遮挡仰望滑翔伞降落草坪与远方少女峰雪顶。",
-        "tips": "即使不入住，也可预约其高雅露台下午茶；入住强烈推荐 Jungfrau View 房型。"
+        "tips": "即使不入住，也可预约其高雅露台下午茶；入住强烈推荐 Jungfrau View 房型。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -436,7 +537,9 @@
     "city": "采尔马特",
     "sub": "Zermatt",
     "regionId": "valais",
-    "matchHubs": ["采尔马特"],
+    "matchHubs": [
+      "采尔马特"
+    ],
     "matchNodes": [
       "zermatt",
       "gornergrat",
@@ -447,7 +550,7 @@
       "edelweiss-trift-hike",
       "schwarzsee-hornli"
     ],
-    "chainNote": "实话说明：采尔马特无车山谷内没有任何万豪 Bonvoy 或希尔顿 Honors / SLH 合作酒店（全镇以世代经营的家族木屋与瑞士本土传奇酒店为主）。选房核心原则是「车站步行可达」或「南向阳台直面马特洪峰」，且旺季需提前 3–6 个月锁定。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-zermatt-schweizerhof",
@@ -458,9 +561,16 @@
         "lat": 46.0235,
         "lng": 7.7484,
         "priceChf": 460,
-        "pointsHint": "非万豪/希尔顿系（采尔马特全镇无万豪/希尔顿，站前位置第一）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "推箱子出火车站与戈尔内格拉特齿轨站过马路即到！现代时髦的木质高山设计搭配室内温水泳池、水疗与高水准 La Muña 餐厅，兼顾顶配位置与年轻审美。",
-        "tips": "订房时可加价锁定 Matterhorn View 房型；无车小镇无需电瓶车接驳就能轻松往返火车站与班霍夫主街。"
+        "tips": "订房时可加价锁定 Matterhorn View 房型；无车小镇无需电瓶车接驳就能轻松往返火车站与班霍夫主街。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-zermatt-mont-cervin",
@@ -471,9 +581,16 @@
         "lat": 46.0226,
         "lng": 7.7478,
         "priceChf": 720,
-        "pointsHint": "非万豪/希尔顿系（立鼎世 LHW 成员，采尔马特头牌奢华）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "1851 年创立的采尔马特黄金时代象征，红马车接站仪式感拉满！拥有宏伟的室内外温水恒温泳池（带完整水疗中心）与经典南向马特洪峰阳台套房。",
-        "tips": "滑雪季与 7–8 月旺季常设最少连住晚数；预算充裕且想体验老钱阿尔卑斯度假氛围的终极选择。"
+        "tips": "滑雪季与 7–8 月旺季常设最少连住晚数；预算充裕且想体验老钱阿尔卑斯度假氛围的终极选择。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-zermatt-bellerive",
@@ -484,9 +601,16 @@
         "lat": 46.0196,
         "lng": 7.7489,
         "priceChf": 340,
-        "pointsHint": "非万豪/希尔顿系（高性价比马特洪峰景观房首选）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "由热情家族主理的超高分精品酒店，位置安静却紧邻镇中心与日出桥，多数南向阳台房能无遮挡躺看马特洪峰金顶日出，且早餐烘焙与自制果酱口碑爆棚。",
-        "tips": "提前发邮件联系酒店预约免费电瓶车到采尔马特火车站接驳；含小巧精致的桑拿蒸汽区，徒步滑雪归来极其解乏。"
+        "tips": "提前发邮件联系酒店预约免费电瓶车到采尔马特火车站接驳；含小巧精致的桑拿蒸汽区，徒步滑雪归来极其解乏。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -507,7 +631,7 @@
         "name": "Schäferstube（牧羊人小屋炭烤黑面羊）",
         "tier": "景观/名店",
         "area": "Riedstrasse 2 · Romantik Hotel Julen 内",
-        "lat": 46.0200,
+        "lat": 46.02,
         "lng": 7.7484,
         "priceChf": 72,
         "dishes": "自家牧场炭烤瓦莱黑面羊排（Lammkoteletts vom Holzgrill）、热刮拉克莱特奶酪、瓦莱红酒",
@@ -544,7 +668,7 @@
         "tier": "高性价比",
         "area": "Bahnhofplatz / Bahnhofstrasse · 火车站正对面",
         "lat": 46.0239,
-        "lng": 7.7480,
+        "lng": 7.748,
         "priceChf": 18,
         "dishes": "马特洪峰造型手工巧克力、瓦莱黑麦面包三明治、热南瓜浓汤、Coop 现烤鸡腿与热意面",
         "why": "采尔马特物价全瑞偏高，火车站对面的大型 Coop 超市热食专柜与 Fuchs 本土烘焙坊是早出上山买补给、晚归省预算的绝佳搭档。",
@@ -557,7 +681,9 @@
     "city": "伯尔尼",
     "sub": "Bern",
     "regionId": "bern-basel",
-    "matchHubs": ["伯尔尼"],
+    "matchHubs": [
+      "伯尔尼"
+    ],
     "matchNodes": [
       "bern-emmental",
       "bern-oldtown",
@@ -567,20 +693,27 @@
       "murten",
       "solothurn-baroque"
     ],
-    "chainNote": "伯尔尼拥有万豪直营的 Moxy Bern Expo（门口 9 路电车直达中央车站与老城，性价比极高）；伯尔尼目前没有希尔顿或 SLH 合作酒店，若偏爱步行 3 分钟内直达火车站与拱廊老城，首选站前 Schweizerhof 或 NH The Bristol。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-bern-moxy",
         "name": "Moxy Bern Expo（伯尔尼会展中心万豪 Moxy 酒店）",
         "group": "Marriott",
-        "brand": "万豪直营 Moxy",
+        "brand": "万豪 Bonvoy · Moxy",
         "area": "Mingerstrasse 12A · 9 路电车直达中央车站 12 分钟",
-        "lat": 46.9600,
+        "lat": 46.96,
         "lng": 7.4659,
         "priceChf": 195,
-        "pointsHint": "约 22,000–35,000 万豪积分/晚（瑞士性价比极高的万豪刷房点）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "瑞士现金价与积分价都极度友好的万豪直营酒店！潮流轻快工业风大堂兼酒吧，入住送伯尔尼全城免费交通卡（Bern Ticket），门口 9 路电车直达老城、熊公园与伯尔尼中央车站。",
-        "tips": "Moxy 定位潮牌精选，客房偏紧凑（约 17–20㎡）且无行政酒廊，白金及以上会员享每日 CHF 10/人餐饮抵扣额度；适合轻装与性价比党。"
+        "tips": "Moxy 定位潮牌精选，客房偏紧凑（约 17–20㎡）且无行政酒廊，白金及以上会员享每日 CHF 10/人餐饮抵扣额度；适合轻装与性价比党。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/hotels/brnox-moxy-bern-expo/rooms/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-bern-schweizerhof",
@@ -589,11 +722,18 @@
         "brand": "瑞士百年五星传奇（LHW）",
         "area": "Bahnhofplatz 11 · 伯尔尼中央车站正对面",
         "lat": 46.9488,
-        "lng": 7.4410,
+        "lng": 7.441,
         "priceChf": 430,
-        "pointsHint": "非万豪/希尔顿系（伯尔尼无希尔顿，站前奢华天花板）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "出伯尔尼火车站过马路即达，1859 年开业至今招待过无数政要名流，楼下 Jack's Brasserie 是伯尔尼顶级法式餐馆，夏季顶层 Sky Terrace 俯瞰老城红瓦与雪山远景。",
-        "tips": "若把伯尔尼当作辐射因特拉肯、格吕耶尔与巴塞尔的枢纽，站前零步行距离体验极佳。"
+        "tips": "若把伯尔尼当作辐射因特拉肯、格吕耶尔与巴塞尔的枢纽，站前零步行距离体验极佳。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-bern-nh-bristol",
@@ -604,9 +744,16 @@
         "lat": 46.9475,
         "lng": 7.4426,
         "priceChf": 250,
-        "pointsHint": "非万豪/希尔顿系（站前高性价比替代方案）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "位置堪称老城与火车站的黄金交界，步行 3 分钟到车站、2 分钟到联邦广场与世界遗产拱廊长街，客房现代整洁且隔音出色。",
-        "tips": "入住同样赠送伯尔尼免费公交卡（Bern Ticket），包含市内电车、巴士及古尔滕山登山缆车！"
+        "tips": "入住同样赠送伯尔尼免费公交卡（Bern Ticket），包含市内电车、巴士及古尔滕山登山缆车！",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -640,7 +787,7 @@
         "tier": "景观/名店",
         "area": "Grosser Muristalden 6 · 熊公园（BärenPark）正上方",
         "lat": 46.9481,
-        "lng": 7.4600,
+        "lng": 7.46,
         "priceChf": 46,
         "dishes": "现酿手工拉格与季节精酿（Tram-Bier）、脆皮香肠配土豆饼、焦糖洋葱牛肉汉堡、椒盐碱水包",
         "why": "由百年老电车车库改建，露台正对阿勒河 U 型碧绿大拐弯与伯尔尼老城红屋顶全景，看熊公园棕熊与喝现打生啤一站搞定。",
@@ -677,7 +824,11 @@
     "city": "蒙特勒与沃韦",
     "sub": "Montreux & Vevey",
     "regionId": "geneva",
-    "matchHubs": ["蒙特勒", "沃韦", "格吕耶尔"],
+    "matchHubs": [
+      "蒙特勒",
+      "沃韦",
+      "格吕耶尔"
+    ],
     "matchNodes": [
       "montreux-vaud",
       "chillon",
@@ -689,7 +840,7 @@
       "gruyeres",
       "maison-cailler-broc"
     ],
-    "chainNote": "蒙特勒拥有全瑞士位置最逆天的万豪酒店之一：Grand Hotel Suisse Majestic 傲途格精选，出火车站过街即达且正面无遮挡俯瞰日内瓦湖与雪峰！蒙特勒与沃韦目前没有希尔顿或 SLH 酒店，非万豪奢华备选为 Fairmont 蒙特勒皇宫，高性价比备选沃韦站前 Astra。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-montreux-suisse-majestic",
@@ -700,9 +851,16 @@
         "lat": 46.4357,
         "lng": 6.9102,
         "priceChf": 380,
-        "pointsHint": "约 50,000–70,000 万豪积分/晚（景观与位置双重天花板）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "黄金列车（GoldenPass Express）终点站正对面！1870 年美好年代宫殿建筑，45 Grill 餐厅露台与湖景房直望日内瓦湖、法国萨瓦雪山及湖畔棕榈步道，住这里玩西庸城堡与拉沃梯田无比丝滑。",
-        "tips": "白金及以上会员含双早且升级湖景阳台房概率不错；7 月蒙特勒爵士音乐节期间房价翻倍，务必提前半年用积分或早鸟锁定。"
+        "tips": "白金及以上会员含双早且升级湖景阳台房概率不错；7 月蒙特勒爵士音乐节期间房价翻倍，务必提前半年用积分或早鸟锁定。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=3"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-montreux-fairmont",
@@ -713,9 +871,16 @@
         "lat": 46.4384,
         "lng": 6.9068,
         "priceChf": 560,
-        "pointsHint": "非万豪/希尔顿系（蒙特勒无希尔顿；属雅高 ALL 体系）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "鹅黄色美好年代地标「日内瓦湖明珠」，作家纳博科夫曾长居于此！拥有超大室内外温水泳池、水疗中心及私家湖畔花园，气场与度假感更胜一筹。",
-        "tips": "入住即赠蒙特勒里维埃拉交通卡（Montreux Riviera Card），免费乘坐去往西庸城堡的 201 路湖畔巴士与多处景点折扣。"
+        "tips": "入住即赠蒙特勒里维埃拉交通卡（Montreux Riviera Card），免费乘坐去往西庸城堡的 201 路湖畔巴士与多处景点折扣。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-vevey-astra",
@@ -726,9 +891,16 @@
         "lat": 46.4628,
         "lng": 6.8427,
         "priceChf": 240,
-        "pointsHint": "非万豪/希尔顿系（拉沃梯田与卓别林世界高性价比基地）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "紧邻沃韦火车站，坐 1 站小火车即入拉沃葡萄园梯田，门口直达巴士去卓别林世界；顶层带露天温水按摩池与桑拿房，房价明显低于蒙特勒湖畔五星。",
-        "tips": "步行 5 分钟即达沃韦湖畔「大叉子雕塑」与老城广场，适合预算更务实的湖区玩家。"
+        "tips": "步行 5 分钟即达沃韦湖畔「大叉子雕塑」与老城广场，适合预算更务实的湖区玩家。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -750,7 +922,7 @@
         "tier": "地道正餐",
         "area": "Rue du Lac 42 · 沃韦老城湖畔小巷",
         "lat": 46.4601,
-        "lng": 6.8460,
+        "lng": 6.846,
         "priceChf": 48,
         "dishes": "黄油香煎日内瓦湖鲈鱼柳（Filets de perche meunière）、沃州卷心菜香肠炖土豆、焦糖布丁",
         "why": "沃韦本地人钟爱的法瑞小酒馆，没有浮夸旅游滤镜，湖鲜鲈鱼柳外酥内嫩、火候拿捏精准，价位在湖区相当良心。",
@@ -761,7 +933,7 @@
         "name": "Auberge de l'Onde（圣萨福兰拉沃梯田酒庄客栈）",
         "tier": "景观/名店",
         "area": "Rue de l'Église 2 · 拉沃世界遗产村 Saint-Saphorin",
-        "lat": 46.4730,
+        "lat": 46.473,
         "lng": 6.7966,
         "priceChf": 72,
         "dishes": "壁炉柴火现烤乳鸽与小牛排（Rôtisserie）、日内瓦湖鲜鱼、拉沃列级梯田佳酿",
@@ -799,7 +971,10 @@
     "city": "日内瓦与洛桑",
     "sub": "Genève & Lausanne",
     "regionId": "geneva",
-    "matchHubs": ["日内瓦", "洛桑"],
+    "matchHubs": [
+      "日内瓦",
+      "洛桑"
+    ],
     "matchNodes": [
       "geneva-west",
       "geneva-jet",
@@ -811,7 +986,7 @@
       "lausanne-olympic",
       "lausanne-cathedral-flons"
     ],
-    "chainNote": "日内瓦与洛桑是法语区万豪与希尔顿双巨头重镇！万豪系涵盖丽思卡尔顿湖畔旗舰、Geneva Marriott（近机场与 CERN）及洛桑市中心潮牌 Moxy Lausanne City；希尔顿系手握两大神级 SLH——日内瓦老城 17 世纪古宅 Hôtel Les Armures 与洛桑湖畔真古堡 Château d'Ouchy，另有日内瓦机场旁 Hilton。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。 日内瓦不等于洛桑附近：住日内瓦做洛桑/蒙特勒日游需另算长距离铁路；不只因有品牌而换城市。",
     "hotels": [
       {
         "id": "htl-geneva-ritz-carlton",
@@ -822,9 +997,16 @@
         "lat": 46.2089,
         "lng": 6.1489,
         "priceChf": 760,
-        "pointsHint": "约 85,000–115,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "1865 年落成的日内瓦湖畔传世精品丽思，直面大喷泉（Jet d'Eau）与远方勃朗峰雪顶，仅 70 余间客房，法式优雅与北欧极简融合得无懈可击。",
-        "tips": "注意丽思卡尔顿品牌不向万豪白金/钛金赠送免费早餐，现金预订建议走 STARS 礼遇含双早与 USD 100 消费额度。"
+        "tips": "注意丽思卡尔顿品牌不向万豪白金/钛金赠送免费早餐，现金预订建议走 STARS 礼遇含双早与 USD 100 消费额度。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=2"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-geneva-marriott",
@@ -835,22 +1017,36 @@
         "lat": 46.2194,
         "lng": 6.0964,
         "priceChf": 240,
-        "pointsHint": "约 28,000–42,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "2022 年全新开业的现代万豪，硬件极新、客房宽敞，距日内瓦机场 5 分钟车程、距 CERN 科学之门电车直达，且门口 14 路电车 15 分钟进日内瓦老城。",
-        "tips": "白金及以上会员含 M Club 行政酒廊与丰盛早餐，并赠免费日内瓦全城公交卡（Geneva Transport Card），性价比极高。"
+        "tips": "白金及以上会员含 M Club 行政酒廊与丰盛早餐，并赠免费日内瓦全城公交卡（Geneva Transport Card），性价比极高。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=2"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-lausanne-moxy",
         "name": "Moxy Lausanne City（洛桑市中心万豪 Moxy 酒店）",
         "group": "Marriott",
-        "brand": "万豪直营 Moxy",
+        "brand": "万豪 Bonvoy · Moxy",
         "area": "Rue de la Vigie 3 · 洛桑 Flon 潮区核心",
         "lat": 46.5218,
         "lng": 6.6279,
         "priceChf": 185,
-        "pointsHint": "约 20,000–32,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "坐落于洛桑最时髦的 Flon 艺术街区，步行 1 分钟即达地铁 M2 站（1 站到洛桑火车站、直达乌契湖畔与大教堂），设计年轻活泼，是万豪系在洛桑最省钱的核心落脚点。",
-        "tips": "入住即赠洛桑全城免费交通卡（Lausanne Transport Card），连地铁 M2 与湖畔公交全免！"
+        "tips": "入住即赠洛桑全城免费交通卡（Lausanne Transport Card），连地铁 M2 与湖畔公交全免！",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi?pg=2"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-geneva-les-armures",
@@ -861,9 +1057,16 @@
         "lat": 46.2016,
         "lng": 6.1476,
         "priceChf": 480,
-        "pointsHint": "约 85,000–105,000 希尔顿积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "日内瓦老城最古老的 17 世纪贵族宅邸酒店（圣皮埃尔大教堂旁），石墙木梁与古董家具韵味非凡，也是希尔顿 SLH 会员在日内瓦老城不可多得的传奇驻地。",
-        "tips": "酒店楼下即是大名鼎鼎的同名传统餐厅；因位于老城步行坡道区，带大箱子建议从火车站打车直达门口。"
+        "tips": "酒店楼下即是大名鼎鼎的同名传统餐厅；因位于老城步行坡道区，带大箱子建议从火车站打车直达门口。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en-gb/hotels/gvalalx-hotel-les-armures/hotel-location/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 SLH参与Honors不等于所有渠道享同样权益；Go Hilton亲友价及标准积分房均须另查，未将其视作可用折扣。"
       },
       {
         "id": "htl-lausanne-chateau-douchy",
@@ -874,9 +1077,16 @@
         "lat": 46.5067,
         "lng": 6.6267,
         "priceChf": 390,
-        "pointsHint": "约 70,000–90,000 希尔顿积分/晚（超高颜值古堡兑换）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "始建于 12 世纪的真实中世纪湖畔古堡！紧邻奥林匹克博物馆与日内瓦湖游船码头，保留完整石砌古塔、配有室外泳池与湖景花园餐厅，希尔顿 SLH 会员在法语区的梦中情房。",
-        "tips": "门口就是地铁 M2 终点站 Ouchy-Olympique，7 分钟直达洛桑火车站；建议争取湖景房或古塔特色房。"
+        "tips": "门口就是地铁 M2 终点站 Ouchy-Olympique，7 分钟直达洛桑火车站；建议争取湖景房或古塔特色房。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/hotels/gvacolx-chateau-d-ouchy/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 SLH参与Honors不等于所有渠道享同样权益；Go Hilton亲友价及标准积分房均须另查，未将其视作可用折扣。"
       },
       {
         "id": "htl-geneva-hilton",
@@ -887,9 +1097,16 @@
         "lat": 46.2355,
         "lng": 6.1181,
         "priceChf": 230,
-        "pointsHint": "约 40,000–55,000 希尔顿积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "日内瓦规模最大的国际品牌酒店，距机场航站楼仅 3 分钟免费班车，配有宽敞室内温水泳池与行政酒廊，非常适合赶早班机、参展或前往夏慕尼前中转一晚。",
-        "tips": "从酒店出发去夏慕尼的跨境大巴/拼车在日内瓦机场发车极多，住这里次日衔接去勃朗峰省心无比。"
+        "tips": "从酒店出发去夏慕尼的跨境大巴/拼车在日内瓦机场发车极多，住这里次日衔接去勃朗峰省心无比。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/locations/switzerland/hilton-hotels/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -899,7 +1116,7 @@
         "tier": "地道正餐",
         "area": "Place du Petit-Saconnex 6 · 日内瓦万国宫西北侧",
         "lat": 46.2179,
-        "lng": 6.1260,
+        "lng": 6.126,
         "priceChf": 50,
         "dishes": "全城公认第一的格吕耶尔芝士火锅（Fondue au Gruyère）、金黄炸奶酪球（Malakoff）、手切牛肉塔塔",
         "why": "半个多世纪以来被日内瓦本地人与美食评论界公认为「全城最佳芝士火锅」，100% 格吕耶尔陈年奶酪顺滑拉丝、酒香与奶香平衡绝妙，丝毫不靠游客滤镜。",
@@ -947,7 +1164,7 @@
         "tier": "高性价比",
         "area": "Rue des Terreaux 10（洛桑）& Rue de Carouge（日内瓦）",
         "lat": 46.5226,
-        "lng": 6.6290,
+        "lng": 6.629,
         "priceChf": 23,
         "dishes": "格吕耶尔高山奶酪牛肉堡（Elvis / Swiss Cheeseburger）、烟熏培根堡、现炸厚切薯条、自制冰茶",
         "why": "诞生于洛桑的瑞士国民精品汉堡品牌！100% 瑞士本地草饲牛肉、阿尔卑斯格吕耶尔奶酪与新鲜面包现点现煎，单点或套餐 CHF 18–25 管饱又美味。",
@@ -960,7 +1177,12 @@
     "city": "圣莫里茨与库尔",
     "sub": "St. Moritz & Chur",
     "regionId": "graubuenden",
-    "matchHubs": ["圣莫里茨", "库尔", "菲利苏尔", "蓬特雷西纳"],
+    "matchHubs": [
+      "圣莫里茨",
+      "库尔",
+      "菲利苏尔",
+      "蓬特雷西纳"
+    ],
     "matchNodes": [
       "engadin-upper",
       "st-moritz",
@@ -975,7 +1197,7 @@
       "landwasser",
       "rhine-gorge"
     ],
-    "chainNote": "圣莫里茨同时手握希尔顿与万豪两颗宝藏！希尔顿会员强推距圣莫里茨火车站仅 2 分钟步行、全新修复的新艺术风格五星地标 Grace La Margna（SLH 合作）；万豪会员可选紧邻山谷的时尚度假村 Giardino Mountain（Design Hotels）；库尔老城与预算务实客则推荐 Hauser 与站前 ABC。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-stmoritz-grace",
@@ -986,9 +1208,16 @@
         "lat": 46.4979,
         "lng": 9.8442,
         "priceChf": 560,
-        "pointsHint": "约 100,000–130,000 希尔顿积分/晚（淡旺季差异大，含早价值极高）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "2023 年耗巨资重生的 1906 年新艺术风格传奇地标，全年开放（区别于当地仅开冬夏两季的宫殿酒店）！紧邻冰川快车/伯尔尼纳快车终点站，推窗直望圣莫里茨湖，配顶级室内泳池与 View 餐厅。",
-        "tips": "通过 Hilton 官方预订可用希尔顿积分或免房券兑换，滑雪旺季现金价常破 CHF 900+，提前锁积分房血赚！"
+        "tips": "通过 Hilton 官方预订可用希尔顿积分或免房券兑换，滑雪旺季现金价常破 CHF 900+，提前锁积分房血赚！",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/hotels/smvlmlx-grace-la-margna-st-moritz/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 SLH参与Honors不等于所有渠道享同样权益；Go Hilton亲友价及标准积分房均须另查，未将其视作可用折扣。"
       },
       {
         "id": "htl-stmoritz-giardino",
@@ -999,9 +1228,16 @@
         "lat": 46.4765,
         "lng": 9.8091,
         "priceChf": 520,
-        "pointsHint": "约 75,000–105,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "由七座恩嘎丁古老厚墙农舍巧妙联结的五星摩登度假酒店，色彩热烈明快，拥有米其林二星 Ecco 季节餐厅与阿育吠陀水疗中心，适合追求松弛度假氛围的万豪会员。",
-        "tips": "注意该酒店为典型季节性运营（通常 6 月中–9 月底、12 月初–3 月底开放），订房前核对开放季；提供免费往返圣莫里茨镇中心及雪场的接驳车。"
+        "tips": "注意该酒店为典型季节性运营（通常 6 月中–9 月底、12 月初–3 月底开放），订房前核对开放季；提供免费往返圣莫里茨镇中心及雪场的接驳车。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 Design Hotels的Bonvoy权益存在例外，按合资格渠道/房价规则核验。"
       },
       {
         "id": "htl-stmoritz-hauser",
@@ -1012,9 +1248,16 @@
         "lat": 46.4981,
         "lng": 9.8396,
         "priceChf": 270,
-        "pointsHint": "非万豪/希尔顿系（圣莫里茨镇中心实用性价比之王）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "在人均动辄六七百瑞郎的圣莫里茨，豪泽尔以温润落叶松全木客房、核心步行街位置和楼下享誉全瑞的自家甜品烘焙坊脱颖而出，连住 2 晚起常送恩嘎丁夏季全山缆车通票。",
-        "tips": "早餐可无限享用楼下 Confiserie Hauser 的新鲜烘焙；从圣莫里茨站乘山坡自动扶梯或免费巴士 5 分钟即达。"
+        "tips": "早餐可无限享用楼下 Confiserie Hauser 的新鲜烘焙；从圣莫里茨站乘山坡自动扶梯或免费巴士 5 分钟即达。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-chur-abc",
@@ -1025,9 +1268,16 @@
         "lat": 46.8542,
         "lng": 9.5284,
         "priceChf": 195,
-        "pointsHint": "非万豪/希尔顿系（冰川/伯尔尼纳快车中转过夜首选）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "若计划把瑞士最古老城市库尔作为中转基地、次日一早搭乘伯尔尼纳快车或冰川快车，出站步行 1 分钟即达的 ABC 酒店安静现代、早餐丰盛且自带小型桑拿房，比住圣莫里茨省一半预算。",
-        "tips": "步行 6 分钟即达库尔无车老城；适合安排在长途观光列车前后的高效过渡夜。"
+        "tips": "步行 6 分钟即达库尔无车老城；适合安排在长途观光列车前后的高效过渡夜。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -1098,7 +1348,9 @@
     "city": "巴塞尔",
     "sub": "Basel",
     "regionId": "bern-basel",
-    "matchHubs": ["巴塞尔"],
+    "matchHubs": [
+      "巴塞尔"
+    ],
     "matchNodes": [
       "basel-region",
       "basel-art",
@@ -1107,7 +1359,7 @@
       "vitra-campus-basel",
       "augusta-raurica"
     ],
-    "chainNote": "巴塞尔由万豪系强势领衔：既有直营稳妥的 Basel Marriott Hotel，也有极具设计格调的 Art House Basel（万豪 Design Hotels）；巴塞尔目前没有希尔顿或 SLH 合作酒店，偏爱火车站零步行距离可选百年老牌 Hotel Euler。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-basel-marriott",
@@ -1118,9 +1370,16 @@
         "lat": 47.5644,
         "lng": 7.6004,
         "priceChf": 260,
-        "pointsHint": "约 30,000–45,000 万豪积分/晚（Art Basel 展会周翻倍）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "紧邻巴塞尔会展中心（赫尔佐格与德梅隆标志性镂空穹顶建筑），配有设施崭新的 M Club 行政酒廊与丰盛早餐；入住赠 BaselCard 免费电车卡，2 路电车直达火车站、老城与艺术博物馆。",
-        "tips": "6 月 Art Basel 艺术展期间全城一房难求且价高；平时周末常有 CHF 180–230 的极佳现金价，万豪会员必选。"
+        "tips": "6 月 Art Basel 艺术展期间全城一房难求且价高；平时周末常有 CHF 180–230 的极佳现金价，万豪会员必选。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-basel-art-house",
@@ -1128,12 +1387,19 @@
         "group": "Marriott",
         "brand": "万豪 Design Hotels",
         "area": "Steinenvorstadt 42 · 巴塞尔老城文化核心（SBB 站步行 9 分钟）",
-        "lat": 47.5540,
+        "lat": 47.554,
         "lng": 7.5882,
         "priceChf": 290,
-        "pointsHint": "约 38,000–55,000 万豪积分/晚",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "仅 33 间客房的先锋美学精品酒店，完美契合巴塞尔艺术之都气质！由知名设计团队打造极简温润空间，楼下是高颜值 Souvenir 餐厅与顶层会员制质感露台酒吧。",
-        "tips": "步行可达巴塞尔美术馆（Kunstmuseum）与大教堂，非常适合来看展、逛建筑的万豪设计控。"
+        "tips": "步行可达巴塞尔美术馆（Kunstmuseum）与大教堂，非常适合来看展、逛建筑的万豪设计控。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方渠道确认Bonvoy参与",
+          "url": "https://www.marriott.com/en-us/destinations/switzerland.mi"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 Design Hotels的Bonvoy权益存在例外，按合资格渠道/房价规则核验。"
       },
       {
         "id": "htl-basel-euler",
@@ -1144,9 +1410,16 @@
         "lat": 47.5479,
         "lng": 7.5897,
         "priceChf": 270,
-        "pointsHint": "非万豪/希尔顿系（巴塞尔无希尔顿，SBB 站前零距离首选）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "1865 年开业的巴塞尔站前经典名宿，出火车站即达、门口汇集所有电车线路与去往德法跨境的巴士，省去拖行李转乘烦恼，同样赠送含博物馆半价的 BaselCard。",
-        "tips": "房间典雅舒适，楼下 Caspar's 酒吧氛围轻松；非常适合把巴塞尔作为法瑞德三国中转站的旅客。"
+        "tips": "房间典雅舒适，楼下 Caspar's 酒吧氛围轻松；非常适合把巴塞尔作为法瑞德三国中转站的旅客。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -1180,7 +1453,7 @@
         "tier": "景观/名店",
         "area": "St. Alban-Rheinweg 70 · 圣阿尔班莱茵河畔渡口旁",
         "lat": 47.5547,
-        "lng": 7.6020,
+        "lng": 7.602,
         "priceChf": 64,
         "dishes": "法瑞精致时令河鲜、慢炖小牛膝、巴塞尔杏仁姜饼甜品（Basler Läckerli Parfait）",
         "why": "始于 1412 年的巴塞尔最古老客栈！坐落于静谧的圣阿尔班水渠与莱茵河畔，露台旁就是依靠河水冲力横渡的古老无动力木船，景致诗意非凡。",
@@ -1217,7 +1490,11 @@
     "city": "圣加仑、阿彭策尔与瓦杜兹",
     "sub": "St. Gallen · Appenzell · Vaduz",
     "regionId": "zurich-east",
-    "matchHubs": ["圣加仑", "阿彭策尔", "瓦杜兹"],
+    "matchHubs": [
+      "圣加仑",
+      "阿彭策尔",
+      "瓦杜兹"
+    ],
     "matchNodes": [
       "stgallen-appenzell",
       "st-gallen",
@@ -1229,7 +1506,7 @@
       "malbun-liechtenstein",
       "balzers-gutenberg"
     ],
-    "chainNote": "实话说明：圣加仑、阿彭策尔与列支敦士登公国（瓦杜兹）境内均无万豪 Bonvoy 或希尔顿 Honors / SLH 合作酒店。好在当地高水准本土四五星精品极富特色：圣加仑首推 Einstein，阿彭策尔必住童话彩绘主广场 Hotel Säntis，列支敦士登则有山顶名庄 Park Hotel Sonnenhof 与步行街核心 Residence。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-stgallen-einstein",
@@ -1240,9 +1517,16 @@
         "lat": 47.4227,
         "lng": 9.3742,
         "priceChf": 260,
-        "pointsHint": "非万豪/希尔顿系（瑞东地区无万豪/希尔顿，圣加仑综合第一）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "由 1830 年经典刺绣厂建筑优雅蜕变，步行 3 分钟即达世界遗产圣加仑修道院图书馆、7 分钟达火车站；配有超大健身水疗中心、英式雪茄酒吧及米其林二星 Einstein Gourmet 餐厅。",
-        "tips": "是串联圣加仑、阿彭策尔与博登湖的最佳城市基地；建议选翻新后的 Superior 房型。"
+        "tips": "是串联圣加仑、阿彭策尔与博登湖的最佳城市基地；建议选翻新后的 Superior 房型。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-appenzell-santis",
@@ -1251,11 +1535,18 @@
         "brand": "阿彭策尔地标家族酒店",
         "area": "Landsgemeindeplatz 3 · 阿彭策尔老城主广场正中心",
         "lat": 47.3312,
-        "lng": 9.4090,
+        "lng": 9.409,
         "priceChf": 250,
-        "pointsHint": "非万豪/希尔顿系（童话彩绘村核心地标）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "阿彭策尔明信片上出镜率最高的百年彩绘木屋酒店！推窗即见缤纷彩绘主街与 Landsgemeindeplatz 广场，连住 3 晚可免费获赠阿彭策尔假日卡（Appenzeller Ferienkarte，含多条缆车与交通免费）。",
-        "tips": "从阿彭策尔小火车站步行 6 分钟即达，非常适合去塞阿尔普湖（Seealpsee）与埃舍尔悬崖餐厅前后入住。"
+        "tips": "从阿彭策尔小火车站步行 6 分钟即达，非常适合去塞阿尔普湖（Seealpsee）与埃舍尔悬崖餐厅前后入住。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-vaduz-sonnenhof",
@@ -1266,9 +1557,16 @@
         "lat": 47.1456,
         "lng": 9.5236,
         "priceChf": 420,
-        "pointsHint": "非万豪/希尔顿系（列支敦士登公国奢华美食天花板）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "列支敦士登公国最具声望的私密山坡庄园，坐拥无敌莱茵河谷与阿尔卑斯全景，自带米其林星级 Marée 餐厅与静谧室内泳池，尽享袖珍王国的松弛贵族氛围。",
-        "tips": "酒店位于半山腰，从瓦杜兹市中心巴士站步行上坡约 12 分钟或短途打车 3 分钟；适合注重安静景观的度假客。"
+        "tips": "酒店位于半山腰，从瓦杜兹市中心巴士站步行上坡约 12 分钟或短途打车 3 分钟；适合注重安静景观的度假客。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-vaduz-residence",
@@ -1279,9 +1577,16 @@
         "lat": 47.1394,
         "lng": 9.5222,
         "priceChf": 265,
-        "pointsHint": "非万豪/希尔顿系（邮票博物馆与城堡正下方零步行首选）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "下楼即达列支敦士登邮票博物馆、艺术馆与游客中心（护照盖章点！），抬头即可仰望半山瓦杜兹城堡，门口直通前往 Sargans/Buchs 火车站的 LIEmobil 跨境巴士。",
-        "tips": "房间现代敞亮，若只停留列支敦士登 1 晚打卡，住这里效率最高。"
+        "tips": "房间现代敞亮，若只停留列支敦士登 1 晚打卡，住这里效率最高。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -1303,7 +1608,7 @@
         "tier": "地道正餐",
         "area": "Landsgemeindeplatz 3 · 阿彭策尔主广场",
         "lat": 47.3312,
-        "lng": 9.4090,
+        "lng": 9.409,
         "priceChf": 48,
         "dishes": "阿彭策尔辛香陈年奶酪通心粉（Appenzeller Chäshörnli）、农家熏煮香肠（Siedwurst）、本地 Quöllfrisch 啤酒",
         "why": "阿彭策尔最著名的特产便是秘方草本洗皮陈年奶酪，这里将浓郁微辛的阿彭策尔奶酪融入通心粉与芝士火锅，配一碗清爽苹果泥与冰镇本地啤酒，幸福感爆棚。",
@@ -1352,7 +1657,12 @@
     "city": "卢加诺与提契诺",
     "sub": "Lugano & Ticino",
     "regionId": "ticino",
-    "matchHubs": ["卢加诺", "贝林佐纳", "洛迦诺", "阿斯科纳"],
+    "matchHubs": [
+      "卢加诺",
+      "贝林佐纳",
+      "洛迦诺",
+      "阿斯科纳"
+    ],
     "matchNodes": [
       "lugano-south",
       "lugano-gandria",
@@ -1368,7 +1678,7 @@
       "ascona",
       "verzasca"
     ],
-    "chainNote": "提契诺意语区的希尔顿会员拥有梦幻之选：俯瞰卢加诺湖全景的游艇风奢华精品酒店 THE VIEW Lugano（希尔顿 SLH 合作，可用希尔顿积分兑换）！提契诺全州目前没有万豪 Bonvoy 酒店，非希尔顿首选湖畔百年传奇 Splendide Royal 或市中心高性价比 Pestalozzi。",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-lugano-the-view",
@@ -1379,9 +1689,16 @@
         "lat": 45.9912,
         "lng": 8.9437,
         "priceChf": 540,
-        "pointsHint": "约 95,000–115,000 希尔顿积分/晚（全套房配置，免房券神级兑换）",
+        "pointsHint": "现金/积分动态报价，须输入实际日期与人数；当前不是可订价格。",
         "why": "全瑞希尔顿 SLH 阵营的意式风情王牌！仅 18 间游艇甲板风设计全套房，每间均配宽阔无遮挡湖景露台，拥有极高水准的水疗恒温泳池与米其林一星餐厅，还将提供免费电动 Smart 车或电动单车借用！",
-        "tips": "位于圣萨尔瓦托雷山脚半山坡，俯瞰湖湾夜景绝美；入住全提契诺酒店均赠送免费 Ticino Ticket（全州火车公交全免+缆车游船大幅折扣）。"
+        "tips": "位于圣萨尔瓦托雷山脚半山坡，俯瞰湖湾夜景绝美；入住全提契诺酒店均赠送免费 Ticino Ticket（全州火车公交全免+缆车游船大幅折扣）。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官方Hilton页面确认参与",
+          "url": "https://www.hilton.com/en/hotels/lugtvlx-the-view-lugano/"
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。 SLH参与Honors不等于所有渠道享同样权益；Go Hilton亲友价及标准积分房均须另查，未将其视作可用折扣。"
       },
       {
         "id": "htl-lugano-splendide",
@@ -1392,9 +1709,16 @@
         "lat": 45.9964,
         "lng": 8.9481,
         "priceChf": 420,
-        "pointsHint": "非万豪/希尔顿系（提契诺无万豪，湖畔经典五星首选）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "1887 年开业的美好年代湖滨宫殿，门前即是卢加诺最迷人的棕榈步道，拥有典雅室内温水泳池、水疗中心及米其林一星 I Due Sud 餐厅，意式热情服务丝滑周到。",
-        "tips": "步行 10 分钟平路即达卢加诺老城广场与 LAC 艺术中心，强烈推荐选湖景阳台房。"
+        "tips": "步行 10 分钟平路即达卢加诺老城广场与 LAC 艺术中心，强烈推荐选湖景阳台房。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-lugano-pestalozzi",
@@ -1405,9 +1729,16 @@
         "lat": 46.0049,
         "lng": 8.9553,
         "priceChf": 185,
-        "pointsHint": "非万豪/希尔顿系（高性价比市中心落脚点）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "在瑞士难得一见的 CHF 200 以内市中心高分酒店！出门 2 分钟即达恰尼公园（Parco Ciani）网红湖门与老城商业区，乘缆车上火车站也只需 5 分钟，极度适合连住玩遍卢加诺、贝林佐纳与洛迦诺。",
-        "tips": "免费赠送 Ticino Ticket 全州交通卡，靠这张卡就能免费坐火车穿梭贝林佐纳三堡与洛迦诺翡翠谷。"
+        "tips": "免费赠送 Ticino Ticket 全州交通卡，靠这张卡就能免费坐火车穿梭贝林佐纳三堡与洛迦诺翡翠谷。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [
@@ -1478,7 +1809,10 @@
     "city": "夏慕尼勃朗峰",
     "sub": "Chamonix–Mont-Blanc",
     "regionId": "valais",
-    "matchHubs": ["夏慕尼", "霞慕尼"],
+    "matchHubs": [
+      "夏慕尼",
+      "霞慕尼"
+    ],
     "matchNodes": [
       "chamonix-montblanc",
       "chamonix-aiguille",
@@ -1487,7 +1821,7 @@
       "mont-blanc-express",
       "walkers-haute-route"
     ],
-    "chainNote": "实话说明：法属夏慕尼小镇内没有万豪 Bonvoy 或希尔顿 Honors / SLH 酒店（以法式阿尔卑斯百年精品木屋与奢华家族酒店为主）。优势是因属法国境内欧元计价，同等星级酒店与餐饮花费通常比瑞士采尔马特便宜 25%–35%！",
+    "chainNote": "本清单优先列出可在Bonvoy/Honors官方渠道检索的物业，但不代表该城市完整名单。SLH是独立酒店合作，不等于希尔顿直营；Design Hotels参与Bonvoy的权益也有例外。三成人必须按实际人数查可售房型。",
     "hotels": [
       {
         "id": "htl-chamonix-grand-alpes",
@@ -1498,9 +1832,16 @@
         "lat": 45.9225,
         "lng": 6.8693,
         "priceChf": 320,
-        "pointsHint": "非万豪/希尔顿系（夏慕尼无万豪/希尔顿，主街景观与位置头牌）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "1840 年创立的夏慕尼黄金地标！身处无车步行主街正中心、紧邻奔腾的阿尔沃河，温暖复古的木质大堂酒吧与室内温水泳池极具阿尔卑斯老钱韵味，部分阳台房正面仰望勃朗峰与南针峰。",
-        "tips": "法国境内欧元结算（约 €320–360/晚，折合瑞郎约 320）；距离南针峰缆车与火车站均步行 6–8 分钟。"
+        "tips": "法国境内欧元结算（约 €320–360/晚，折合瑞郎约 320）；距离南针峰缆车与火车站均步行 6–8 分钟。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-chamonix-mont-blanc",
@@ -1511,9 +1852,16 @@
         "lat": 45.9242,
         "lng": 6.8682,
         "priceChf": 430,
-        "pointsHint": "非万豪/希尔顿系（夏慕尼奢华五星天花板）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "1849 年落成的夏慕尼五星名宿，由著名设计师 Sybille de Margerie 重塑，最大亮点是花园里直面勃朗峰雪顶的室外恒温泳池与 Clarins 娇韵诗水疗中心，冬日雪中畅游体验绝佳。",
-        "tips": "闹中取静，步行 2 分钟即达主街餐厅群；旺季滑雪周与 8 月 UTMB 越野跑期间需提前半年预订。"
+        "tips": "闹中取静，步行 2 分钟即达主街餐厅群；旺季滑雪周与 8 月 UTMB 越野跑期间需提前半年预订。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       },
       {
         "id": "htl-chamonix-heliopic",
@@ -1524,9 +1872,16 @@
         "lat": 45.9183,
         "lng": 6.8694,
         "priceChf": 250,
-        "pointsHint": "非万豪/希尔顿系（抢早班南针峰缆车+500㎡水疗高性价比首选）",
+        "pointsHint": "独立渠道预算备选；未按万豪/希尔顿积分房计算。",
         "why": "专为南针峰登山/缆车党量身打造！出大堂步行 1 分钟就是南针峰缆车入口，抢首班无云晴空缆车毫无压力；自带 500 ㎡ 冰洞蒸气浴与大型恒温泳池，设计摩登年轻，性价比极高。",
-        "tips": "大堂内有免费儿童游乐区与滑雪器材租借点，非常受家庭游客与滑雪/徒步爱好者欢迎。"
+        "tips": "大堂内有免费儿童游乐区与滑雪器材租借点，非常受家庭游客与滑雪/徒步爱好者欢迎。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "独立渠道备选；本次未承诺Bonvoy/Honors权益",
+          "url": ""
+        },
+        "priceStatus": "旧版预算基准，未查询2027-02指定日期、人数、税费、取消条件与房态",
+        "occupancyNote": "三成人：须搜索3位成人并确认房型最大人数、成人加床/沙发床及费用；双人基础房和会员升级均不自动保证第三人。也比较2间房的总价。"
       }
     ],
     "restaurants": [

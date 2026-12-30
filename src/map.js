@@ -5,6 +5,7 @@
   "use strict";
 
   const TILE_SIZE = 256;
+  const esc = value => String(value ?? "").replace(/[&<>"\']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[c]));
 
   function lng2worldX(lng, z) {
     return ((lng + 180) / 360) * TILE_SIZE * Math.pow(2, z);
@@ -625,10 +626,10 @@
 
         const dotHtml =
           m.num != null
-            ? `<span class="pin-num">${m.num}</span>`
+            ? `<span class="pin-num">${esc(m.num)}</span>`
             : `<span class="pin-dot"></span>`;
         const showLabel = m.showLabel !== false;
-        btn.innerHTML = `${dotHtml}${showLabel ? `<span class="pin-label">${m.shortName || m.name}</span>` : ""}`;
+        btn.innerHTML = `${dotHtml}${showLabel ? `<span class="pin-label">${esc(m.shortName || m.name)}</span>` : ""}`;
 
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -695,9 +696,9 @@
     _showTooltip(m) {
       if (!this.tooltip) return;
       const [x, y] = this.project(m.lat, m.lng);
-      this.tooltip.innerHTML = `<strong>${m.name}</strong>${
-        m.elevation ? `<div style="font-size:11px;opacity:.78">海拔 ${m.elevation}</div>` : ""
-      }${m.sub ? `<div style="font-size:11px;opacity:.7">${m.sub}</div>` : ""}`;
+      this.tooltip.innerHTML = `<strong>${esc(m.name)}</strong>${
+        m.elevation ? `<div style="font-size:11px;opacity:.78">海拔 ${esc(m.elevation)}</div>` : ""
+      }${m.sub ? `<div style="font-size:11px;opacity:.7">${esc(m.sub)}</div>` : ""}`;
       this.tooltip.hidden = false;
       const left = Math.min(this.width - 200, Math.max(10, x + 14));
       const top = Math.max(58, y - 42);
