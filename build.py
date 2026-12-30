@@ -11,6 +11,7 @@ import pathlib
 import sys
 import math
 import datetime
+from winter_routes import compile_winter_routes
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -169,6 +170,7 @@ def validate_data(cfg: dict, glossary: list, book: dict, photos: dict) -> dict:
 
 def build():
     cfg = json.loads((DATA_DIR / "config.json").read_text(encoding="utf-8"))
+    cfg = compile_winter_routes(cfg, DATA_DIR)
     glossary = json.loads((DATA_DIR / "glossary.json").read_text(encoding="utf-8"))
     photos_path = DATA_DIR / "photos.json"
     photos = json.loads(photos_path.read_text(encoding="utf-8")) if photos_path.exists() else {}
@@ -213,6 +215,7 @@ def build():
 
     inherit_dest_photos(book)
     stats = validate_data(cfg, glossary, book, photos)
+    (DATA_DIR / "config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 
     # Also write merged data/swiss.json for dev-mode index.html
     (DATA_DIR / "swiss.json").write_text(

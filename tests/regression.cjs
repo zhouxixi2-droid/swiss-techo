@@ -39,7 +39,7 @@ for(const p of cfg.presets.filter(p=>p.id.startsWith('feb-'))){
   const reloaded=create().getActive();assert.equal(reloaded.schedule.length,8);assert.equal(compute(reloaded).grandTotalChf,b.grandTotalChf);
  });
 }
-const minimal=cfg.presets.find(p=>p.id==='feb-minimal-axis');
+const minimal=cfg.presets.find(p=>p.id==='feb-lake-slow-spiez-first-bern');
 const base={...minimal,schedule:minimal.daysPlan};
 test('one award ROOM-night does not erase both rooms; tax persists',()=>{
  const b=compute(base),p=compute(base,{pointsNights:1});
@@ -102,8 +102,8 @@ test('v2 preset share preserves dates, empty departure day, accounting and revis
  storage=null;const planner=create();planner.loadPreset(minimal);
  const decoded=planner.decodeShareHash(planner.encodeShareHash());
  assert.equal(decoded.schedule.length,8);assert.equal(decoded.endDate,'2027-02-11');
- const imported=planner.importSharedPlan(decoded);assert.equal(compute(imported).grandTotalChf,compute(base).grandTotalChf);
- assert.equal(planner.decodeShareHash('#share=v2|p|feb-minimal-axis|999|'),null);
+ const imported=planner.importSharedPlan(decoded);assert.equal(compute(imported).grandTotalChf,compute(base).grandTotalChf);assert.equal(imported.name,minimal.name);
+ assert.equal(planner.decodeShareHash('#share=v2|p|'+minimal.id+'|999|'),null);
  const qr=context.window.SwissQR.encode('https://zhouxixi2-droid.github.io/swiss-techo/'+planner.encodeShareHash());assert.ok(qr);
 });
 test('v2 custom share uses stable IDs and retains an empty final day',()=>{
@@ -113,8 +113,8 @@ test('v2 custom share uses stable IDs and retains an empty final day',()=>{
  const decoded=planner.decodeShareHash(hash);assert.equal(decoded.schedule.length,2);assert.equal(decoded.schedule[1].stops.length,0);assert.equal(decoded.endDate,p.endDate);
 });
 test('merged options retain restored daily guidance through storage and v2 shares',()=>{
- assert.equal(cfg.presets.filter(p=>p.featured).length,8);
- const refs=cfg.presets.filter(p=>p.referenceInfo);assert.equal(refs.length,4);
+ assert.equal(cfg.presets.filter(p=>p.featured).length,3);
+ const refs=cfg.presets.filter(p=>p.familyId);assert.equal(refs.length,40);
  for(const pr of refs){
   storage=null;const planner=create();planner.loadPreset(pr);
   const active=planner.getActive();assert.equal(active.schedule[3].title,pr.daysPlan[3].title);
@@ -125,23 +125,22 @@ test('merged options retain restored daily guidance through storage and v2 share
 });
 test('town-only reference visits exclude composite museum and cable-car fees; GPX reservation stays separate',()=>{
  const find=id=>cfg.presets.find(p=>p.id===id);
- const b=compute({...find('feb-reference-riviera'),schedule:find('feb-reference-riviera').daysPlan});
+ const b=compute({...find('feb-lake-riviera-spiez-first-castle'),schedule:find('feb-lake-riviera-spiez-first-castle').daysPlan});
  assert.equal(b.attractionItems.find(x=>x.id==='vevey-chaplin').full,0);
  assert.equal(b.attractionItems.find(x=>x.id==='wengen-mannlichen').full,0);
  const gpx=b.attractionItems.find(x=>x.id==='goldenpass');assert.equal(gpx.full,20);assert.equal(gpx.hf,20);assert.equal(gpx.stp,20);
- const l=compute({...find('feb-reference-lausanne'),schedule:find('feb-reference-lausanne').daysPlan});
+ const l=compute({...find('feb-lake-riviera-spiez-first-lausanne'),schedule:find('feb-lake-riviera-spiez-first-lausanne').daysPlan});
  assert.equal(l.attractionItems.find(x=>x.id==='lausanne-olympic').full,0);
 });
-test('all selectable winter options stay within three hotels and cover seven nights without gaps',()=>{
- const options=cfg.presets.filter(p=>p.featured);assert.equal(options.length,8);assert.equal(cfg.trip.maxHotels,3);
+test('all main routes and branches stay within three hotels and cover seven nights without gaps',()=>{
+ const options=cfg.presets.filter(p=>p.familyId);assert.equal(options.length,40);assert.equal(cfg.trip.maxHotels,3);
  for(const pr of options){
   const keys=new Set(pr.staySegments.map(s=>s.hotelKey));assert.ok(keys.size<=3);assert.equal(pr.hotelCount,keys.size);
   assert.equal(pr.hotelChanges,pr.staySegments.length-1);assert.equal(pr.staySegments.reduce((s,h)=>s+h.nights,0),7);
   assert.equal(pr.staySegments[0].checkIn,'2027-02-04');assert.equal(pr.staySegments.at(-1).checkOut,'2027-02-11');
   for(let i=1;i<pr.staySegments.length;i++)assert.equal(pr.staySegments[i-1].checkOut,pr.staySegments[i].checkIn);
  }
- const weekday=options.find(p=>p.id==='feb-weekday-axis');assert.equal(weekday.hotelCount,2);assert.equal(weekday.hotelChanges,2);
- assert.equal(weekday.staySegments[0].hotelKey,weekday.staySegments[2].hotelKey);
+
 });
 test('removed four-hotel presets cannot be loaded by canonical share; local edited drafts stay marked',()=>{
  for(const id of ['feb-classic-nonskier','feb-snow-trains']){
@@ -150,5 +149,28 @@ test('removed four-hotel presets cannot be loaded by canonical share; local edit
   const planner=create();assert.equal(planner.getActive().retiredPresetId,id);assert.equal(planner.getActive().name,'my old notes');
   planner.loadPreset(minimal);assert.equal(planner.getActive().retiredPresetId,undefined);
  }
+});
+test('three families expose all base, summit and activity combinations with different real ledgers',()=>{
+ assert.equal(cfg.routeFamilies.length,3);
+ for(const family of cfg.routeFamilies){
+  const variants=cfg.presets.filter(p=>p.familyId===family.id);
+  assert.equal(variants.length,2*2*family.branchChoices.length);
+  assert.equal(variants.filter(p=>p.featured).length,1);
+  for(const p of variants){
+   assert.ok(p.staySegments.every(h=>!['interlaken','grindelwald'].includes(h.hotelKey)));
+   assert.equal(p.staySegments[0].hotelKey,p.baseKey);
+   const approaches=p.daysPlan[1].transport.filter(l=>/因特拉肯东往返预算/.test(l.label));
+   assert.equal(approaches.length,1);assert.ok(approaches[0].label.startsWith(p.baseKey==='spiez'?'Spiez':'Thun'));
+   assert.ok(p.daysPlan[1].stops.includes(p.summitKey==='first'?'grindelwald-first':'jungfraujoch'));
+  }
+ }
+ const find=id=>cfg.presets.find(p=>p.id===id);
+ const sp=find('feb-lake-slow-spiez-first-bern'),th=find('feb-lake-slow-thun-first-bern'),jg=find('feb-lake-slow-spiez-jungfrau-bern');
+ assert.notEqual(compute({...sp,schedule:sp.daysPlan}).railFullPerAdult,compute({...th,schedule:th.daysPlan}).railFullPerAdult);
+ assert.ok(compute({...jg,schedule:jg.daysPlan}).attrFullPerAdult>compute({...sp,schedule:sp.daysPlan}).attrFullPerAdult);
+ const gp=find('feb-lake-riviera-spiez-first-castle').daysPlan[3];
+ assert.equal(gp.legs[0].from,'Spiez');assert.ok(gp.legs.every(l=>l.to!=='Interlaken Ost'));
+ const bern=find('feb-lake-lucerne-spiez-first-bern-stay');
+ assert.equal(bern.staySegments[1].hotelKey,'bern');assert.ok(!bern.staySegments.some(s=>s.hotelKey==='lucerne'));
 });
 console.log(`${passed} regression checks passed.`);

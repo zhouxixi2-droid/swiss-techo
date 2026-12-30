@@ -1,5 +1,105 @@
 [
   {
+    "id": "thun-spiez",
+    "city": "图恩与施皮茨",
+    "sub": "Thun · Spiez · Lake Thun",
+    "regionId": "berner",
+    "matchHubs": [
+      "图恩",
+      "施皮茨",
+      "Thun",
+      "Spiez"
+    ],
+    "matchNodes": [
+      "spiez-thun",
+      "thun-oberhofen"
+    ],
+    "chainNote": "本次湖区基地优先比较当地渠道酒店。这里不预设Bonvoy/Honors权益，也不将普通双人房、儿童加床或套房名称作为3成人可住证明。Thun分支默认站边酒店；Gwatt度假村需另加接驳。",
+    "hotels": [
+      {
+        "group": "Local",
+        "brand": "独立渠道候选 · 不预设会员权益",
+        "priceChf": null,
+        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
+        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
+        "id": "htl-spiez-eden",
+        "name": "Hotel Eden Spiez",
+        "area": "Seestrasse 58 · Spiez站步行官网约8分钟，酒店接站须预约",
+        "lat": 46.6894739791,
+        "lng": 7.679818316,
+        "why": "偏安静湖景与SPA的选择；适合真正留半天在酒店，作为进山与休息的折中。",
+        "tips": "官网FAQ说明部分客房是开放浴室；同行三成人注意私密性。FAQ列儿童加床，不能据此保证第三成人可加床。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
+          "url": "https://www.eden-spiez.ch/en/getting-there"
+        }
+      },
+      {
+        "group": "Local",
+        "brand": "独立渠道候选 · 不预设会员权益",
+        "priceChf": null,
+        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
+        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
+        "id": "htl-spiez-belvedere",
+        "name": "Belvédère Strandhotel Spiez",
+        "area": "Schachenstrasse 39 · 官网约10分钟步行到Spiez站，接站需预约",
+        "lat": null,
+        "lng": null,
+        "why": "湖湾视野、无边泳池与桑拿等SPA设施，偏酒店度假体验；冬季套餐覆盖2026-10至2027-03，指定日期库存另查。",
+        "tips": "回车站有坡，不能只按地图直线距离；夏季私人沙滩不作为二月玩法。未核精确坐标，以官方地址导航。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
+          "url": "https://en.belvedere-spiez.ch/ueber-uns/kontakt"
+        }
+      },
+      {
+        "group": "Local",
+        "brand": "独立渠道候选 · 不预设会员权益",
+        "priceChf": null,
+        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
+        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
+        "id": "htl-thun-aare",
+        "name": "Hotel Aare Thun",
+        "area": "Freienhofgasse 3 · 官网步行5分钟到Thun站",
+        "lat": 46.7574354,
+        "lng": 7.6309536,
+        "why": "市中心河畔的现代酒店，优先考虑老城、餐厅和铁路便利；本网站Thun分支以车站附近酒店为基准。",
+        "tips": "和湖畔SPA度假村取向不同。挑房看河景、空间及实际成人床位；官网位置说明不代表每间基础房有景。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
+          "url": "https://www.hotelaarethun.ch/en/contact-arrival/"
+        }
+      },
+      {
+        "group": "Local",
+        "brand": "独立渠道候选 · 不预设会员权益",
+        "priceChf": null,
+        "pointsHint": "指定日期3成人或两房待报价；不自动计Bonvoy/Honors权益。",
+        "priceStatus": "未查询2027-02指定日期三成人/两房实时价、税费与取消条件",
+        "occupancyNote": "三成人按实际人数搜索；成人加床、第三人早餐与SPA权限须书面确认，先以2间房比较。",
+        "id": "htl-thun-deltapark",
+        "name": "Deltapark Vitalresort",
+        "area": "Deltaweg 29 · Gwatt，非Thun站边；1路公交后再步行约5分钟",
+        "lat": 46.719594,
+        "lng": 7.632857,
+        "why": "更偏湖畔SPA度假；官网列室内盐水池、室外池与桑拿。适合把酒店休息作为核心，接受额外接驳。",
+        "tips": "1/3–14检修不在本次日期；Deltaverde Thai餐厅1/3至2/12休业，勿把其SPA晚餐套餐排进2/4–11。官网目前提示室外池喷嘴部分受限。若住这里，每天公交/步行额外补录，不能沿用Thun站边酒店门到门时长。",
+        "verification": {
+          "checkedAt": "2026-12-30",
+          "status": "官网到达方式/设施核实；房型、房价与会员待遇未确认",
+          "url": "https://www.deltapark.ch/ueber-uns/kontakt-anreise"
+        }
+      }
+    ],
+    "restaurants": []
+  },
+  {
     "id": "zurich",
     "city": "苏黎世",
     "sub": "Zürich",

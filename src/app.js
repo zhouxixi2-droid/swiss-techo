@@ -632,7 +632,7 @@
             <span class="brand-pill ${bCls}">${esc(h.brand || h.group)}</span>
           </div>
           <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
-            ${h.priceChf ? `<span class="price-tag">预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）</span>` : ""}
+            ${h.priceChf ? `<span class="price-tag">预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）</span>` : `<span class="price-tag">指定日期三成人/两房待报价</span>`}
             ${h.pointsHint ? `<span class="pts-tag" style="margin-top:0">${esc(h.pointsHint)}</span>` : ""}
           </div>
           <p class="shop-why" style="margin-top:7px">${esc(h.why)}</p>
@@ -642,7 +642,7 @@
         <div class="shop-foot">
           <span>${esc(h.tips || "")}</span>
           <span style="display:inline-flex;gap:6px;flex-shrink:0">
-            <button type="button" class="link-btn" data-fly-shop="${h.lat},${h.lng},${esc(h.name)}">⌖ 地图</button>
+            ${Number.isFinite(h.lat)&&Number.isFinite(h.lng)?`<button type="button" class="link-btn" data-fly-shop="${h.lat},${h.lng},${esc(h.name)}">⌖ 地图</button>`:""}
             <a class="link-btn" href="${esc(coordUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📍 导航</a>
           </span>
         </div>
@@ -687,7 +687,7 @@
       <section class="shops-block">
         <div class="section-head" style="margin-top:0">
           <h2>🏨 ${esc(cityTitle)}精选酒店（万豪 / 希尔顿优先）& 🍽 必吃餐厅</h2>
-          <small><button type="button" class="link-btn" data-nav="stays/${first.id}">查看全瑞 12 城住·吃总览 →</button></small>
+          <small><button type="button" class="link-btn" data-nav="stays/${first.id}">查看全瑞 ${STAYS_DINING.length} 城住·吃总览 →</button></small>
         </div>
         ${first.chainNote ? `<div class="shops-area-tip"><strong>万豪 / 希尔顿布局说明：</strong>${esc(first.chainNote)}</div>` : ""}
         ${hotels.length ? `<div class="filter-group-title" style="margin-top:4px">推荐落脚酒店</div><div class="shops-grid" style="margin-bottom:14px">${hotels.map((h) => renderHotelCard(h, groups.length > 1 ? h._city : "")).join("")}</div>` : ""}
@@ -757,7 +757,7 @@
 
     return `
       <div class="eyebrow">HOTELS & DINING · 万豪/希尔顿酒店与美食指南</div>
-      <h1 class="page-title">全瑞 12 城万豪/希尔顿优选酒店与必吃餐厅</h1>
+      <h1 class="page-title">全瑞 ${STAYS_DINING.length} 城酒店与餐饮候选</h1>
       <p class="page-sub">品牌参与情况与具体房型分开核验。价格均为旧版预算参考，未取得2027年2月三成人实时可售报价；积分数也不是保证兑换价。以各卡片官方来源、实际日期和入住人数查询为准。</p>
 
       <div class="filter-group">
@@ -779,23 +779,33 @@
 
   function renderWinterReview() {
     const r=CFG.review; if (!r) return "";
-    return `<section class="review-box winter-review"><h2>2027年2月：已复核与待决定</h2><p>${esc(r.intro)}</p><p><strong>我的取舍：</strong>${esc(r.recommendation)}</p><p>${esc(r.carnival)}</p><p>${esc(r.weather)}</p><details><summary>格林德瓦避周末候选与官方核验来源（${esc(r.date)}）</summary><p>${esc(r.weekend)}</p><ul>${r.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("")}</ul></details></section>`;
+    return `<section class="review-box winter-review"><h2>2027年2月：已复核与待决定</h2><p>${esc(r.intro)}</p><p><strong>我的取舍：</strong>${esc(r.recommendation)}</p><p>${esc(r.carnival)}</p><p>${esc(r.weather)}</p><details><summary>基地选择与官方核验来源（${esc(r.date)}）</summary><p>${esc(r.weekend)}</p><ul>${r.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join("")}</ul></details></section>`;
   }
 
+  const familyChoices = new Map();
+  function familyPreset(family, plan) {
+    const active=CFG.presets.find(p=>p.id===plan.presetId && p.familyId===family.id);
+    return active || CFG.presets.find(p=>p.id===familyChoices.get(family.id)) || CFG.presets.find(p=>p.id===family.defaultPresetId);
+  }
+  function renderLakeBaseReview() {
+    const r=CFG.planOptions?.lakeBaseReview;if(!r)return "";
+    return `<section class="review-box"><h2>${esc(r.title)}</h2><p>${esc(r.recommendation)}</p><p>${esc(r.tradeoff)}</p><button type="button" class="btn" data-nav="stays/thun-spiez">比较Thun / Spiez四家酒店</button><details><summary>站距、三成人与冬季限制</summary><ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><ul>${r.sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></li>`).join('')}</ul></details></section>`;
+  }
   function renderTripOptions(plan, rows) {
-    const refs=CFG.presets.filter(pr=>pr.featured);
+    const refs=CFG.routeFamilies.map(f=>familyPreset(f,plan));
     const meta=CFG.planOptions;
     if (!meta || !refs.length) return "";
     return `<section class="reference-plans" aria-labelledby="tripOptionsTitle">
-      <h2 id="tripOptionsTitle">二月行程方案 · 最多三家酒店</h2>
+      <h2 id="tripOptionsTitle">三个主方案 · 卡片内选分支</h2>
       <p>${esc(meta.intro)}</p>
-      <p class="budget-scope">已将此前路线和本次方案合并。已编辑的当前方案如需保留，请先点“+ 新建方案”再载入。</p>
+      <p class="budget-scope">下拉选择会应用完整分支，更新日序、交通和预算。要保留当前自定义编辑，请先点“+ 新建方案”。分支是替换，不是增加酒店。</p>
       <div class="reference-grid">${refs.map(pr=>{
+        const family=CFG.routeFamilies.find(f=>f.id===pr.familyId);
         const info=pr.referenceInfo || pr.overviewInfo || {};
         const hotels=(info.hotelIds||[]).map(id=>meta.hotels.find(h=>h.id===id)).filter(Boolean);
-        return `<article class="reference-card${plan.presetId===pr.id?' active':''}">
-          <span class="preset-badge">${esc(pr.badge)}</span><h3>${esc(pr.name)}</h3><p class="hotel-count">${esc(pr.transitTag)}</p><p>${esc(pr.desc)}</p>
-          <p class="preset-stay">${esc(pr.stayPlan)}</p><p class="budget-scope">${esc(pr.hotelRule)}</p>
+        return `<article class="reference-card${plan.presetId===pr.id?' active':''}" data-route-family="${esc(family.id)}">
+          <span class="preset-badge">最多${pr.hotelCount}家酒店</span><h3>${esc(family.title)}</h3><p class="hotel-count">${esc(pr.transitTag)}</p><p>${esc(pr.desc)}</p>
+          <div class="route-branch-controls">${[['base','住宿基地',family.baseChoices],['summit','雪山日',family.summitChoices],['branch','玩法分支',family.branchChoices]].map(([key,label,choices])=>`<label for="${esc(family.id)}-${key}">${label}<select id="${esc(family.id)}-${key}" data-family-option="${esc(family.id)}" data-family-key="${key}">${choices.map(c=>`<option value="${esc(c.id)}"${pr[key+'Key']===c.id?' selected':''}>${esc(c.label)}</option>`).join('')}</select></label>`).join('')}</div><p class="branch-summary"><strong>当前分支：</strong>${esc(pr.baseLabel)} · ${esc(pr.summitLabel)} · ${esc(pr.branchLabel)}</p><p class="preset-stay">${esc(pr.stayPlan)}</p><p class="budget-scope">${esc(pr.hotelRule)}</p>
           <p><strong>能看到：</strong>${(info.scenes||[]).map(esc).join('；')}。</p>
           ${info.warning?`<p class="reference-condition">${esc(info.warning)}</p>`:""}
           <details><summary>看逐日安排、替换玩法与酒店参考</summary>
@@ -804,7 +814,7 @@
             ${hotels.length?`<div class="reference-hotel-snapshots"><strong>2026-12-22酒店查询快照（历史参考）</strong><p>以下是当时3成人一间适用房型、两晚合计；与预算默认2间房不可直接比较。当前房态、加床、早餐、取消条款和会员价须重新查询，不自动套入本页预算。</p>${hotels.map(h=>`<p><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.name)}</a> · ${esc(h.dates)} · 当时${esc(h.price)}<br>${esc(h.basis)}<br>${esc(h.location)}</p>`).join('')}</div>`:''}
             ${info.origin?`<p class="budget-scope">${esc(info.origin)} 酒店未预订；历史取消期限不作为新订单条款。</p>`:""}
           </details>
-          <button type="button" class="btn reference-load" data-load-preset="${esc(pr.id)}">载入此方案</button>
+          <button type="button" class="btn reference-load" data-load-preset="${esc(pr.id)}">载入当前分支</button>
         </article>`;
       }).join('')}</div>
       <details class="reference-comparison"><summary>比较全部${refs.length}套方案的预算</summary>
@@ -1220,7 +1230,7 @@
           </button>
           <button type="button" class="quick-tile" data-nav="stays">
             <strong>🏨 万豪/希尔顿 & 必吃餐厅</strong>
-            <small>12 城酒店布局实测 + 人均餐饮参考</small>
+            <small>${STAYS_DINING.length} 城酒店候选 + 人均餐饮参考</small>
           </button>
           <button type="button" class="quick-tile" data-nav="shops">
             <strong>🛍 14 城必逛宝藏小店</strong>
@@ -1474,12 +1484,12 @@
       </div>
     `;
 
-    const featuredPresets = CFG.presets.filter((pr) => pr.featured);
+    const featuredPresets = CFG.routeFamilies.map(f=>familyPreset(f,p));
 
     const matchedPreset =
       CFG.presets.find((pr) => (p.presetId && pr.id === p.presetId) || pr.name === p.name) || null;
     const retiredPlan=(CFG.retiredPresets||[]).find(pr=>pr.id===p.retiredPresetId || pr.id===p.presetId);
-    const legacyNotice = retiredPlan ? `<div class="review-box"><strong>这份本地旧草稿已不在候选方案中。</strong>原路线超过三家酒店，已保留你的编辑供查看；请从下方合并后的方案中选择。</div>` : matchedPreset && p.presetRevision !== matchedPreset.revision
+    const legacyNotice = retiredPlan ? `<div class="review-box"><strong>这份本地旧草稿已不在候选方案中。</strong>${esc(retiredPlan.reason)} 请从下方三个主方案中选择新基地与分支。</div>` : matchedPreset && p.presetRevision !== matchedPreset.revision
       ? `<div class="review-box"><strong>这是已保存的旧版方案，已保留你的选择。</strong>旧版日期/交通账本未自动覆盖；点击下方同名预设可载入本次修正版。当前不把旧几何票价当作准确预算。</div>` : "";
 
     const renderCompareRows = presets => presets
@@ -1522,7 +1532,7 @@
       })
       .join("");
 
-    const featuredHtml = `${renderWinterReview()}${legacyNotice}${renderTripOptions(p,renderCompareRows(featuredPresets))}`;
+    const featuredHtml = `${renderWinterReview()}${renderLakeBaseReview()}${legacyNotice}${renderTripOptions(p,renderCompareRows(featuredPresets))}`;
 
     const savedChips = p.saved.length
       ? `<div class="wishlist-chips">${p.saved
@@ -1545,7 +1555,7 @@
           const stopsHtml = stats.nodes
             .map((n, sIdx) => {
               const leg =
-                sIdx > 0 && stats.legs[sIdx - 1]
+                sIdx > 0 && !d.legs?.length && stats.legs[sIdx - 1]
                   ? `<div class="transit-leg">↓ ${modeLbl}约 ${stats.legs[sIdx - 1].min} 分钟（直线 ${stats.legs[sIdx - 1].km} km）</div>`
                   : "";
               return `
@@ -1995,19 +2005,20 @@
       if (mobileLabel) {
         mobileLabel.textContent = stayFilter.city && visible[0]
           ? `酒店与餐厅 · ${visible[0].city}`
-          : "全瑞 12 城万豪/希尔顿与美食地图";
+          : `全瑞 ${STAYS_DINING.length} 城酒店与美食地图`;
       }
       const markers = [];
       const fitPts = [];
       for (const cg of visible) {
         for (const h of cg.hotels || []) {
           if (stayFilter.group !== "全部" && h.group !== stayFilter.group) continue;
+          if(!Number.isFinite(h.lat)||!Number.isFinite(h.lng))continue;
           fitPts.push([h.lat, h.lng]);
           markers.push({
             id: h.id,
             name: h.name,
             shortName: h.name.split("（")[0].slice(0, 10),
-            sub: `${cg.city} · ${h.brand} · ~${h.priceChf} CHF`,
+            sub: `${cg.city} · ${h.brand} · ${h.priceChf?`预算参考${h.priceChf} CHF`:'待报价'}`,
             lat: h.lat,
             lng: h.lng,
             color: h.group === "Marriott" ? "#8a2438" : h.group === "Hilton" ? "#104c97" : "#4a5568",
@@ -2478,7 +2489,7 @@
             score: h.name.toLowerCase().includes(query) ? 2 : 1,
             nav: `stays/${cg.id}`,
             title: h.name,
-            sub: `${cg.city} · ${h.brand} · 预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）`,
+            sub: `${cg.city} · ${h.brand} · ${h.priceChf?`预算参考 ${h.priceChf} CHF/间/晚（非指定日期报价）`:'指定日期待报价'}`,
             kind: "酒店",
           });
         }
@@ -3022,6 +3033,17 @@
 
     // Planner Settings
     document.addEventListener("change", (e) => {
+      if(e.target.dataset.familyOption){
+        const family=CFG.routeFamilies.find(f=>f.id===e.target.dataset.familyOption);
+        const card=e.target.closest('[data-route-family]');
+        if(!family || !card)return;
+        const values={};card.querySelectorAll('[data-family-key]').forEach(el=>values[el.dataset.familyKey]=el.value);
+        const pr=CFG.presets.find(p=>p.familyId===family.id && ['base','summit','branch'].every(key=>p[key+'Key']===values[key]));
+        if(!pr){showToast('分支组合不可用，请重新选择');return;}
+        familyChoices.set(family.id,pr.id);focusedLeg=null;planner.loadPreset(pr);
+        navigate('plan',{skipHash:true,preserveScroll:true});return;
+      }
+
       if (e.target.id === "planDays") {
         planner.updateSettings({ days: Number(e.target.value) });
         if (planner.getActive().schedule.length) planner.autoSchedule(true);
@@ -3222,7 +3244,7 @@
               const found = [...(cg.hotels || []), ...(cg.restaurants || [])].find((x) => x.id === id);
               if (found) {
                 map.flyTo(found.lat, found.lng, 15.0, true);
-                showToast(`${found.name} · 约 ${found.priceChf} CHF`);
+                showToast(`${found.name} · ${found.priceChf?`预算参考 ${found.priceChf} CHF`:'指定日期待报价'}`);
                 return;
               }
             }

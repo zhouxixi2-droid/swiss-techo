@@ -788,7 +788,7 @@
       const p = this.createPlan(decoded.name);
       if (decoded.presetId) {
         const preset=(this.cfg.presets||[]).find(x=>x.id===decoded.presetId && x.revision===decoded.presetRevision);
-        if (preset) { this.loadPreset(preset); this.renamePlan(decoded.name); return p; }
+        if (preset) { this.loadPreset(preset); if(decoded.name!==preset.name)this.renamePlan(decoded.name); return p; }
       }
       p.startDate=decoded.startDate||"";p.endDate=decoded.endDate||"";
       p.mode = decoded.mode;

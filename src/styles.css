@@ -2550,3 +2550,8 @@ button { cursor: pointer; }
 .day-reference-detail li { margin:10px 0; line-height:1.65; }
 .day-reference-scenery { line-height:1.7; }
 @media(max-width:700px) { .reference-grid { grid-template-columns:1fr; } .reference-plans { padding:14px; } .reference-card { padding:14px; } }
+
+.route-branch-controls { display:grid; gap:12px; margin:16px 0; }
+.route-branch-controls label { display:grid; gap:6px; font-size:1rem; font-weight:600; }
+.route-branch-controls select { width:100%; min-width:0; min-height:44px; padding:9px 12px; font-size:1rem; border:1px solid var(--line-strong); border-radius:8px; background:var(--paper-card); color:var(--ink); }
+.branch-summary { padding:10px; background:var(--spruce-soft); border-radius:8px; }
